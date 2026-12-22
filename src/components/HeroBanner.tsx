@@ -22,11 +22,11 @@ export function HeroBanner() {
             alt="Luxury marble kitchen island and polished marble flooring"
             fill
             priority
-            className="object-cover object-center opacity-85"
+            className="object-cover object-center"
           />
         </motion.div>
 
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/80" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-black/30" />
 
         <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-14 sm:px-6 lg:px-8 lg:pb-20">
           <div className="max-w-2xl">
