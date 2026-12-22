@@ -16,8 +16,8 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-neutral-200 bg-[#F6F5F0] text-black">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer className="w-full border-t border-neutral-200 bg-[#F6F5F0] text-black">
+      <div className="w-full px-4 py-14 sm:px-6 lg:px-10">
         {/* Top Newsletter Bar (FAVIOR style) */}
         <div className="flex flex-col justify-between gap-6 border-b border-neutral-300 pb-10 lg:flex-row lg:items-center">
           <div>
