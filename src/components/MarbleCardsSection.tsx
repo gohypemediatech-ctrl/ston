@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { Lock, MapPin, Search, Unlock } from "lucide-react";
 import {
   type MarbleApplication,
@@ -94,11 +95,19 @@ export function MarbleCardsSection({
           </div>
         ) : (
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {listings.map((item) => {
+            {listings.map((item, idx) => {
               const isUnlocked = unlockedIds.includes(item.id);
               return (
-                <article
+                <motion.article
                   key={item.id}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{
+                    duration: 0.75,
+                    delay: (idx % 3) * 0.08,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                   className="group flex flex-col overflow-hidden border border-neutral-200 bg-white transition hover:border-black"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
@@ -180,7 +189,7 @@ export function MarbleCardsSection({
                       </button>
                     </div>
                   </div>
-                </article>
+                </motion.article>
               );
             })}
           </div>

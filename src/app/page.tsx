@@ -6,6 +6,7 @@ import { AboutSection } from "@/components/AboutSection";
 import { AuthModal, type DemoUser } from "@/components/AuthModal";
 import { CategorySection } from "@/components/CategorySection";
 import { ClarificationSection } from "@/components/ClarificationSection";
+import { CrossedMarquee } from "@/components/CrossedMarquee";
 import { Footer } from "@/components/Footer";
 import { HeroBanner } from "@/components/HeroBanner";
 import { IntroLoader } from "@/components/IntroLoader";
@@ -93,6 +94,8 @@ export default function HomePage() {
 
       <main className="flex-1">
         <HeroBanner />
+
+        <CrossedMarquee />
 
         <CategorySection
           activeApplication={activeApplication}

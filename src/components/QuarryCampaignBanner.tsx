@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { MarbleApplication } from "@/data/marbles";
 
 interface QuarryCampaignBannerProps {
@@ -55,7 +57,74 @@ const editorialSlides: Array<{
 export function QuarryCampaignBanner({
   onSelectApplication,
 }: QuarryCampaignBannerProps) {
+  const stripRef = useRef<HTMLDivElement>(null);
+  const isHoveredRef = useRef(false);
+  const isDraggingRef = useRef(false);
+  const startXRef = useRef(0);
+  const scrollLeftRef = useRef(0);
+  const dragDistanceRef = useRef(0);
+  const [isDragging, setIsDragging] = useState(false);
+
+  useEffect(() => {
+    const el = stripRef.current;
+    if (!el) return;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+    const speedPxPerMs = 0.045;
+
+    const tick = (now: number) => {
+      const dt = now - lastTime;
+      lastTime = now;
+
+      if (!isHoveredRef.current && !isDraggingRef.current && el) {
+        el.scrollLeft += dt * speedPxPerMs;
+        const halfWidth = el.scrollWidth / 2;
+        if (halfWidth > 0 && el.scrollLeft >= halfWidth) {
+          el.scrollLeft -= halfWidth;
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, []);
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = stripRef.current;
+    if (!el) return;
+    isDraggingRef.current = true;
+    setIsDragging(true);
+    startXRef.current = e.pageX;
+    scrollLeftRef.current = el.scrollLeft;
+    dragDistanceRef.current = 0;
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = stripRef.current;
+    if (!isDraggingRef.current || !el) return;
+    e.preventDefault();
+    const dx = e.pageX - startXRef.current;
+    dragDistanceRef.current = Math.abs(dx);
+    el.scrollLeft = scrollLeftRef.current - dx;
+  };
+
+  const stopDragging = () => {
+    isDraggingRef.current = false;
+    setIsDragging(false);
+  };
+
+  const scrollByStep = (direction: -1 | 1) => {
+    const el = stripRef.current;
+    if (!el) return;
+    const step = Math.round(el.clientWidth * 0.45);
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
+  };
+
   const handleTileClick = (application: MarbleApplication) => {
+    if (dragDistanceRef.current > 6) return;
     onSelectApplication(application);
     const el = document.getElementById("marbles");
     el?.scrollIntoView({ behavior: "smooth" });
@@ -63,7 +132,7 @@ export function QuarryCampaignBanner({
 
   return (
     <section className="w-full overflow-hidden bg-black">
-      {/* Top Full-Bleed Campaign Banner (SUOS "GO FURTHER TOGETHER" style) */}
+      {/* Top Full-Bleed Campaign Banner */}
       <div className="group relative h-[70vh] min-h-[500px] w-full overflow-hidden bg-neutral-900">
         <Image
           src="/images/quarry-banner.jpg"
@@ -97,26 +166,45 @@ export function QuarryCampaignBanner({
         </motion.div>
       </div>
 
-      {/* Zero-Gap Auto-Scrolling Horizontal Editorial Strip (SUOS style) */}
-      <div className="w-full overflow-hidden bg-black">
-        <div className="animate-editorial-strip">
+      {/* Zero-Gap Auto-Scrolling + Cursor-Draggable Horizontal Editorial Strip */}
+      <div
+        className="group/strip relative w-full bg-black"
+        onMouseEnter={() => {
+          isHoveredRef.current = true;
+        }}
+        onMouseLeave={() => {
+          isHoveredRef.current = false;
+          stopDragging();
+        }}
+      >
+        <div
+          ref={stripRef}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={stopDragging}
+          className={`no-scrollbar flex w-full overflow-x-auto select-none ${
+            isDragging ? "cursor-grabbing" : "cursor-grab"
+          }`}
+        >
           {[0, 1].map((dup) => (
             <div key={dup} className="flex shrink-0">
               {editorialSlides.map((slide) => (
                 <button
                   key={`${dup}-${slide.title}`}
                   type="button"
+                  draggable={false}
                   onClick={() => handleTileClick(slide.application)}
-                  className="editorial-tile group relative w-[72vw] shrink-0 cursor-pointer overflow-hidden bg-neutral-900 text-left sm:w-[44vw] lg:w-[32vw]"
+                  className="editorial-tile group relative w-[72vw] shrink-0 overflow-hidden bg-neutral-900 text-left sm:w-[44vw] lg:w-[32vw]"
                 >
                   <Image
                     src={slide.image}
                     alt={slide.title}
                     fill
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    draggable={false}
+                    className="pointer-events-none object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-90 transition-opacity group-hover:opacity-100" />
-                  <div className="absolute bottom-5 left-5 right-5">
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-90 transition-opacity group-hover:opacity-100" />
+                  <div className="pointer-events-none absolute bottom-5 left-5 right-5">
                     <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-300">
                       {slide.subtitle}
                     </p>
@@ -129,6 +217,24 @@ export function QuarryCampaignBanner({
             </div>
           ))}
         </div>
+
+        {/* Left / Right Cursor Scroll Controls */}
+        <button
+          type="button"
+          aria-label="Scroll left"
+          onClick={() => scrollByStep(-1)}
+          className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center bg-black/65 text-white opacity-0 backdrop-blur-xs transition-all duration-200 hover:bg-black group-hover/strip:opacity-100"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          aria-label="Scroll right"
+          onClick={() => scrollByStep(1)}
+          className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center bg-black/65 text-white opacity-0 backdrop-blur-xs transition-all duration-200 hover:bg-black group-hover/strip:opacity-100"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
       </div>
     </section>
   );

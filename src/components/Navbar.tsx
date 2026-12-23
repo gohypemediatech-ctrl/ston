@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   LogOut,
   Menu,
@@ -27,12 +28,11 @@ const navLinks = [
   { label: "About Us", href: "#about" },
 ];
 
-const tickerItems = [
-  "VERIFIED MARBLE YARDS",
-  "UNLOCK DIRECT VENDOR DETAILS",
-  "0% COMMISSION ON BULK ORDERS",
-  "KISHANGARH · MAKRANA · UDAIPUR · SILVASSA",
-  "LIVE PER SQ.FT STOCK & RATES",
+const announcements = [
+  "VERIFIED MARBLE YARDS · 0% COMMISSION DIRECT ACCESS",
+  "ITALIAN STATUARIO, CALACATTA & MAKRANA ALBETA",
+  "LIVE PER SQ.FT STOCK · KISHANGARH TO SILVASSA",
+  "UNLOCK DIRECT VENDOR PHONE, WHATSAPP & YARD ADDRESS",
 ];
 
 export function Navbar({
@@ -43,6 +43,7 @@ export function Navbar({
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [announcementIdx, setAnnouncementIdx] = useState(0);
 
   useEffect(() => {
     const onScroll = () => {
@@ -53,23 +54,31 @@ export function Navbar({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setAnnouncementIdx((prev) => (prev + 1) % announcements.length);
+    }, 3200);
+    return () => window.clearInterval(interval);
+  }, []);
+
   const isSolid = scrolled || mobileOpen;
 
   return (
     <header className="fixed left-0 right-0 top-0 z-40 w-full">
-      {/* Auto-Scrolling Top Black Announcement Bar */}
-      <div className="overflow-hidden bg-black py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white">
-        <div className="animate-marquee">
-          {[0, 1].map((dup) => (
-            <div key={dup} className="flex shrink-0 items-center">
-              {tickerItems.map((item) => (
-                <span key={`${dup}-${item}`} className="mx-6 whitespace-nowrap">
-                  {item}
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
+      {/* Top Vertical-Rotating Black Announcement Bar */}
+      <div className="flex h-7 items-center justify-center overflow-hidden bg-black px-4 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-white">
+        <AnimatePresence mode="wait">
+          <motion.span
+            key={announcements[announcementIdx]}
+            initial={{ y: -12, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 12, opacity: 0 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="block truncate whitespace-nowrap"
+          >
+            {announcements[announcementIdx]}
+          </motion.span>
+        </AnimatePresence>
       </div>
 
       {/* End-to-End Transparent -> Solid White Navbar */}
@@ -80,15 +89,15 @@ export function Navbar({
             : "bg-transparent text-white"
         }`}
       >
-        <div className="grid h-14 w-full grid-cols-3 items-center px-4 sm:h-16 sm:px-6 lg:px-10">
+        <div className="grid h-14 w-full grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:h-16 sm:px-6 lg:px-10">
           {/* Left: Desktop Nav Links / Mobile Menu Button */}
-          <div className="flex items-center">
-            <nav className="hidden items-center gap-6 lg:flex xl:gap-8">
+          <div className="flex min-w-0 items-center">
+            <nav className="hidden items-center gap-5 xl:flex 2xl:gap-8">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className={`text-[11px] font-medium uppercase tracking-[0.14em] transition-opacity hover:opacity-65 ${
+                  className={`whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] transition-opacity hover:opacity-65 ${
                     isSolid ? "text-black" : "text-white"
                   }`}
                 >
@@ -101,7 +110,7 @@ export function Navbar({
               type="button"
               aria-label="Toggle Menu"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className={`inline-flex cursor-pointer items-center justify-center p-1.5 lg:hidden ${
+              className={`inline-flex cursor-pointer items-center justify-center p-1.5 xl:hidden ${
                 isSolid ? "text-black" : "text-white"
               }`}
             >
@@ -191,7 +200,7 @@ export function Navbar({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-b border-neutral-200 bg-white px-5 py-5 text-black lg:hidden">
+        <div className="border-b border-neutral-200 bg-white px-5 py-5 text-black xl:hidden">
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <a
