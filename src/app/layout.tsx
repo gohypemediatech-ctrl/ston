@@ -4,9 +4,9 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "STON — Verified Marble Yards & Direct Slab Marketplace",
+  title: "STON — Luxury Architectural Marble & Natural Stone Slabs",
   description:
-    "Explore premium marble for kitchens, staircases, and flooring. Unlock verified marble vendor details directly with transparent pricing and stock quantities.",
+    "Explore curated Indian & Italian marble for kitchens, staircases, and flooring with transparent per sq.ft pricing and live yard stock.",
 };
 
 export default function RootLayout({

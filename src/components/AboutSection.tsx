@@ -14,9 +14,9 @@ interface StatItem {
 }
 
 const highlights: StatItem[] = [
-  { target: 85, suffix: "+", label: "Verified Marble Yards" },
+  { target: 85, suffix: "+", label: "Curated Slab Lots" },
   { target: 2.3, decimals: 1, suffix: "L+", label: "Sq.Ft Ready Stock" },
-  { target: 0, suffix: "%", label: "Brokerage on Orders" },
+  { target: 100, suffix: "%", label: "Natural Stone" },
   { target: 14, suffix: "+", label: "Major Stone Hubs" },
 ];
 
@@ -99,11 +99,11 @@ export function AboutSection() {
                 and unverified stock claims.
               </p>
               <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-                STON is a dedicated marble discovery and vendor-access platform.
-                We maintain verified yard profiles across India&apos;s leading
-                stone mandis—giving homeowners, architects, and contractors a
-                single place to inspect varieties, check available quantities,
-                and connect directly with the supplier.
+                STON is an architectural marble house and direct slab atelier.
+                We curate inspected lots across India&apos;s leading stone
+                mandis—giving homeowners, architects, and contractors a single
+                place to inspect varieties, check available quantities, and
+                reserve slabs directly from our yards.
               </p>
 
               {/* Editorial Inline Stone Hubs Line (No Boxes) */}
@@ -177,14 +177,14 @@ export function AboutSection() {
             <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-4 border-t border-white/20 pt-4">
               <div>
                 <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#D7BE98]">
-                  VERIFIED YARD NETWORK
+                  STON ATELIER NETWORK
                 </p>
                 <p className="mt-1 font-serif text-xl font-normal text-white sm:text-2xl">
-                  Direct Inspection · Wholesale Yard Pricing
+                  Direct Inspection · Curated Yard Pricing
                 </p>
               </div>
               <span className="bg-white/95 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-black">
-                GST CHECKED
+                QUALITY INSPECTED
               </span>
             </div>
           </motion.div>

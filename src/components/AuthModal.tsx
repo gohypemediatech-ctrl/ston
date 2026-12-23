@@ -70,7 +70,7 @@ export function AuthModal({ open, onClose, onLoginSuccess }: AuthModalProps) {
           {mode === "login" ? "Buyer Sign In" : "Create Buyer Account"}
         </h2>
         <p className="mt-1.5 text-xs text-neutral-600">
-          Save unlocked marble vendors and manage your yard enquiries.
+          Save your shortlisted marble lots and manage site enquiries.
         </p>
 
         {/* Mode Switch */}

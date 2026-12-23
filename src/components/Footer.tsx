@@ -147,7 +147,7 @@ export function Footer() {
               </li>
               <li>
                 <a href="#clarification" className="hover:text-black">
-                  How Direct Access Works
+                  Stone Care &amp; Craft
                 </a>
               </li>
               <li>
@@ -176,7 +176,7 @@ export function Footer() {
               </li>
               <li>
                 <a href="#clarification" className="hover:text-black">
-                  Yard Verification Policy
+                  Quality &amp; Inspection
                 </a>
               </li>
               <li>
@@ -284,7 +284,7 @@ export function Footer() {
         <div className="flex flex-col items-center justify-between gap-4 border-t border-neutral-200 pt-7 text-xs text-neutral-600 sm:flex-row sm:text-[13px]">
           <p>&copy; {new Date().getFullYear()} STON. All rights reserved.</p>
           <p className="text-neutral-500">
-            Direct Yard Exchange &middot; Made for STON
+            Architectural Stone &middot; Made for STON
           </p>
           <div className="flex items-center gap-4">
             <p>

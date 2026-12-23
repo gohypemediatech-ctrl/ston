@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { MapPin, Search, Unlock } from "lucide-react";
+import { MapPin, Search } from "lucide-react";
 import {
   type MarbleApplication,
   type MarbleListing,
@@ -118,13 +118,6 @@ export function MarbleCardsSection({
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-
-                    {isUnlocked && (
-                      <span className="absolute right-3 top-3 inline-flex items-center gap-1 bg-emerald-700 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
-                        <Unlock className="h-3 w-3" />
-                        Unlocked
-                      </span>
-                    )}
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between p-5">
@@ -170,20 +163,9 @@ export function MarbleCardsSection({
                       <button
                         type="button"
                         onClick={() => onSelectListing(item)}
-                        className={`mt-4 flex w-full cursor-pointer items-center justify-center gap-2 px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] transition ${
-                          isUnlocked
-                            ? "border border-emerald-700 bg-emerald-50 text-emerald-900 hover:bg-emerald-100"
-                            : "bg-black text-white hover:bg-neutral-800"
-                        }`}
+                        className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 bg-black px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-neutral-800"
                       >
-                        {isUnlocked ? (
-                          <>
-                            <Unlock className="h-3.5 w-3.5" />
-                            View Vendor Details
-                          </>
-                        ) : (
-                          "View Full Details"
-                        )}
+                        View Full Details
                       </button>
                     </div>
                   </div>
