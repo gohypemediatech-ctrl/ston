@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 
 const EDITORIAL_EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -48,41 +47,25 @@ export function HeroBanner() {
               </motion.h1>
             </div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.9,
-                delay: 1.55,
-                ease: EDITORIAL_EASE,
-              }}
-              className="mt-4 max-w-xl text-sm leading-relaxed text-neutral-200 sm:text-base"
-            >
-              Browse verified Indian &amp; Italian marble lots with transparent
-              per sq.ft rates and stock quantities. Unlock direct vendor details
-              and buy directly from the yard.
-            </motion.p>
-
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: 0.9,
-                delay: 1.7,
+                delay: 1.6,
                 ease: EDITORIAL_EASE,
               }}
               className="mt-7 flex flex-wrap items-center gap-4"
             >
               <a
                 href="#categories"
-                className="inline-flex items-center gap-2 bg-white px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-black transition hover:bg-neutral-200"
+                className="inline-flex items-center justify-center rounded-[5px] bg-white px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-black transition hover:bg-neutral-200"
               >
                 Explore New Arrivals
-                <ArrowRight className="h-3.5 w-3.5" />
               </a>
               <a
                 href="#marbles"
-                className="border-b border-white pb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition hover:opacity-80"
+                className="inline-flex items-center justify-center rounded-[5px] border border-white/80 bg-black/25 px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-xs transition hover:bg-white hover:text-black"
               >
                 View Marble Lots
               </a>

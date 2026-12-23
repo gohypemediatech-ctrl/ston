@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { animate, motion, useInView } from "framer-motion";
-import { ArrowRight, MapPin } from "lucide-react";
 
 const EDITORIAL_EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -107,29 +106,23 @@ export function AboutSection() {
                 and connect directly with the supplier.
               </p>
 
-              {/* Stone Hubs Strip */}
-              <div className="mt-6 flex flex-wrap items-center gap-2">
-                {stoneHubs.map((hub) => (
-                  <span
-                    key={hub}
-                    className="inline-flex items-center gap-1 border border-neutral-200 bg-[#F6F5F0] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-800"
-                  >
-                    <MapPin className="h-3 w-3 text-[#8C6B43]" />
-                    {hub}
-                  </span>
-                ))}
+              {/* Editorial Inline Stone Hubs Line (No Boxes) */}
+              <div className="mt-7 flex items-center gap-3 border-l-2 border-[#8C6B43] pl-4">
+                <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-700">
+                  {stoneHubs.join("  ·  ")}
+                </p>
               </div>
             </div>
 
-            {/* Elevated Animated Stats Grid */}
+            {/* Clean Architectural Hairline Stats (No Boxes) */}
             <div
               ref={statsRef}
-              className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4"
+              className="mt-9 grid grid-cols-2 gap-y-6 border-y border-neutral-200 py-7 sm:grid-cols-4 sm:divide-x sm:divide-neutral-200"
             >
               {highlights.map((stat, idx) => (
                 <motion.div
                   key={stat.label}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: "some" }}
                   transition={{
@@ -137,9 +130,9 @@ export function AboutSection() {
                     delay: idx * 0.08,
                     ease: EDITORIAL_EASE,
                   }}
-                  className="border border-neutral-200 bg-[#F6F5F0] p-4 transition-colors duration-300 hover:border-black hover:bg-white"
+                  className={idx > 0 ? "sm:pl-6" : ""}
                 >
-                  <p className="font-serif text-3xl font-normal text-black">
+                  <p className="font-serif text-4xl font-normal tracking-tight text-black lg:text-[44px]">
                     <AnimatedStat
                       target={stat.target}
                       decimals={stat.decimals}
@@ -147,7 +140,7 @@ export function AboutSection() {
                       inView={statsInView}
                     />
                   </p>
-                  <p className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-600">
+                  <p className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-neutral-500">
                     {stat.label}
                   </p>
                 </motion.div>
@@ -157,10 +150,9 @@ export function AboutSection() {
             <div className="mt-7">
               <a
                 href="#marbles"
-                className="inline-flex items-center gap-2 bg-[#161513] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-neutral-800"
+                className="inline-flex items-center justify-center rounded-[5px] bg-[#161513] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-neutral-800"
               >
                 Explore Verified Lots
-                <ArrowRight className="h-3.5 w-3.5" />
               </a>
             </div>
           </motion.div>

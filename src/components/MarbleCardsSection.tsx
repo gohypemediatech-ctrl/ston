@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Lock, MapPin, Search, Unlock } from "lucide-react";
+import { MapPin, Search, Unlock } from "lucide-react";
 import {
   type MarbleApplication,
   type MarbleListing,
@@ -182,10 +182,7 @@ export function MarbleCardsSection({
                             View Vendor Details
                           </>
                         ) : (
-                          <>
-                            <Lock className="h-3.5 w-3.5" />
-                            Pay ₹{item.unlockFee} to Unlock Vendor
-                          </>
+                          "View Full Details"
                         )}
                       </button>
                     </div>

@@ -21,12 +21,9 @@ export function CrossedMarquee() {
             {marqueeItems.map((item) => (
               <span
                 key={`${dup}-${item}`}
-                className="inline-flex items-center whitespace-nowrap"
+                className="mx-7 whitespace-nowrap"
               >
-                <span className="mx-6">{item}</span>
-                <span aria-hidden="true" className="text-[10px] text-[#8C6B43]">
-                  ✦
-                </span>
+                {item}
               </span>
             ))}
           </div>
