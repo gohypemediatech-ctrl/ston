@@ -74,7 +74,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+      className="relative z-20 w-full border-t border-neutral-200 bg-white py-16 shadow-[0_-24px_60px_rgba(0,0,0,0.09)] sm:py-20 lg:py-24"
     >
       <div className="w-full px-4 sm:px-6 lg:px-10">
         <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">

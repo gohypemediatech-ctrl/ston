@@ -34,7 +34,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="w-full border-t border-neutral-200 bg-[#F7F6F3] text-black">
+    <footer className="relative z-20 w-full border-t border-neutral-200 bg-[#F7F6F3] text-black">
       <div className="w-full px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
         {/* Top Newsletter Bar (Favior Style) */}
         <div className="flex flex-col justify-between gap-6 border-b border-neutral-200 pb-12 lg:flex-row lg:items-center">

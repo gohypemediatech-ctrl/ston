@@ -229,8 +229,8 @@ export function ClarificationSection() {
         </div>
       </div>
 
-      {/* Centered NEED HELP? FAQs Section (Scroll-Up Reveal + Watermark) */}
-      <div className="relative w-full overflow-hidden border-b border-neutral-200 bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
+      {/* Centered NEED HELP? FAQs Section (Sticky base so AboutSection overlaps over it on scroll) */}
+      <div className="sticky top-0 z-10 w-full overflow-x-clip border-b border-neutral-200 bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
         <div className="relative mx-auto max-w-4xl">
           <motion.h3
             initial={{ opacity: 0, y: 36 }}
