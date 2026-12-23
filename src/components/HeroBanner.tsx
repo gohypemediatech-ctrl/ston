@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
@@ -9,26 +8,30 @@ const EDITORIAL_EASE = [0.16, 1, 0.3, 1] as const;
 export function HeroBanner() {
   return (
     <section className="relative w-full">
-      {/* Full-bleed, Full-Viewport-Height Hero Visual */}
+      {/* Full-bleed, Full-Viewport-Height Hero Video */}
       <div className="relative h-screen min-h-[620px] w-full overflow-hidden bg-black">
         <motion.div
-          initial={{ scale: 1.08, opacity: 0.7 }}
+          initial={{ scale: 1.06, opacity: 0.85 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1.5, delay: 1.15, ease: EDITORIAL_EASE }}
+          transition={{ duration: 1.4, delay: 1.15, ease: EDITORIAL_EASE }}
           className="absolute inset-0"
         >
-          <Image
-            src="/images/hero-marble.jpg"
-            alt="Luxury marble kitchen island and polished marble flooring"
-            fill
-            priority
-            className="object-cover object-center"
-          />
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster="/images/hero-marble.jpg"
+            className="h-full w-full object-cover object-center"
+          >
+            <source src="/videos/hero-marble.mp4" type="video/mp4" />
+          </video>
         </motion.div>
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/35" />
 
-        <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-14 sm:px-6 lg:px-8 lg:pb-20">
+        <div className="relative flex h-full w-full flex-col justify-end px-4 pb-14 sm:px-6 lg:px-10 lg:pb-20">
           <div className="max-w-2xl">
             <div className="overflow-hidden">
               <motion.h1

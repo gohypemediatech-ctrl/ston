@@ -138,6 +138,7 @@ export function QuarryCampaignBanner({
           src="/images/quarry-banner.jpg"
           alt="Monumental white and grey marble quarry terrace"
           fill
+          sizes="100vw"
           className="object-cover object-center transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
@@ -200,6 +201,7 @@ export function QuarryCampaignBanner({
                     src={slide.image}
                     alt={slide.title}
                     fill
+                    sizes="(max-width: 640px) 72vw, (max-width: 1024px) 44vw, 32vw"
                     draggable={false}
                     className="pointer-events-none object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />

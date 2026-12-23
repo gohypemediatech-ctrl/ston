@@ -76,9 +76,9 @@ export function ClarificationSection() {
       className="w-full border-y border-neutral-200 bg-[#F6F5F0] py-16 sm:py-20 lg:py-24"
     >
       <div className="w-full px-4 sm:px-6 lg:px-10">
-        {/* Interactive Split Process Block */}
+        {/* Interactive Split Process Block (Rhode-style Color Fill + Top-to-Bottom Image Reveal) */}
         <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Left: Dynamic Cross-Fading Visual Frame */}
+          {/* Left: Top-to-Bottom Sliding Visual Frame */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -86,14 +86,14 @@ export function ClarificationSection() {
             transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
             className="relative min-h-[380px] overflow-hidden bg-[#161513] lg:col-span-5 lg:min-h-[540px]"
           >
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false}>
               <motion.div
                 key={currentStep.image}
-                initial={{ opacity: 0, scale: 1.06 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
-                className="absolute inset-0"
+                initial={{ y: "-100%" }}
+                animate={{ y: "0%" }}
+                exit={{ y: "35%", opacity: 0.35 }}
+                transition={{ duration: 1.55, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-0 will-change-transform"
               >
                 <Image
                   src={currentStep.image}
@@ -105,9 +105,9 @@ export function ClarificationSection() {
               </motion.div>
             </AnimatePresence>
 
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+            <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
 
-            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+            <div className="absolute bottom-5 left-5 right-5 z-20 flex items-end justify-between gap-4">
               <div>
                 <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#D7BE98]">
                   STEP {currentStep.number} · {currentStep.tag}
@@ -126,7 +126,7 @@ export function ClarificationSection() {
             </div>
           </motion.div>
 
-          {/* Right: Interactive 01-04 Steps */}
+          {/* Right: Rhode-Style Left-to-Right Color-Fill Steps */}
           <div className="flex flex-col justify-center lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
@@ -134,10 +134,7 @@ export function ClarificationSection() {
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.75, ease: EDITORIAL_EASE }}
             >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8C6B43]">
-                DIRECT YARD WORKFLOW
-              </p>
-              <h2 className="mt-2 font-serif text-2xl font-normal tracking-normal text-black sm:text-[28px] lg:text-[40px]">
+              <h2 className="font-serif text-2xl font-normal tracking-normal text-black sm:text-[28px] lg:text-[40px]">
                 How Direct Vendor Access Works
               </h2>
             </motion.div>
@@ -159,27 +156,47 @@ export function ClarificationSection() {
                     }}
                     onClick={() => setActiveStep(idx)}
                     onMouseEnter={() => setActiveStep(idx)}
-                    className={`group relative grid w-full cursor-pointer gap-2 border p-4 text-left transition-all duration-300 sm:grid-cols-12 sm:items-center sm:gap-4 sm:p-5 ${
-                      isActive
-                        ? "border-black bg-white shadow-sm"
-                        : "border-neutral-200/90 bg-white/55 hover:border-neutral-400 hover:bg-white"
-                    }`}
+                    className="relative w-full cursor-pointer overflow-hidden border border-neutral-300/90 bg-white/75 text-left transition-colors duration-300 hover:border-black"
                   >
-                    <span
-                      className={`font-serif text-2xl transition-colors duration-300 sm:col-span-2 sm:text-3xl ${
-                        isActive ? "text-[#8C6B43]" : "text-neutral-400 group-hover:text-black"
-                      }`}
-                    >
-                      {item.number}
-                    </span>
-                    <div className="sm:col-span-10">
-                      <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-black">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-neutral-600 sm:text-[13px]">
-                        {item.description}
-                      </p>
+                    {/* Base Unfilled Layer */}
+                    <div className="grid gap-2 p-4 sm:grid-cols-12 sm:items-center sm:gap-4 sm:p-5">
+                      <span className="font-serif text-2xl text-neutral-400 sm:col-span-2 sm:text-3xl">
+                        {item.number}
+                      </span>
+                      <div className="sm:col-span-10">
+                        <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-xs leading-relaxed text-neutral-500 sm:text-[13px]">
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
+
+                    {/* Sweeping Color-Fill Layer (Fills left-to-right on active/hover, empties on leave) */}
+                    <motion.div
+                      aria-hidden="true"
+                      initial={false}
+                      animate={{
+                        clipPath: isActive
+                          ? "inset(0 0% 0 0)"
+                          : "inset(0 100% 0 0)",
+                      }}
+                      transition={{ duration: 1.45, ease: [0.22, 1, 0.36, 1] }}
+                      className="pointer-events-none absolute inset-0 grid gap-2 bg-[#161513] p-4 sm:grid-cols-12 sm:items-center sm:gap-4 sm:p-5"
+                    >
+                      <span className="font-serif text-2xl text-[#D7BE98] sm:col-span-2 sm:text-3xl">
+                        {item.number}
+                      </span>
+                      <div className="sm:col-span-10">
+                        <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-white">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-xs leading-relaxed text-neutral-300 sm:text-[13px]">
+                          {item.description}
+                        </p>
+                      </div>
+                    </motion.div>
                   </motion.button>
                 );
               })}
@@ -229,7 +246,7 @@ export function ClarificationSection() {
                       <span className="text-xs font-semibold uppercase tracking-[0.14em] text-black">
                         {faq.question}
                       </span>
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center border border-neutral-300 text-black transition-colors group-hover:border-black">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center border border-neutral-300 text-black transition-colors">
                         {isOpen ? (
                           <Minus className="h-3.5 w-3.5" />
                         ) : (
