@@ -275,9 +275,6 @@ function TileContent({
     <div className="flex h-full flex-col p-7 sm:p-9 xl:p-10">
       <div className="flex items-start justify-between">
         <LineIcon name={benefit.title} animated={animated} delay={0.42 + index * 0.09} />
-        <span className="font-display text-[22px] font-light leading-none text-ink/25">
-          {String(index + 1).padStart(2, "0")}
-        </span>
       </div>
       <h3 className="mt-10 font-sans text-[13px] font-semibold uppercase tracking-[0.28em] text-ink sm:mt-12">
         {benefit.title}
@@ -837,17 +834,12 @@ function StoneInSpace({ onSelectListing }: WhyStonSectionProps) {
     <div className="relative mt-32 sm:mt-44">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <Reveal y={16}>
-            <div className="flex items-center gap-4 text-ink/60">
-              <span className="eyebrow">Stone in the space</span>
-            </div>
-          </Reveal>
           <SplitReveal
             as="h3"
             text="See it where it lives."
             accentWords={[4]}
             accentClassName={ACCENT_LIGHT}
-            className="mt-6 font-display text-[clamp(2.1rem,3.6vw,3.4rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
+            className="font-display text-[clamp(2.1rem,3.6vw,3.4rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
           />
         </div>
         <Reveal delay={0.15} y={20}>

@@ -160,8 +160,6 @@ const ACTIVE_AHEAD = 450;
 /** Depths of the arch frames you walk through (in the gaps between slabs). */
 const PORTALS = [1200, 2400, 3600, 4800, 6000];
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 /* ─────────────────────────────────────────────────────────────
    Mode switch: true 3D corridor on large pointer devices,
    coverflow carousel on touch / small screens / reduced motion.
@@ -339,7 +337,7 @@ function Corridor({ onSelectListing }: GalleryCorridorProps) {
                 >
                   <p className="eyebrow flex items-center gap-3 text-gold">
                     {current
-                      ? `Hall ${pad(active + 1)} — ${current.material}`
+                      ? current.material
                       : "End of the hall"}
                   </p>
                   <p className="mt-2 truncate font-display text-[1.7rem] font-light leading-tight text-cream">
@@ -352,9 +350,6 @@ function Corridor({ onSelectListing }: GalleryCorridorProps) {
             <div className="w-[32%] max-w-md">
               <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.28em] text-cream/45">
                 <span>Entrance</span>
-                <span className="tabular-nums text-cream/70">
-                  {pad(Math.min(active + 1, EXHIBITS.length))} / {pad(EXHIBITS.length)}
-                </span>
               </div>
               <div className="relative mt-3 h-px w-full bg-white/15">
                 <motion.div
@@ -662,12 +657,9 @@ function Panel({ ex, index, camZ, onSelect, onWalk }: PanelProps) {
 
         {/* Plaque */}
         <div
-          className="absolute inset-x-0 flex items-start gap-[1.6vh] border-t border-cream/15 pt-[1.6vh]"
+          className="absolute inset-x-0 flex items-start border-t border-cream/15 pt-[1.6vh]"
           style={{ top: `${h + 1.6}vh` }}
         >
-          <span className="font-display text-[4vh] font-light leading-[0.8] text-gold">
-            {pad(index + 1)}
-          </span>
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline justify-between gap-[1.4vh]">
               <p className="min-w-0 truncate text-[length:max(11px,1.2vh)] font-medium uppercase tracking-[0.3em] text-cream/50">
@@ -1005,7 +997,7 @@ function Coverflow({
                 />
                 <div className="absolute inset-x-0 bottom-0 p-5 text-left">
                   <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-gold">
-                    {pad(i + 1)} · {ex.material}
+                    {ex.material}
                   </p>
                   <p className="mt-2 font-display text-[1.75rem] font-light leading-[1.05] text-cream">
                     {ex.name}
@@ -1072,7 +1064,7 @@ function Coverflow({
       <div className="site-container relative">
         <div className="flex items-center justify-between gap-6">
           <p className="eyebrow min-w-0 truncate text-cream/55" aria-live="polite">
-            Hall {pad(active + 1)} — {current?.material}
+            {current?.material}
           </p>
           <div className="flex items-center gap-1.5" aria-hidden="true">
             {EXHIBITS.map((ex, i) => (

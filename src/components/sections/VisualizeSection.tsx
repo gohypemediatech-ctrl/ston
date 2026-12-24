@@ -19,7 +19,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { useReducedMotionSafe } from "@/components/fx";
-import { Layers, Sparkles, X } from "lucide-react";
+import { Layers, X } from "lucide-react";
 import { toast } from "sonner";
 import {
   EASE_EXPO,
@@ -338,8 +338,7 @@ export function VisualizeSection() {
                 onChange={handleFile}
               />
             </div>
-            <p className="mt-6 flex items-center gap-2 text-[13px] text-ink/50">
-              <Sparkles className="h-4 w-4 text-gold" strokeWidth={1.5} aria-hidden="true" />
+            <p className="mt-6 text-[13px] text-ink/50">
               Floor in one stone, wall in another — preview them together.
             </p>
           </Reveal>

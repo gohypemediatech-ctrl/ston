@@ -396,22 +396,17 @@ export function ProductRail({
     <div className="relative">
       <div className="site-container flex items-end justify-between gap-6">
         <div className="min-w-0">
-          <p className={`eyebrow truncate ${dark ? "text-cream/50" : "text-ink/50"}`}>
-            {note}
-          </p>
+          {note && (
+            <p className={`eyebrow truncate ${dark ? "text-cream/50" : "text-ink/50"}`}>
+              {note}
+            </p>
+          )}
           <h3
-            className={`mt-3 flex items-baseline gap-3 font-display text-[1.7rem] font-light leading-none tracking-[-0.01em] sm:text-[2rem] ${
+            className={`${note ? "mt-3" : ""} font-display text-[1.7rem] font-light leading-none tracking-[-0.01em] sm:text-[2rem] ${
               dark ? "text-cream" : "text-ink"
             }`}
           >
             {label}
-            <span
-              className={`font-sans text-[12px] tabular-nums tracking-[0.12em] ${
-                dark ? "text-gold" : "text-plum"
-              }`}
-            >
-              {pad2(items.length)}
-            </span>
           </h3>
         </div>
         <div className="flex shrink-0 items-center gap-5">
@@ -715,11 +710,6 @@ export function ShopBySpace(props: ShopRailProps) {
                 )}
                 {!on && <span className="absolute inset-0 rounded-full border border-cream/15" />}
                 <span className="relative">{t.label}</span>
-                <span
-                  className={`relative text-[11px] tabular-nums ${on ? "text-plum" : "text-cream/40"}`}
-                >
-                  {pad2(counts[t.app])}
-                </span>
               </button>
             );
           })}
@@ -739,7 +729,7 @@ export function ShopBySpace(props: ShopRailProps) {
               {...props}
               tone="dark"
               label={tab.label}
-              note={tab.note}
+              note=""
               items={items}
             />
           </motion.div>
@@ -784,14 +774,14 @@ export function ShopByOrigin(props: ShopRailProps) {
         {...props}
         tone="dark"
         label={copy.rails.imported.label}
-        note={copy.rails.imported.note}
+        note=""
         items={imported}
       />
       <ProductRail
         {...props}
         tone="dark"
         label={copy.rails.indian.label}
-        note={copy.rails.indian.note}
+        note=""
         items={indian}
       />
       <ProductRail

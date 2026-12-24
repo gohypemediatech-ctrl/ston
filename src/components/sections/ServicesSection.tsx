@@ -10,7 +10,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { useReducedMotionSafe } from "@/components/fx";
-import { Check, ShieldCheck, Sparkles } from "lucide-react";
+import { Check, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import {
   EASE_EXPO,
@@ -228,9 +228,8 @@ export function ServicesSection() {
         {/* Render credit packs -------------------------------------------- */}
         <div className="mt-24 grid gap-10 border-t border-cream/10 pt-14 lg:mt-32 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pt-16">
           <Reveal y={24} className="lg:col-span-4">
-            <span className="flex items-center gap-3 text-gold-soft">
-              <Sparkles aria-hidden="true" className="h-4 w-4" strokeWidth={1.4} />
-              <span className="eyebrow">Visualize it</span>
+            <span className="eyebrow text-gold-soft">
+              Visualize it
             </span>
             <h3 className="mt-5 font-display text-[clamp(1.9rem,2.7vw,2.5rem)] font-light leading-[1] tracking-[-0.01em] text-cream">
               Render credit <span className="text-vein">packs</span>
