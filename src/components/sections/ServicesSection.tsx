@@ -4,12 +4,12 @@ import { useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import { Check, ShieldCheck, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -111,7 +111,7 @@ function Eyebrow({ children }: { children: string }) {
 /* ── Section ──────────────────────────────────────────────── */
 
 export function ServicesSection() {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const headerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: headerRef,
@@ -253,7 +253,7 @@ export function ServicesSection() {
 /* ── Core service slab ────────────────────────────────────── */
 
 function CoreSlab({ service, index }: { service: CoreService; index: number }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const visual = CORE_VISUALS[index] ?? CORE_VISUALS[0];
   const action = CORE_ACTIONS[index] ?? CORE_ACTIONS[0];
   const featured = Boolean(service.featured);
@@ -486,7 +486,7 @@ function SlabEdges({ featured }: { featured: boolean }) {
 
 function PlansFan() {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const isDesktop = useIsDesktop();
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -538,7 +538,7 @@ function PlanSlab({
   progress: MotionValue<number>;
   fan: boolean;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const pos = index - 1; // -1 left · 0 centre · 1 right
   const featured = Boolean(plan.featured);
   const action = PLAN_ACTIONS[index] ?? PLAN_ACTIONS[0];

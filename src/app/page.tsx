@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { AuthModal, type DemoUser } from "@/components/AuthModal";
-import { IntroLoader } from "@/components/IntroLoader";
-import { VendorUnlockModal } from "@/components/VendorUnlockModal";
+import { AuthModal } from "@/components/AuthModal";
+import { IntroLoader, useIntroDelay } from "@/components/IntroLoader";
+import { resetSmoothScroll } from "@/components/SmoothScroll";
 import { CursorFollower } from "@/components/chrome/CursorFollower";
 import { ScrollProgress } from "@/components/chrome/ScrollProgress";
+import { SkipLink } from "@/components/chrome/SkipLink";
 import { SiteNav } from "@/components/chrome/SiteNav";
 import { CollectionSection } from "@/components/sections/CollectionSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -31,48 +33,31 @@ import { WhyStonSection } from "@/components/sections/WhyStonSection";
 import { FEATURES } from "@/data/site";
 import {
   MARBLE_LISTINGS,
+  lotHref,
   type MarbleApplication,
   type MarbleListing,
 } from "@/data/marbles";
+import { signIn, signOut, useReservedIds, useUser } from "@/lib/store";
 
 export default function HomePage() {
   const [activeApplication, setActiveApplication] = useState<
     MarbleApplication | "All"
   >("All");
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedListing, setSelectedListing] = useState<MarbleListing | null>(
-    null
-  );
-  const [unlockedIds, setUnlockedIds] = useState<string[]>([]);
-  const [user, setUser] = useState<DemoUser | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
+  const router = useRouter();
+  const user = useUser();
+  const unlockedIds = useReservedIds();
+  const navDelay = useIntroDelay(1.75);
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("ston_user");
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (saved) setUser(JSON.parse(saved));
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
-
-  const handleLoginSuccess = (loggedInUser: DemoUser) => {
-    setUser(loggedInUser);
-    try {
-      localStorage.setItem("ston_user", JSON.stringify(loggedInUser));
-    } catch {
-      // ignore storage errors
-    }
+  // Every "view lot" in the page opens that lot's product page.
+  const openListing = (listing: MarbleListing) => {
+    resetSmoothScroll();
+    router.push(lotHref(listing.id));
   };
 
   const handleLogout = () => {
-    setUser(null);
-    try {
-      localStorage.removeItem("ston_user");
-    } catch {
-      // ignore storage errors
-    }
+    signOut();
     toast.info("Logged out");
   };
 
@@ -91,16 +76,11 @@ export default function HomePage() {
     });
   }, [activeApplication, searchQuery]);
 
-  const handleUnlock = (listingId: string) => {
-    setUnlockedIds((prev) =>
-      prev.includes(listingId) ? prev : [...prev, listingId]
-    );
-  };
-
   return (
     <div className="relative flex min-h-screen flex-col bg-ink text-foreground">
       <IntroLoader />
-      <ScrollProgress />
+      <SkipLink />
+      <ScrollProgress delay={navDelay} />
       <CursorFollower />
 
       <SiteNav
@@ -108,15 +88,13 @@ export default function HomePage() {
         user={user}
         onOpenAuth={() => setAuthOpen(true)}
         onLogout={handleLogout}
+        entranceDelay={navDelay}
       />
 
-      <main className="relative flex-1">
+      <main id="content" tabIndex={-1} className="relative flex-1 outline-none">
         <Hero3D />
         <StorySection />
-        <ShopArrivals
-          unlockedIds={unlockedIds}
-          onSelectListing={setSelectedListing}
-        />
+        <ShopArrivals unlockedIds={unlockedIds} />
         <MarqueeBand />
         <HowItWorks />
         <CollectionSection
@@ -126,21 +104,15 @@ export default function HomePage() {
           searchQuery={searchQuery}
           onChangeSearch={setSearchQuery}
           unlockedIds={unlockedIds}
-          onSelectListing={setSelectedListing}
+          onSelectListing={openListing}
         />
-        <GalleryCorridor onSelectListing={setSelectedListing} />
+        <GalleryCorridor onSelectListing={openListing} />
         <VisualizeSection />
         {/* Hidden feature — see FEATURES.services in src/data/site.ts */}
         {FEATURES.services && <ServicesSection />}
-        <ShopBySpace
-          unlockedIds={unlockedIds}
-          onSelectListing={setSelectedListing}
-        />
-        <WhyStonSection onSelectListing={setSelectedListing} />
-        <ShopByOrigin
-          unlockedIds={unlockedIds}
-          onSelectListing={setSelectedListing}
-        />
+        <ShopBySpace unlockedIds={unlockedIds} />
+        <WhyStonSection onSelectListing={openListing} />
+        <ShopByOrigin unlockedIds={unlockedIds} />
         <VendorsSection />
         <TeamSection />
         <JournalSection />
@@ -150,19 +122,10 @@ export default function HomePage() {
 
       <SiteFooter />
 
-      <VendorUnlockModal
-        listing={selectedListing}
-        isUnlocked={
-          selectedListing ? unlockedIds.includes(selectedListing.id) : false
-        }
-        onUnlock={handleUnlock}
-        onClose={() => setSelectedListing(null)}
-      />
-
       <AuthModal
         open={authOpen}
         onClose={() => setAuthOpen(false)}
-        onLoginSuccess={handleLoginSuccess}
+        onLoginSuccess={signIn}
       />
     </div>
   );

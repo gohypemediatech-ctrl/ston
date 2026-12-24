@@ -12,12 +12,12 @@ import {
   useInView,
   useMotionTemplate,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import { toast } from "sonner";
 import {
   Counter,
@@ -244,7 +244,7 @@ function VendorPitch() {
 /** The showroom image set deep inside a passe-partout, with floating glass chips. */
 function VendorWindow() {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "center 0.6"],
@@ -403,7 +403,7 @@ function FloatChip({
   z: number;
   delay: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   return (
     <motion.div
       className={`absolute z-10 ${className ?? ""}`}
@@ -529,7 +529,7 @@ function NetworkStats() {
 /** Table-top dotted India: a stone plate laid back in 3D that rises as it scrolls in. */
 function IndiaMap() {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useReducedMotionSafe();
   const compact = useCompact();
   const play = useInView(wrapRef, { once: true, amount: 0.25 });
   const { scrollYProgress } = useScroll({

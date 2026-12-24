@@ -6,12 +6,12 @@ import {
   useMotionTemplate,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import {
   Counter,
   Parallax,
@@ -83,7 +83,7 @@ function Statement() {
 /** Slowly turning circular seal — rotation is tied to scroll. */
 function StoryBadge() {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -306,7 +306,7 @@ function DepthFrame({
 
 /** Hand-drawn gold "vein" that draws itself across the collage on scroll. */
 function VeinLines({ progress }: { progress: MotionValue<number> }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const branchA = useTransform(progress, [0.25, 0.85], [0, 1]);
   const branchB = useTransform(progress, [0.5, 1], [0, 1]);
   const full = useMotionValue(1);
@@ -456,7 +456,7 @@ const OVERLAY_NOTE = `${STORY.body[1].split(". ")[0]}.`;
 function VideoWindow() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const [statsOn, setStatsOn] = useState(false);
 
   const { scrollYProgress } = useScroll({

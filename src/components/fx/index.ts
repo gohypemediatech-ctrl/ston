@@ -7,3 +7,4 @@ export { TiltCard } from "./TiltCard";
 export { Magnetic } from "./Magnetic";
 export { Counter } from "./Counter";
 export { StonButton } from "./StonButton";
+export { useReducedMotionSafe } from "./useReducedMotionSafe";

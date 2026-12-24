@@ -409,7 +409,6 @@ const SAMPLE_LISTINGS: MarbleListing[] = [
     unlockFee: 149,
     image: "/images/ston/swatches/emperador-dark.jpg",
     swatch: "/images/ston/swatches/emperador-dark.jpg",
-    room: "/images/editorial-nero.jpg",
     source: "Imported",
     isNew: true,
     description:
@@ -429,7 +428,6 @@ const SAMPLE_LISTINGS: MarbleListing[] = [
     unlockFee: 199,
     image: "/images/ston/swatches/rosso-levanto.jpg",
     swatch: "/images/ston/swatches/rosso-levanto.jpg",
-    room: "/images/editorial-nero.jpg",
     source: "Imported",
     isNew: true,
     description:
@@ -548,7 +546,6 @@ const SAMPLE_LISTINGS: MarbleListing[] = [
     unlockFee: 99,
     image: "/images/ston/swatches/kota-blue.jpg",
     swatch: "/images/ston/swatches/kota-blue.jpg",
-    room: "/images/banner-stairs.jpg",
     source: "Indian",
     description:
       "Dense blue-grey limestone that stays cool underfoot and resists wear — honed for verandas, stairs and high-traffic floors.",
@@ -605,7 +602,6 @@ const SAMPLE_LISTINGS: MarbleListing[] = [
     unlockFee: 99,
     image: "/images/ston/swatches/babarmal-pink.jpg",
     swatch: "/images/ston/swatches/babarmal-pink.jpg",
-    room: "/images/quarry-banner.jpg",
     source: "Indian",
     isNew: true,
     description:
@@ -619,3 +615,36 @@ export const MARBLE_LISTINGS: MarbleListing[] = [...FEATURED_LISTINGS, ...SAMPLE
 
 /** Number of lots the Collection grid shows before "Show all". */
 export const FEATURED_COUNT = FEATURED_LISTINGS.length;
+
+/* ── Lookups for the product (lot) pages ────────────────────────────── */
+
+/** URL of a lot's product page. */
+export const lotHref = (id: string) => `/stones/${id}`;
+
+export const getListing = (id: string) => MARBLE_LISTINGS.find((l) => l.id === id);
+
+/**
+ * Lots that suit the same buyer: same category first, then shared rooms,
+ * same source and a similar price.
+ */
+export function relatedListings(item: MarbleListing, limit = 8): MarbleListing[] {
+  return MARBLE_LISTINGS.filter((l) => l.id !== item.id)
+    .map((l) => {
+      let score = l.categoryId === item.categoryId ? 3 : 0;
+      score += l.applications.filter((a) => item.applications.includes(a)).length;
+      if (l.source === item.source) score += 1;
+      score +=
+        (2 * Math.min(l.pricePerSqFt, item.pricePerSqFt)) /
+        Math.max(l.pricePerSqFt, item.pricePerSqFt);
+      return { l, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((x) => x.l);
+}
+
+/** The lot after this one in the gallery order (wraps around). */
+export function nextListing(item: MarbleListing): MarbleListing {
+  const i = MARBLE_LISTINGS.findIndex((l) => l.id === item.id);
+  return MARBLE_LISTINGS[(i + 1) % MARBLE_LISTINGS.length];
+}

@@ -6,8 +6,8 @@ import {
   AnimatePresence,
   motion,
   useIsPresent,
-  useReducedMotion,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import { Lock, Mail, Phone, User, X } from "lucide-react";
 import { toast } from "sonner";
 import { setScrollLocked } from "@/components/SmoothScroll";
@@ -48,7 +48,7 @@ function AuthDialog({
   onClose: () => void;
   onLoginSuccess: (user: DemoUser) => void;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const isPresent = useIsPresent();
   const firstFieldRef = useRef<HTMLInputElement>(null);
   const [mode, setMode] = useState<Mode>("login");

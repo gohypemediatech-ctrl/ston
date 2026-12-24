@@ -14,13 +14,13 @@ import {
   animate,
   motion,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
   type Variants,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import { ArrowUpRight } from "lucide-react";
 import { MARBLE_LISTINGS, type MarbleListing } from "@/data/marbles";
 import { SPACES, WHY_STON } from "@/data/site";
@@ -202,7 +202,7 @@ function LineIcon({
   animated: boolean;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const shapes = ICONS[name] ?? FALLBACK_ICON;
   const live = animated && !reduce;
 
@@ -494,7 +494,7 @@ const FLOATERS = [
 ];
 
 function AudienceSwitcher() {
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useReducedMotionSafe();
   const audiences = WHY_STON.audiences;
   const [state, setState] = useState({ active: 0, prev: 0, flip: 0 });
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -822,7 +822,7 @@ function SpaceCard({
 }
 
 function StoneInSpace({ onSelectListing }: WhyStonSectionProps) {
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useReducedMotionSafe();
   const isMd = useSyncExternalStore(subscribeMd, getMd, getMdServer);
   const rowRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({

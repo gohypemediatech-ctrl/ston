@@ -1,13 +1,15 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { EASE_EXPO } from "./ease";
+import { useReducedMotionSafe } from "./useReducedMotionSafe";
 
 type Tag = "h1" | "h2" | "h3" | "h4" | "p" | "span" | "div";
 
 interface SplitRevealProps {
   text: string;
   as?: Tag;
+  id?: string;
   className?: string;
   /** Class applied to each word wrapper (e.g. accent colour). */
   wordClassName?: string;
@@ -29,6 +31,7 @@ interface SplitRevealProps {
 export function SplitReveal({
   text,
   as = "h2",
+  id,
   className,
   wordClassName,
   delay = 0,
@@ -39,7 +42,8 @@ export function SplitReveal({
   once = true,
   immediate = false,
 }: SplitRevealProps) {
-  const reduce = useReducedMotion();
+  // False until hydrated, so the server and first client render agree.
+  const reduce = useReducedMotionSafe();
   const Comp = motion[as];
   const words = text.split(" ");
 
@@ -69,6 +73,7 @@ export function SplitReveal({
 
   return (
     <Comp
+      id={id}
       aria-label={text}
       className={className}
       variants={container}

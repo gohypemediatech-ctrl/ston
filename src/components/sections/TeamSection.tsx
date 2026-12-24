@@ -4,11 +4,11 @@ import { useRef } from "react";
 import Image from "next/image";
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import {
   EASE_EXPO,
   Parallax,
@@ -27,7 +27,7 @@ const GIANT = TEAM.title.replace(/\.$/, "");
 
 export function TeamSection() {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -114,7 +114,7 @@ function MemberCard({
   member: (typeof TEAM.members)[number];
   index: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const fromLeft = index % 2 === 0;
 
   return (

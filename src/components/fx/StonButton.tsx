@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Magnetic } from "./Magnetic";
+import { useSiteLinks } from "@/components/chrome/useSiteLinks";
 
 type Variant =
   | "cream" // solid cream on dark sections
@@ -47,9 +48,10 @@ export function StonButton({
   type = "button",
   size = "md",
 }: StonButtonProps) {
+  const { resolve, navigate } = useSiteLinks();
   const sizing =
     size === "lg" ? "h-14 px-8 text-[12px]" : "h-12 px-6 text-[11px]";
-  const classes = `group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full font-medium uppercase tracking-[0.22em] transition-colors duration-500 ${sizing} ${VARIANTS[variant]} ${className ?? ""}`;
+  const classes = `group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full font-medium uppercase tracking-[0.22em] transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${sizing} ${VARIANTS[variant]} ${className ?? ""}`;
 
   const inner = (
     <>
@@ -69,7 +71,14 @@ export function StonButton({
   );
 
   const el = href ? (
-    <a href={href} onClick={onClick} className={classes}>
+    <a
+      href={resolve(href)}
+      onClick={(e) => {
+        onClick?.();
+        navigate(e);
+      }}
+      className={classes}
+    >
       {inner}
     </a>
   ) : (

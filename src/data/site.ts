@@ -491,3 +491,96 @@ export const SPACES = [
     listingId: "nero-marquina-gold",
   },
 ];
+
+/** Section ids on the home page — links to these resolve to "/#id" from other pages. */
+export const HOME_SECTION_IDS = [
+  "story",
+  "shop",
+  "shop-spaces",
+  "shop-origins",
+  "how",
+  "collection",
+  "gallery",
+  "visualize",
+  "services",
+  "why",
+  "vendors",
+  "team",
+  "journal",
+  "faq",
+  "contact",
+];
+
+/** Product (lot) page copy. Facts about each lot come from src/data/marbles.ts. */
+export const PRODUCT = {
+  viewer: {
+    tabs: { slab: "3D slab", close: "Close-up", space: "In a space" },
+    hint: "Drag to turn the slab",
+    zoomHint: "Move to zoom",
+  },
+  estimator: {
+    title: "Estimate your stone",
+    area: "Area to cover",
+    wastage: "Add 10% for cuts and wastage",
+    total: "Estimated stone cost",
+    note: "Estimate for the stone only, at the listed lot price. Cutting, transport and installation are not included.",
+    belowMin: (min: number) => `The vendor's minimum order is ${min.toLocaleString("en-IN")} sq.ft.`,
+    overStock: (stock: number) =>
+      `This lot holds ${stock.toLocaleString("en-IN")} sq.ft — your expert can find a matching lot for the rest.`,
+  },
+  assurances: [
+    { title: "Inspected by STON", body: "Checked for thickness, finish and vein continuity before it was listed." },
+    { title: "Free 48-hour hold", body: "Reserve now. No advance payment is collected at this step." },
+    { title: "See it in person", body: "Your expert arranges a visit to the vendor's stockyard." },
+  ],
+  closeUp: {
+    eyebrow: "Up close",
+    title: "Every vein, before you commit.",
+    body: "A lot is cut from one block, so the slabs you reserve carry this same character from the first to the last.",
+  },
+  specs: {
+    eyebrow: "Specification",
+    title: "The lot, in detail.",
+  },
+  finishes: {
+    Polished:
+      "A high-gloss face that deepens the colour and makes every vein read. Seal kitchen tops and wipe spills promptly.",
+    Honed:
+      "Smooth and matte, with no mirror reflection. Softer underfoot, less slippery than polished, and etching shows less.",
+    Leather:
+      "A soft, textured sheen that feels good to the touch and hides fingerprints, water spots and etching well.",
+    Brushed:
+      "A gently worn, textured surface with an aged look and good grip — suited to steps and busy floors.",
+  },
+  spaces: {
+    eyebrow: "Where it works",
+    title: "Made for the rooms you're planning.",
+    items: {
+      Kitchen: { label: "Kitchen", body: "Countertops, islands and backsplashes.", image: "/images/hero-marble.jpg" },
+      Floor: { label: "Floors", body: "Living rooms, halls and lobbies.", image: "/images/arrival-makrana-albeta.jpg" },
+      Stairs: { label: "Staircases", body: "Treads, risers and landings.", image: "/images/banner-stairs.jpg" },
+      Wall: { label: "Walls & features", body: "Feature walls, cladding and vanities.", image: "/images/arrival-statuario-vanity.jpg" },
+    },
+  },
+  journey: {
+    eyebrow: "From quarry to site",
+    title: "How this lot reaches you.",
+    steps: [
+      { title: "Reserve the lot", body: "Hold it for 48 hours. No advance payment is collected at this step." },
+      { title: "Meet your expert", body: "A STON expert connects you with the vendor and shares their details." },
+      { title: "Inspect at the yard", body: "See the actual slabs at the vendor's stockyard before you decide." },
+      { title: "Finalise and deliver", body: "Vendors coordinate insured transport and crating to your site, anywhere in India." },
+    ],
+  },
+  vendor: {
+    eyebrow: "The vendor",
+    locked: "Vendor name and contact details are shared once you reserve.",
+  },
+  faq: { eyebrow: "Before you reserve", title: "Good to know." },
+  related: {
+    eyebrow: "You may also like",
+    title: "More lots in this spirit.",
+    body: "Picked for the same rooms, a similar look and a similar price.",
+  },
+  next: "Next lot",
+};

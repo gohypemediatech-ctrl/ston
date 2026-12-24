@@ -83,9 +83,11 @@ html.lenis body {
     --gutter: 2rem;
   }
 }
+/* lg+: wide enough that the fixed side rail (ScrollProgress) runs in the
+   right gutter without touching content. */
 @media (min-width: 1024px) {
   :root {
-    --gutter: 3.5rem;
+    --gutter: 4.5rem;
   }
 }
 @media (min-width: 1536px) {
@@ -349,6 +351,32 @@ body {
   animation: scroll-cue 1.8s var(--ease-silk) infinite;
 }
 
+/* Side rail: the badge's slow idle turn and the scroll arrow's nudge. */
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-ring-spin {
+  transform-origin: 50% 50%;
+  animation: ring-spin 28s linear infinite;
+}
+
+@keyframes rail-arrow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+.animate-rail-arrow {
+  animation: rail-arrow 2.2s var(--ease-silk) infinite;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -364,7 +392,9 @@ body {
   .animate-marquee,
   .animate-marquee-reverse,
   .animate-pulse-ring,
-  .animate-scroll-cue {
+  .animate-scroll-cue,
+  .animate-ring-spin,
+  .animate-rail-arrow {
     animation: none !important;
   }
 }

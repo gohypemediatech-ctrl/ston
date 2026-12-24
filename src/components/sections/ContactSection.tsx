@@ -12,11 +12,11 @@ import Image from "next/image";
 import {
   motion,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import { ArrowUpRight, ChevronDown, Paperclip, X } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -51,7 +51,7 @@ function splitStat(v: string): [string, string] {
 export function ContactSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
 
   /* ── panel lifts flat as it scrolls in ─────────────────────────────── */
   const { scrollYProgress } = useScroll({

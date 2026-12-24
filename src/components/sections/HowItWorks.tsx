@@ -9,12 +9,12 @@ import {
   useMotionTemplate,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import { Parallax, Reveal, SplitReveal, SPRING_SOFT } from "@/components/fx";
 import { HOW_IT_WORKS } from "@/data/site";
 
@@ -148,7 +148,7 @@ export function HowItWorks() {
    ───────────────────────────────────────────────────────────── */
 
 function PinnedStage() {
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useReducedMotionSafe();
   const wrapRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 

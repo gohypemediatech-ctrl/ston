@@ -7,10 +7,10 @@ import {
   motion,
   useIsPresent,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import {
   ArrowUpRight,
   Building2,
@@ -78,7 +78,7 @@ interface ListingDialogProps {
 }
 
 function ListingDialog({ listing, isUnlocked, onUnlock, onClose }: ListingDialogProps) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const isPresent = useIsPresent();
   const panelRef = useRef<HTMLDivElement>(null);
   const [submitted, setSubmitted] = useState(false);
@@ -116,6 +116,7 @@ function ListingDialog({ listing, isUnlocked, onUnlock, onClose }: ListingDialog
     );
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onCloseRef.current();
+      if (e.key === "Tab") trapTab(e, panelRef.current);
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -348,7 +349,11 @@ function ListingDialog({ listing, isUnlocked, onUnlock, onClose }: ListingDialog
                       transition={{ duration: 0.8, ease: EASE_EXPO }}
                       style={{ transformOrigin: "50% 0%", transformPerspective: 1000 }}
                     >
-                      <ReservationStatus justReserved={submitted} />
+                      <ReservationStatus
+                        justReserved={submitted}
+                        // The form that had focus is gone: hand focus to the result.
+                        onShown={(heading) => submitted && heading?.focus({ preventScroll: true })}
+                      />
                       {isUnlocked && (
                         <VendorDesk listing={listing} onCopy={copyText} />
                       )}
@@ -502,7 +507,18 @@ function Field({
 }
 
 /* ── Status timeline after reserving ──────────────────────────────────── */
-function ReservationStatus({ justReserved }: { justReserved: boolean }) {
+function ReservationStatus({
+  justReserved,
+  onShown,
+}: {
+  justReserved: boolean;
+  onShown?: (heading: HTMLHeadingElement | null) => void;
+}) {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const onShownRef = useRef(onShown);
+  useEffect(() => {
+    onShownRef.current?.(headingRef.current);
+  }, []);
   return (
     <div className="rounded-2xl border border-ink/10 bg-white/70 p-5 sm:p-7">
       <div className="flex items-center gap-4">
@@ -515,7 +531,11 @@ function ReservationStatus({ justReserved }: { justReserved: boolean }) {
           <Check aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
         </motion.span>
         <div>
-          <h3 className="font-display text-[28px] font-light leading-none text-ink">
+          <h3
+            ref={headingRef}
+            tabIndex={-1}
+            className="font-display text-[28px] font-light leading-none text-ink outline-none"
+          >
             Lot <em className="text-plum">reserved</em>
           </h3>
           <p className="mt-1.5 text-[13px] text-ink/55">
@@ -681,4 +701,26 @@ function DeskRow({
       </button>
     </div>
   );
+}
+
+/** Keep Tab / Shift+Tab inside the dialog panel. */
+function trapTab(e: KeyboardEvent, root: HTMLElement | null) {
+  if (!root) return;
+  const items = Array.from(
+    root.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter((el) => el.getClientRects().length > 0);
+  if (items.length === 0) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  const active = document.activeElement;
+  const outside = !(active instanceof Node) || !root.contains(active) || active === root;
+  if (e.shiftKey && (active === first || outside)) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && (active === last || outside)) {
+    e.preventDefault();
+    first.focus();
+  }
 }

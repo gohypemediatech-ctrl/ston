@@ -4,14 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import { SPRING_SCROLL, StonButton } from "@/components/fx";
 import { BRAND, FOOTER_LINKS } from "@/data/site";
+import { useSiteLinks } from "@/components/chrome/useSiteLinks";
+import { scrollToPageEnd } from "@/components/SmoothScroll";
 
 const BOTTOM_LINKS = [
   { label: "WhatsApp", href: BRAND.whatsapp, external: true },
@@ -30,9 +32,10 @@ const BOTTOM_LINKS = [
  * curtain is switched off and the footer flows normally.
  */
 export function SiteFooter() {
+  const { resolve, navigate } = useSiteLinks();
   const footerRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const [curtain, setCurtain] = useState<{ on: boolean; h: number }>({
     on: false,
     h: 0,
@@ -76,6 +79,14 @@ export function SiteFooter() {
     <footer
       ref={footerRef}
       id="footer"
+      // The curtain is fixed under the page until scrolled to, so the browser
+      // won't scroll a focused footer link into view on its own: do it here.
+      onFocus={() => {
+        const el = footerRef.current;
+        if (curtain.on && el && el.getBoundingClientRect().bottom - window.innerHeight > 1) {
+          scrollToPageEnd();
+        }
+      }}
       className="relative bg-ink text-cream"
       style={{
         height: curtain.on ? curtain.h : undefined,
@@ -183,7 +194,8 @@ export function SiteFooter() {
                 {BOTTOM_LINKS.map((l) => (
                   <li key={l.label}>
                     <a
-                      href={l.href}
+                      href={resolve(l.href)}
+                      onClick={navigate}
                       {...(l.external
                         ? { target: "_blank", rel: "noreferrer" }
                         : {})}
@@ -227,9 +239,11 @@ function FooterTagline({ text }: { text: string }) {
 }
 
 function FooterLink({ href, children }: { href: string; children: string }) {
+  const { resolve, navigate } = useSiteLinks();
   return (
     <a
-      href={href}
+      href={resolve(href)}
+      onClick={navigate}
       className="group relative inline-flex min-h-11 items-center text-[14px] font-light text-cream/70 transition-colors duration-500 hover:text-cream focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-gold sm:text-[15px] lg:min-h-10"
     >
       <span className="relative">

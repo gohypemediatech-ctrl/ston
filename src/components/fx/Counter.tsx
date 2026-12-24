@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { animate, useInView, useReducedMotion } from "framer-motion";
+import { animate, useInView } from "framer-motion";
+import { useReducedMotionSafe } from "./useReducedMotionSafe";
 import { EASE_EXPO } from "./ease";
 
 interface CounterProps {
@@ -24,7 +25,7 @@ export function Counter({
 }: CounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const format = (n: number) =>
     n.toLocaleString("en-IN", {
       minimumFractionDigits: decimals,

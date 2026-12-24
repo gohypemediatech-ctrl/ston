@@ -1,8 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { motion } from "framer-motion";
 import { EASE_EXPO } from "./ease";
+import { useReducedMotionSafe } from "./useReducedMotionSafe";
+
+const VISIBLE = { opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" };
 
 interface RevealProps {
   children: ReactNode;
@@ -17,7 +20,10 @@ interface RevealProps {
   as?: "div" | "li" | "span" | "p" | "article";
 }
 
-/** Fades + rises children into view. Optional 3D tilt. */
+/**
+ * Fades + rises children into view. Optional 3D tilt. If keyboard focus lands
+ * inside before it has scrolled in, it shows at once.
+ */
 export function Reveal({
   children,
   className,
@@ -28,7 +34,9 @@ export function Reveal({
   once = true,
   as = "div",
 }: RevealProps) {
-  const reduce = useReducedMotion();
+  // False until hydrated, so the server and first client render agree.
+  const reduce = useReducedMotionSafe();
+  const [focused, setFocused] = useState(false);
   const Comp = motion[as];
 
   return (
@@ -44,9 +52,11 @@ export function Reveal({
               filter: "blur(6px)",
             }
       }
-      whileInView={{ opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" }}
+      animate={focused ? VISIBLE : undefined}
+      whileInView={VISIBLE}
       viewport={{ once, amount: 0.25 }}
-      transition={{ duration, delay, ease: EASE_EXPO }}
+      onFocusCapture={focused ? undefined : () => setFocused(true)}
+      transition={focused ? { duration: 0.3, ease: EASE_EXPO } : { duration, delay, ease: EASE_EXPO }}
       style={tilt ? { transformPerspective: 1000, transformOrigin: "50% 100%" } : undefined}
     >
       {children}

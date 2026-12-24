@@ -4,9 +4,9 @@ import { useRef, type ReactNode } from "react";
 import {
   motion,
   useMotionValue,
-  useReducedMotion,
   useSpring,
 } from "framer-motion";
+import { useReducedMotionSafe } from "./useReducedMotionSafe";
 
 interface MagneticProps {
   children: ReactNode;
@@ -18,7 +18,7 @@ interface MagneticProps {
 /** Element gently follows the cursor while hovered. */
 export function Magnetic({ children, className, strength = 0.35 }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 200, damping: 15, mass: 0.3 });

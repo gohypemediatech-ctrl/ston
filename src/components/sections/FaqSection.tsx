@@ -4,11 +4,11 @@ import { useId, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import { ArrowUpRight, Plus } from "lucide-react";
 import {
   EASE_EXPO,
@@ -33,7 +33,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  */
 export function FaqSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const [open, setOpen] = useState<number | null>(0);
   const [shown, setShown] = useState(0);
 

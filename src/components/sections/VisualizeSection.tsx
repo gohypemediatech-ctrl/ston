@@ -14,11 +14,11 @@ import {
   AnimatePresence,
   motion,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import { Layers, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -137,7 +137,7 @@ function SwatchTexture({ stone, sizes }: { stone: Stone; sizes: string }) {
 }
 
 export function VisualizeSection() {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const isLg = useIsLg();
   const sectionRef = useRef<HTMLElement>(null);
   const faceRef = useRef<HTMLDivElement>(null);

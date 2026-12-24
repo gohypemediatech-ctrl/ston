@@ -4,12 +4,12 @@ import { useRef, type ReactNode } from "react";
 import Image from "next/image";
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
 import { SPRING_SCROLL } from "./ease";
+import { useReducedMotionSafe } from "./useReducedMotionSafe";
 
 interface ParallaxProps {
   children: ReactNode;
@@ -42,7 +42,7 @@ export function Parallax({
   smooth = true,
 }: ParallaxProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -102,7 +102,7 @@ export function ParallaxImage({
   priority,
 }: ParallaxImageProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],

@@ -11,14 +11,16 @@ import {
   type ReactNode,
 } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   AnimatePresence,
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, MapPin } from "lucide-react";
 import {
   EASE_EXPO,
@@ -30,10 +32,13 @@ import {
 } from "@/components/fx";
 import {
   MARBLE_LISTINGS,
+  lotHref,
   type MarbleApplication,
   type MarbleListing,
 } from "@/data/marbles";
 import { SHOP } from "@/data/site";
+import { useSiteLinks } from "@/components/chrome/useSiteLinks";
+import { resetSmoothScroll } from "@/components/SmoothScroll";
 
 /* ─────────────────────────────────────────────────────────────
    Shared
@@ -43,7 +48,6 @@ type Tone = "light" | "dark";
 
 export interface ShopRailProps {
   unlockedIds: string[];
-  onSelectListing: (listing: MarbleListing) => void;
 }
 
 const FOCUS_RING =
@@ -78,7 +82,6 @@ function ProductCard({
   unlocked,
   reduce,
   skipBadge,
-  onSelect,
 }: {
   item: MarbleListing;
   index: number;
@@ -86,8 +89,9 @@ function ProductCard({
   unlocked: boolean;
   reduce: boolean;
   skipBadge?: string;
-  onSelect: (listing: MarbleListing) => void;
 }) {
+  const router = useRouter();
+  const href = lotHref(item.id);
   const dark = tone === "dark";
   const badge = badgeFor(item, skipBadge);
   const roomImage = item.room ?? (item.image !== item.swatch ? item.image : undefined);
@@ -114,7 +118,10 @@ function ProductCard({
         <TiltCard
           max={8}
           hoverScale={1.02}
-          onClick={() => onSelect(item)}
+          onClick={() => {
+            resetSmoothScroll();
+            router.push(href);
+          }}
           className="group/card cursor-pointer rounded-[20px]"
         >
           <article
@@ -190,14 +197,14 @@ function ProductCard({
               style={{ transform: "translateZ(22px)" }}
             >
               <p
-                className={`flex items-center gap-2.5 ${dark ? "text-cream/50" : "text-ink/50"}`}
+                className={`flex items-center gap-2.5 ${dark ? "text-cream/60" : "text-ink/60"}`}
               >
                 <span className="truncate text-[10.5px] font-medium uppercase tracking-[0.24em]">
                   {item.origin}
                 </span>
               </p>
               <h3
-                className={`mt-2.5 font-display text-[1.6rem] font-light leading-[1.04] tracking-[-0.01em] ${
+                className={`mt-2.5 line-clamp-2 min-h-[2.08em] font-display text-[1.6rem] font-light leading-[1.04] tracking-[-0.01em] ${
                   dark ? "text-cream" : "text-ink"
                 }`}
               >
@@ -211,7 +218,7 @@ function ProductCard({
                 }`}
               >
                 <div>
-                  <dt className={`text-[10px] font-medium uppercase tracking-[0.2em] ${dark ? "text-cream/45" : "text-ink/45"}`}>
+                  <dt className={`text-[10px] font-medium uppercase tracking-[0.2em] ${dark ? "text-cream/60" : "text-ink/60"}`}>
                     Price
                   </dt>
                   <dd className={`mt-1.5 whitespace-nowrap text-[1.3rem] font-medium leading-none tracking-[-0.01em] ${dark ? "text-cream" : "text-ink"}`}>
@@ -222,7 +229,7 @@ function ProductCard({
                   </dd>
                 </div>
                 <div className="text-right">
-                  <dt className={`text-[10px] font-medium uppercase tracking-[0.2em] ${dark ? "text-cream/45" : "text-ink/45"}`}>
+                  <dt className={`text-[10px] font-medium uppercase tracking-[0.2em] ${dark ? "text-cream/60" : "text-ink/60"}`}>
                     In stock
                   </dt>
                   <dd className={`mt-1.5 whitespace-nowrap text-[13px] leading-none ${dark ? "text-cream/75" : "text-ink/70"}`}>
@@ -240,12 +247,9 @@ function ProductCard({
               </p>
 
               <div className="mt-auto pt-5">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onSelect(item);
-                  }}
+                <Link
+                  href={href}
+                  onClick={(e) => e.stopPropagation()}
                   aria-label={`View this lot — ${item.name}`}
                   className={`flex h-11 w-full cursor-pointer items-center justify-between rounded-full pl-4 pr-1.5 text-[11px] font-medium uppercase tracking-[0.2em] transition-colors duration-500 ${FOCUS_RING} ${
                     dark
@@ -261,7 +265,7 @@ function ProductCard({
                   >
                     <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.6} />
                   </span>
-                </button>
+                </Link>
               </div>
             </div>
           </article>
@@ -274,10 +278,12 @@ function ProductCard({
 /** Last tile of every rail — jump to the full, filterable collection. */
 function BrowseAllTile({ tone, total }: { tone: Tone; total: number }) {
   const dark = tone === "dark";
+  const { resolve, navigate } = useSiteLinks();
   return (
     <li className="w-[60vw] max-w-[16rem] shrink-0 snap-start sm:w-[14rem]">
       <a
-        href="#collection"
+        href={resolve("#collection")}
+        onClick={navigate}
         className={`group/all relative flex h-full min-h-[22rem] flex-col justify-between overflow-hidden rounded-[20px] border border-dashed p-6 transition-colors duration-500 ${FOCUS_RING} ${
           dark
             ? "border-cream/20 text-cream hover:border-gold/60"
@@ -306,13 +312,12 @@ function BrowseAllTile({ tone, total }: { tone: Tone; total: number }) {
    Rail — horizontal shelf with drag, arrows and progress
    ───────────────────────────────────────────────────────────── */
 
-function ProductRail({
+export function ProductRail({
   label,
   note,
   items,
   tone,
   unlockedIds,
-  onSelectListing,
   skipBadge,
 }: {
   label: string;
@@ -321,7 +326,7 @@ function ProductRail({
   tone: Tone;
   skipBadge?: string;
 } & ShopRailProps) {
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useReducedMotionSafe();
   const dark = tone === "dark";
   const scrollerRef = useRef<HTMLDivElement>(null);
   const drag = useRef({ active: false, startX: 0, startLeft: 0, moved: false });
@@ -466,7 +471,6 @@ function ProductRail({
               unlocked={unlockedIds.includes(item.id)}
               reduce={reduce}
               skipBadge={skipBadge}
-              onSelect={onSelectListing}
             />
           ))}
           <BrowseAllTile tone={tone} total={MARBLE_LISTINGS.length} />
@@ -508,7 +512,7 @@ function ShopShell({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const dark = tone === "dark";
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const p = useSpring(scrollYProgress, SPRING_SCROLL);

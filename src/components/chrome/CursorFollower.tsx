@@ -5,9 +5,9 @@ import {
   AnimatePresence,
   motion,
   useMotionValue,
-  useReducedMotion,
   useSpring,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import { EASE_EXPO } from "@/components/fx";
 
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
@@ -28,7 +28,7 @@ const getServerSnapshot = () => false;
  */
 export function CursorFollower() {
   const fine = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   if (!fine || reduce) return null;
   return <Cursor />;
 }

@@ -14,12 +14,12 @@ import {
   motion,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import { ArrowUpRight } from "lucide-react";
 import { EASE_EXPO, SPRING_SOFT, SplitReveal, StonButton } from "@/components/fx";
 import { BRAND, GALLERY, LOT_DEFINITION } from "@/data/site";
@@ -189,7 +189,7 @@ function useCorridorMode() {
 
 export function GalleryCorridor({ onSelectListing }: GalleryCorridorProps) {
   const corridor = useCorridorMode();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   if (corridor && !reduce) return <Corridor onSelectListing={onSelectListing} />;
   return <Coverflow onSelectListing={onSelectListing} flat={Boolean(reduce)} />;
 }

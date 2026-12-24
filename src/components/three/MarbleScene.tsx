@@ -3,13 +3,14 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Html, Lightformer, Sparkles } from "@react-three/drei";
+import { Html, Sparkles } from "@react-three/drei";
 import type { MotionValue } from "framer-motion";
 import {
   MARBLES,
   createMarbleTexture,
   disposeMarbleTexture,
 } from "./marbleTexture";
+import { Studio, createSlabGeometry } from "./studio";
 
 /* ─────────────────────────────────────────────────────────────
    Slab layout — positions are fractions of the visible frustum at the
@@ -56,43 +57,6 @@ const DEPTH = 0.085;
 
 function easeOutExpo(t: number) {
   return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
-}
-
-/** Rounded slab with a soft bevel and planar UVs (texture maps 0–1 on faces). */
-function createSlabGeometry(w: number, h: number, depth: number) {
-  const r = Math.min(w, h) * 0.035;
-  const x = -w / 2;
-  const y = -h / 2;
-  const shape = new THREE.Shape();
-  shape.moveTo(x + r, y);
-  shape.lineTo(x + w - r, y);
-  shape.quadraticCurveTo(x + w, y, x + w, y + r);
-  shape.lineTo(x + w, y + h - r);
-  shape.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  shape.lineTo(x + r, y + h);
-  shape.quadraticCurveTo(x, y + h, x, y + h - r);
-  shape.lineTo(x, y + r);
-  shape.quadraticCurveTo(x, y, x + r, y);
-
-  const bevel = Math.min(depth * 0.3, 0.022);
-  const core = depth - bevel * 2;
-  const geo = new THREE.ExtrudeGeometry(shape, {
-    depth: core,
-    bevelEnabled: true,
-    bevelThickness: bevel,
-    bevelSize: bevel,
-    bevelSegments: 4,
-    curveSegments: 8,
-  });
-  geo.translate(0, 0, -core / 2);
-
-  const pos = geo.attributes.position;
-  const uv = geo.attributes.uv;
-  for (let i = 0; i < pos.count; i++) {
-    uv.setXY(i, (pos.getX(i) + w / 2) / w, (pos.getY(i) + h / 2) / h);
-  }
-  uv.needsUpdate = true;
-  return geo;
 }
 
 interface SlabProps {
@@ -247,57 +211,6 @@ function CameraRig({
     cam.lookAt(0, 0, -2);
   });
   return null;
-}
-
-function Studio() {
-  return (
-    <Environment resolution={256} frames={1}>
-      {/* Warm overhead softbox */}
-      <Lightformer
-        form="rect"
-        intensity={3.2}
-        color="#fff1dc"
-        position={[0, 6, -1]}
-        rotation-x={Math.PI / 2}
-        scale={[12, 3, 1]}
-      />
-      {/* Rose rim (brand) */}
-      <Lightformer
-        form="rect"
-        intensity={2.2}
-        color="#d79cb1"
-        position={[-7, 0.5, 1]}
-        rotation-y={Math.PI / 2}
-        scale={[4, 9, 1]}
-      />
-      {/* Gold rim */}
-      <Lightformer
-        form="rect"
-        intensity={2.6}
-        color="#e3cfa9"
-        position={[7, -0.5, 2]}
-        rotation-y={-Math.PI / 2}
-        scale={[4, 9, 1]}
-      />
-      {/* Ring catch-light, reads as a polished reflection */}
-      <Lightformer
-        form="ring"
-        intensity={0.9}
-        color="#fff6ea"
-        position={[2, 3, 9]}
-        scale={2.2}
-      />
-      {/* Low cool fill */}
-      <Lightformer
-        form="rect"
-        intensity={0.6}
-        color="#cfd6e6"
-        position={[0, -6, 2]}
-        rotation-x={-Math.PI / 2}
-        scale={[12, 3, 1]}
-      />
-    </Environment>
-  );
 }
 
 function Scene({

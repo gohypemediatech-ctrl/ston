@@ -5,10 +5,10 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useReducedMotionSafe } from "./useReducedMotionSafe";
 import { SPRING_TILT } from "./ease";
 
 interface TiltCardProps {
@@ -40,7 +40,7 @@ export function TiltCard({
   onClick,
 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
   const hover = useMotionValue(0);

@@ -5,12 +5,13 @@ import dynamic from "next/dynamic";
 import {
   motion,
   useMotionTemplate,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import { EASE_EXPO, SPRING_SCROLL, SplitReveal, StonButton } from "@/components/fx";
+import { useIntroDelay } from "@/components/IntroLoader";
 import { MARBLES } from "@/components/three/marbleTexture";
 import { BRAND } from "@/data/site";
 
@@ -19,11 +20,12 @@ const MarbleScene = dynamic(() => import("@/components/three/MarbleScene"), {
 });
 
 /** Time the intro loader needs before the hero copy starts revealing. */
-const INTRO_DELAY = 2.05;
+const INTRO_MS = 2.05;
 
 export function Hero3D() {
+  const INTRO_DELAY = useIntroDelay(INTRO_MS);
   const sectionRef = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useReducedMotionSafe();
   const [active, setActive] = useState(true);
   const [ready, setReady] = useState(false);
 
@@ -215,7 +217,8 @@ export function Hero3D() {
               </span>
             </a>
 
-            <div className="hidden text-right sm:block">
+            {/* lg:pr — clears the fixed side rail's scroll cue */}
+            <div className="hidden text-right sm:block lg:pr-10">
               <p className="eyebrow text-[10px] text-cream/40">{BRAND.tagline}</p>
               <p className="mt-2 text-[13px] font-light text-cream/70">
                 13 hub cities · 420+ verified vendors

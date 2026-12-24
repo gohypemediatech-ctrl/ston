@@ -6,21 +6,24 @@ import {
   AnimatePresence,
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import { ArrowUpRight, Bookmark, LogOut, User } from "lucide-react";
 import type { DemoUser } from "@/components/AuthModal";
 import { StonLogo } from "@/components/StonLogo";
 import { setScrollLocked } from "@/components/SmoothScroll";
 import { EASE_EXPO, EASE_IN_OUT } from "@/components/fx";
 import { BRAND, NAV_LINKS, SUPPORT } from "@/data/site";
+import { useSiteLinks } from "./useSiteLinks";
 
 export interface SiteNavProps {
   unlockedCount: number;
   user: DemoUser | null;
   onOpenAuth: () => void;
   onLogout: () => void;
+  /** Seconds before the nav slides in (waits for the intro curtain on home). */
+  entranceDelay?: number;
 }
 
 const SECTION_IDS = NAV_LINKS.map((l) => l.href.slice(1));
@@ -39,14 +42,16 @@ export function SiteNav({
   user,
   onOpenAuth,
   onLogout,
+  entranceDelay = 1.75,
 }: SiteNavProps) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [origin, setOrigin] = useState<MenuOrigin>({ x: 0, y: 0, r: 0 });
   const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const { onHome, resolve, navigate } = useSiteLinks();
 
   // Scroll state: the pill is always visible (client reference: floating pill
   // nav from the first frame); past 80px it tightens slightly.
@@ -124,6 +129,10 @@ export function SiteNav({
     setScrollLocked(false);
     setMenuOpen(false);
   };
+  const onLinkClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    closeForNavigation();
+    navigate(e);
+  };
 
   const pill = true;
   const showPillSurface = !menuOpen;
@@ -141,7 +150,7 @@ export function SiteNav({
         <motion.div
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: -28 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, delay: 1.75, ease: EASE_EXPO }}
+          transition={{ duration: 1.2, delay: entranceDelay, ease: EASE_EXPO }}
           className={scrolled ? "px-3 pt-3 sm:px-4 sm:pt-4" : "px-3 pt-4 sm:px-5 sm:pt-6"}
         >
           <motion.nav
@@ -173,9 +182,9 @@ export function SiteNav({
             <motion.a
               layout="position"
               transition={{ layout: LAYOUT_TRANSITION }}
-              href="#top"
-              onClick={closeForNavigation}
-              aria-label="STON — back to top"
+              href={onHome ? "#top" : "/"}
+              onClick={onLinkClick}
+              aria-label={onHome ? "STON — back to top" : "STON — home"}
               className={`relative flex shrink-0 items-center rounded-full ${FOCUS_RING}`}
             >
               <StonLogo tone="light" size="md" />
@@ -192,7 +201,8 @@ export function SiteNav({
                 return (
                   <li key={link.href} className="relative">
                     <a
-                      href={link.href}
+                      href={resolve(link.href)}
+                      onClick={navigate}
                       aria-label={link.label}
                       aria-current={isActive ? "location" : undefined}
                       className={`group relative flex flex-col items-center px-3 py-2.5 text-[11px] font-medium uppercase tracking-[0.2em] transition-colors duration-500 2xl:px-3.5 ${
@@ -224,8 +234,8 @@ export function SiteNav({
                 {unlockedCount > 0 && (
                   <motion.a
                     key="reserved"
-                    href="#collection"
-                    onClick={closeForNavigation}
+                    href={resolve("#collection")}
+                    onClick={onLinkClick}
                     initial={{ opacity: 0, scale: 0.6 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.6 }}
@@ -286,7 +296,7 @@ export function SiteNav({
                 )}
               </div>
 
-              <ExpertPill className="hidden sm:inline-flex" onClick={closeForNavigation} />
+              <ExpertPill className="hidden sm:inline-flex" onClick={onLinkClick} />
 
               <button
                 ref={menuBtnRef}
@@ -333,7 +343,7 @@ export function SiteNav({
             reduce={Boolean(reduce)}
             active={active}
             user={user}
-            onNavigate={closeForNavigation}
+            onNavigate={onLinkClick}
             onAuth={() => {
               closeForNavigation();
               onOpenAuth();
@@ -378,9 +388,10 @@ function ExpertPill({
   className?: string;
   onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
 }) {
+  const { resolve } = useSiteLinks();
   return (
     <a
-      href="#contact"
+      href={resolve("#contact")}
       onClick={onClick}
       className={`group relative h-10 items-center gap-2.5 overflow-hidden rounded-full bg-plum pl-5 pr-4 text-[11px] font-medium uppercase tracking-[0.2em] text-paper shadow-[0_10px_30px_-12px_rgba(91,31,58,0.9)] ring-1 ring-inset ring-rose/20 transition-colors duration-500 hover:bg-plum-deep ${FOCUS_RING} ${className ?? ""}`}
     >
@@ -404,7 +415,7 @@ interface FullscreenMenuProps {
   reduce: boolean;
   active: string | null;
   user: DemoUser | null;
-  onNavigate: () => void;
+  onNavigate: (e: MouseEvent<HTMLAnchorElement>) => void;
   onAuth: () => void;
   onLogout: () => void;
 }
@@ -421,6 +432,7 @@ function FullscreenMenu({
   const closed = `circle(0px at ${origin.x}px ${origin.y}px)`;
   const open = `circle(${origin.r}px at ${origin.x}px ${origin.y}px)`;
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
+  const { resolve } = useSiteLinks();
 
   useEffect(() => {
     const t = window.setTimeout(() => firstLinkRef.current?.focus({ preventScroll: true }), 450);
@@ -496,7 +508,7 @@ function FullscreenMenu({
                 >
                   <motion.a
                     ref={i === 0 ? firstLinkRef : undefined}
-                    href={link.href}
+                    href={resolve(link.href)}
                     onClick={onNavigate}
                     aria-current={isActive ? "location" : undefined}
                     className="group flex origin-bottom items-baseline gap-4 py-2 outline-none focus-visible:bg-white/5 sm:gap-8 sm:py-2.5"
@@ -569,7 +581,7 @@ function FullscreenMenu({
           <div className="sm:text-right">
             <p className="eyebrow text-cream/45">{SUPPORT.eyebrow}</p>
             <a
-              href="#contact"
+              href={resolve("#contact")}
               onClick={onNavigate}
               className={`group mt-3 inline-flex items-center gap-2 font-display text-2xl font-light text-cream transition-colors hover:text-gold-soft sm:text-3xl ${FOCUS_RING}`}
             >

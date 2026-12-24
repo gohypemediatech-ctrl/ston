@@ -10,17 +10,18 @@ import {
   type ReactNode,
 } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   AnimatePresence,
   motion,
   useInView,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import {
   ArrowLeft,
   ArrowRight,
@@ -45,6 +46,7 @@ import {
   FEATURED_COUNT,
   MARBLE_CATEGORIES,
   MARBLE_LISTINGS,
+  lotHref,
   type MarbleApplication,
   type MarbleCategory,
   type MarbleListing,
@@ -715,12 +717,9 @@ function LotCard({
                   <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 text-gold" strokeWidth={1.5} />
                   <span className="truncate">{item.vendor.city}</span>
                 </span>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onSelect(item);
-                  }}
+                <Link
+                  href={lotHref(item.id)}
+                  onClick={(e) => e.stopPropagation()}
                   aria-label={`View this lot — ${item.name}`}
                   className={`inline-flex h-11 shrink-0 cursor-pointer items-center gap-3 rounded-full pl-4 pr-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-colors duration-500 hover:bg-ink hover:text-cream ${FOCUS_RING}`}
                 >
@@ -728,7 +727,7 @@ function LotCard({
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-cream transition-transform duration-500 ease-expo group-hover/lot:rotate-45">
                     <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.6} />
                   </span>
-                </button>
+                </Link>
               </div>
             </div>
           </article>
@@ -777,7 +776,7 @@ export function CollectionSection({
   unlockedIds,
   onSelectListing,
 }: CollectionSectionProps) {
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useReducedMotionSafe();
   const columns = useGridColumns();
   const [finishes, setFinishes] = useState<Finish[]>([]);
   const [showAll, setShowAll] = useState(false);

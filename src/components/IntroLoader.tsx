@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/components/fx";
 import { StonLogo } from "@/components/StonLogo";
 import { EASE_EXPO } from "@/components/fx";
 import { BRAND, MARQUEE_WORDS } from "@/data/site";
@@ -64,9 +65,30 @@ function buildMiddleOpenClipPath(
   return `path(evenodd, "M0 0H${width}V${height}H0Z ${cutout}")`;
 }
 
+/**
+ * The curtain plays once per page load. Coming back to the home page from a
+ * product page (client-side navigation) skips it.
+ */
+let introPlayed = false;
+
+/**
+ * Delay (s) for entrance animations that wait for the intro curtain — the
+ * full delay on first load, near-instant once the intro has played.
+ */
+export function useIntroDelay(full: number) {
+  const [delay] = useState(() => (introPlayed ? 0.15 : full));
+  return delay;
+}
+
 export function IntroLoader() {
-  const [phase, setPhase] = useState<"brand" | "open" | "done">("brand");
-  const reduceMotion = useReducedMotion();
+  const [phase, setPhase] = useState<"brand" | "open" | "done">(() =>
+    introPlayed ? "done" : "brand"
+  );
+
+  useEffect(() => {
+    introPlayed = true;
+  }, []);
+  const reduceMotion = useReducedMotionSafe();
   const overlayRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
