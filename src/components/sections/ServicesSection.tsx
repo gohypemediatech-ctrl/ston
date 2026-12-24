@@ -179,7 +179,7 @@ export function ServicesSection() {
               as="h2"
               text={SERVICES.title}
               accentWords={[5]}
-              className="mt-8 max-w-[13ch] font-display text-[clamp(2.75rem,6vw,6rem)] font-light leading-[0.95] tracking-[-0.02em] text-cream"
+              className="mt-8 max-w-[13ch] font-display text-[clamp(2.35rem,4.3vw,4.3rem)] font-light leading-[0.95] tracking-[-0.02em] text-cream"
             />
           </div>
           <Reveal delay={0.25} className="lg:col-span-4 lg:pb-4">
@@ -212,7 +212,7 @@ export function ServicesSection() {
                 as="h3"
                 text="Explore plans."
                 accentWords={[1]}
-                className="mt-6 font-display text-[clamp(2.4rem,4.6vw,4.5rem)] font-light leading-[0.95] tracking-[-0.02em] text-cream"
+                className="mt-6 font-display text-[clamp(2.05rem,3.3vw,3.25rem)] font-light leading-[0.95] tracking-[-0.02em] text-cream"
               />
             </div>
             <Reveal delay={0.2} className="lg:col-span-4 lg:col-start-9 lg:pb-3">
@@ -232,7 +232,7 @@ export function ServicesSection() {
               <Sparkles aria-hidden="true" className="h-4 w-4" strokeWidth={1.4} />
               <span className="eyebrow">Visualize it</span>
             </span>
-            <h3 className="mt-5 font-display text-[clamp(2rem,3vw,2.75rem)] font-light leading-[1] tracking-[-0.01em] text-cream">
+            <h3 className="mt-5 font-display text-[clamp(1.9rem,2.7vw,2.5rem)] font-light leading-[1] tracking-[-0.01em] text-cream">
               Render credit <span className="text-vein">packs</span>
             </h3>
             <p className="mt-4 max-w-xs text-[15px] font-light leading-relaxed text-cream/55">
@@ -410,7 +410,7 @@ function CoreSlab({ service, index }: { service: CoreService; index: number }) {
             <span
               className={`whitespace-nowrap font-display font-light leading-[0.85] tracking-[-0.02em] text-cream ${
                 longPrice
-                  ? "text-[clamp(2.1rem,2.7vw,2.6rem)]"
+                  ? "text-[clamp(2rem,2.45vw,2.35rem)]"
                   : "text-[3.5rem]"
               }`}
             >

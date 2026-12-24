@@ -565,7 +565,7 @@ function Intro({ camZ }: { camZ: MotionValue<number> }) {
           as="h2"
           text={GALLERY.title}
           accentWords={[1]}
-          className="mt-7 font-display text-[clamp(4.5rem,9vw,9.5rem)] font-light leading-[0.9] tracking-[-0.025em] text-cream"
+          className="mt-7 font-display text-[clamp(3.85rem,7vw,7.4rem)] font-light leading-[0.9] tracking-[-0.025em] text-cream"
         />
         <p className="mx-auto mt-9 max-w-xl text-[1.35rem] font-light leading-relaxed text-cream/70">
           {GALLERY.body}
@@ -971,7 +971,7 @@ function Coverflow({
           as="h2"
           text={GALLERY.title}
           accentWords={[1]}
-          className="mt-6 font-display text-[clamp(3rem,11vw,6rem)] font-light leading-[0.95] tracking-[-0.02em]"
+          className="mt-6 font-display text-[clamp(2.55rem,7.9vw,4.3rem)] font-light leading-[0.95] tracking-[-0.02em]"
         />
         <p className="mt-6 max-w-md text-base font-light leading-relaxed text-cream/60">
           {GALLERY.body}

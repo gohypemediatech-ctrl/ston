@@ -204,7 +204,7 @@ function ProductCard({
                 </span>
               </p>
               <h3
-                className={`mt-2.5 line-clamp-2 min-h-[2.08em] font-display text-[1.6rem] font-light leading-[1.04] tracking-[-0.01em] ${
+                className={`mt-2.5 line-clamp-2 min-h-[2.08em] font-display text-[1.45rem] font-light leading-[1.04] tracking-[-0.01em] ${
                   dark ? "text-cream" : "text-ink"
                 }`}
               >
@@ -293,7 +293,7 @@ function BrowseAllTile({ tone, total }: { tone: Tone; total: number }) {
         <span className={`eyebrow ${dark ? "text-cream/50" : "text-ink/50"}`}>
           {pad2(total)} lots
         </span>
-        <span className="font-display text-[2rem] font-light leading-[1.02]">
+        <span className="font-display text-[1.75rem] font-light leading-[1.02]">
           {SHOP.browseAll}
         </span>
         <span
@@ -400,7 +400,7 @@ export function ProductRail({
             {note}
           </p>
           <h3
-            className={`mt-3 flex items-baseline gap-3 font-display text-[1.9rem] font-light leading-none tracking-[-0.01em] sm:text-[2.4rem] ${
+            className={`mt-3 flex items-baseline gap-3 font-display text-[1.7rem] font-light leading-none tracking-[-0.01em] sm:text-[2rem] ${
               dark ? "text-cream" : "text-ink"
             }`}
           >
@@ -585,7 +585,7 @@ function ShopShell({
                 as="h2"
                 text={title}
                 accentWords={[...accentWords]}
-                className={`mt-6 text-balance font-display text-[clamp(2.6rem,5.4vw,5.25rem)] font-light leading-[0.98] tracking-[-0.02em] ${
+                className={`mt-6 text-balance font-display text-[clamp(2.2rem,3.9vw,3.8rem)] font-light leading-[0.98] tracking-[-0.02em] ${
                   dark ? "text-cream" : "text-ink"
                 }`}
               />

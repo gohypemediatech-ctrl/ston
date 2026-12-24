@@ -57,7 +57,7 @@ export function JournalSection() {
               text={JOURNAL.title}
               accentWords={[2]}
               accentClassName="text-plum"
-              className="mt-7 font-display text-[clamp(2.75rem,6vw,6rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
+              className="mt-7 font-display text-[clamp(2.35rem,4.3vw,4.3rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
             />
           </div>
           <Reveal

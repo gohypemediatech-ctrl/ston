@@ -70,7 +70,7 @@ function Statement() {
           accentWords={[4, 5]}
           accentClassName={CREAM_ACCENT}
           dim={0.12}
-          className="col-span-12 text-balance font-display text-[clamp(2.5rem,5.5vw,5.5rem)] font-light leading-[1.04] tracking-[-0.02em] text-ink lg:col-span-10"
+          className="col-span-12 text-balance font-display text-[clamp(2.1rem,3.95vw,3.95rem)] font-light leading-[1.04] tracking-[-0.02em] text-ink lg:col-span-10"
         />
         <div className="pointer-events-none absolute -bottom-6 right-0 hidden lg:block">
           <StoryBadge />
@@ -182,7 +182,7 @@ function StoryBody() {
           text={STORY.title}
           accentWords={[7]}
           accentClassName={CREAM_ACCENT}
-          className="mt-7 font-display text-[clamp(2.6rem,4.4vw,4.6rem)] font-light leading-[0.98] tracking-[-0.02em] text-ink"
+          className="mt-7 font-display text-[clamp(2.2rem,3.15vw,3.3rem)] font-light leading-[0.98] tracking-[-0.02em] text-ink"
         />
 
         <div className="mt-9 max-w-[34rem] space-y-5">
@@ -615,7 +615,7 @@ function VideoWindow() {
                 <p className="flex items-center gap-4 text-cream/70">
                   <span className="eyebrow">{BRAND.tagline}</span>
                 </p>
-                <p className="mt-4 max-w-[16ch] font-display text-[clamp(2.1rem,4.2vw,4.25rem)] font-light leading-[0.98] tracking-[-0.02em] text-cream">
+                <p className="mt-4 max-w-[16ch] font-display text-[clamp(1.8rem,3vw,3.05rem)] font-light leading-[0.98] tracking-[-0.02em] text-cream">
                   {TAGLINE_A}{" "}
                   <span className="text-vein">{TAGLINE_B}</span>
                 </p>
@@ -676,7 +676,7 @@ function StatPanel({
         aria-hidden="true"
         className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent"
       />
-      <p className="font-display text-[clamp(2.1rem,4vw,4rem)] font-light leading-none text-cream [&_span]:[font-variant-numeric:lining-nums_proportional-nums]">
+      <p className="font-display text-[clamp(1.8rem,2.9vw,2.9rem)] font-light leading-none text-cream [&_span]:[font-variant-numeric:lining-nums_proportional-nums]">
         {on ? (
           <Counter
             value={stat.value}

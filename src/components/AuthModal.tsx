@@ -193,7 +193,7 @@ function AuthDialog({
                 <StonLogo tone="light" size="md" showSubtitle className="items-start" />
                 <div>
                   <span className="hairline-gold block w-24" />
-                  <p className="mt-6 font-display text-[40px] font-light leading-[0.98] tracking-[-0.01em]">
+                  <p className="mt-6 font-display text-[34px] font-light leading-[0.98] tracking-[-0.01em]">
                     {MARQUEE_WORDS[0]}.
                     <br />
                     <em className="text-vein">{MARQUEE_WORDS[1]}.</em>
@@ -218,7 +218,7 @@ function AuthDialog({
                 </p>
                 <h2
                   id="auth-modal-title"
-                  className="mt-4 font-display text-[clamp(2.4rem,4.4vw,3.25rem)] font-light leading-[0.95] tracking-[-0.02em]"
+                  className="mt-4 font-display text-[clamp(2.15rem,3.75vw,2.75rem)] font-light leading-[0.95] tracking-[-0.02em]"
                 >
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.span

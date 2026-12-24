@@ -476,7 +476,7 @@ function MaterialRail({
           <p className="flex items-center gap-4 text-ink/60">
             <span className="eyebrow">Shop by material</span>
           </p>
-          <p className="mt-4 font-display text-[1.75rem] font-light leading-none text-ink sm:text-[2.25rem]">
+          <p className="mt-4 font-display text-[1.6rem] font-light leading-none text-ink sm:text-[1.9rem]">
             {pad2(MARBLE_CATEGORIES.length)} materials
             <span className="ml-3 text-[13px] font-sans tracking-[0.04em] text-ink/45 max-sm:hidden">
               drag or scroll to explore
@@ -688,7 +688,7 @@ function LotCard({
               <p className="flex items-center gap-3 text-ink/50">
                 <span className="eyebrow truncate">{item.origin}</span>
               </p>
-              <h3 className="mt-3 font-display text-[2rem] font-light leading-[1.02] tracking-[-0.01em] text-ink">
+              <h3 className="mt-3 font-display text-[1.75rem] font-light leading-[1.02] tracking-[-0.01em] text-ink">
                 {item.name}
               </h3>
               <p className="mt-2 text-[13px] tracking-[0.02em] text-ink/55">
@@ -918,7 +918,7 @@ export function CollectionSection({
               text={DESIGNERS_CHOICE.title}
               accentWords={[6, 7]}
               accentClassName={ACCENT_ON_PAPER}
-              className="mt-8 max-w-[15ch] font-display text-[clamp(2.75rem,6vw,6rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
+              className="mt-8 max-w-[15ch] font-display text-[clamp(2.35rem,4.3vw,4.3rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
             />
             <Reveal delay={0.2} y={24}>
               <p className="mt-8 max-w-md text-base font-light leading-relaxed text-ink/65 sm:text-lg">
@@ -1162,7 +1162,7 @@ export function CollectionSection({
                   00
                 </span>
                 <p className="eyebrow relative text-ink/50">No matching lots</p>
-                <p className="relative mt-5 max-w-xl font-display text-[clamp(2rem,4vw,3rem)] font-light leading-[1.05] text-ink">
+                <p className="relative mt-5 max-w-xl font-display text-[clamp(1.9rem,3.6vw,2.7rem)] font-light leading-[1.05] text-ink">
                   Nothing in the gallery matches{" "}
                   <span className="text-plum">this combination</span> yet.
                 </p>

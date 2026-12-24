@@ -468,7 +468,7 @@ function BuyPanel({
         text={listing.name}
         accentWords={words.length > 1 ? [words.length - 1] : []}
         accentClassName={ACCENT_LIGHT}
-        className="mt-5 text-balance font-display text-[clamp(2.8rem,5vw,5.25rem)] font-light leading-[0.96] tracking-[-0.02em] text-ink"
+        className="mt-5 text-balance font-display text-[clamp(2.4rem,3.9vw,4.1rem)] font-light leading-[0.96] tracking-[-0.02em] text-ink"
       />
 
       <Reveal delay={0.55} y={24}>
@@ -489,7 +489,7 @@ function BuyPanel({
               <dt className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-ink/60">
                 Lot price
               </dt>
-              <dd className="mt-3 whitespace-nowrap text-[2.5rem] font-medium leading-none tracking-[-0.02em] text-ink sm:text-[2.8rem]">
+              <dd className="mt-3 whitespace-nowrap text-[2.25rem] font-medium leading-none tracking-[-0.02em] text-ink sm:text-[2.5rem]">
                 ₹{inr(listing.pricePerSqFt)}
                 <span className="ml-1.5 text-[14px] font-normal tracking-normal text-ink/60">
                   / sq.ft
@@ -679,7 +679,7 @@ function Estimator({ listing }: { listing: MarbleListing }) {
           </p>
           <p
             aria-hidden="true"
-            className="mt-2 whitespace-nowrap text-[1.9rem] font-medium leading-none tracking-[-0.01em] text-ink"
+            className="mt-2 whitespace-nowrap text-[1.75rem] font-medium leading-none tracking-[-0.01em] text-ink"
           >
             ₹<AnimatedNumber value={total} />
           </p>

@@ -225,7 +225,7 @@ function FooterTagline({ text }: { text: string }) {
   // the second set in gold.
   const parts = text.split(/(?<=\.)\s+/);
   return (
-    <p className="mt-5 max-w-[18ch] font-display text-[clamp(2.4rem,4.3vw,4.25rem)] font-light leading-[0.98] tracking-[-0.02em] text-cream lg:max-w-none">
+    <p className="mt-5 max-w-[18ch] font-display text-[clamp(2.05rem,3.1vw,3.05rem)] font-light leading-[0.98] tracking-[-0.02em] text-cream lg:max-w-none">
       {parts.map((part, i) => (
         <span
           key={part}

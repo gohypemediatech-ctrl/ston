@@ -173,7 +173,7 @@ export function ContactSection() {
                   as="h2"
                   text={SUPPORT.title}
                   accentWords={[4]}
-                  className="mt-8 font-display text-[clamp(3.25rem,6.6vw,6.75rem)] font-light leading-[0.94] tracking-[-0.025em] text-cream"
+                  className="mt-8 font-display text-[clamp(2.75rem,5vw,5.15rem)] font-light leading-[0.94] tracking-[-0.025em] text-cream"
                 />
 
                 <Reveal delay={0.2} y={20}>
@@ -201,7 +201,7 @@ export function ContactSection() {
                       >
                         <dt className="sr-only">{s.label}</dt>
                         <dd className="m-0">
-                          <span className="block font-display text-[clamp(2.4rem,4.4vw,4.25rem)] font-light leading-none tracking-[-0.02em] text-cream lining-nums tabular-nums">
+                          <span className="block font-display text-[clamp(2.05rem,3.15vw,3.05rem)] font-light leading-none tracking-[-0.02em] text-cream lining-nums tabular-nums">
                             {num}
                             {unit && (
                               <span className="ml-1 text-[0.5em] text-gold-soft">
@@ -409,7 +409,7 @@ function SpecialistForm({ reduce }: { reduce: boolean }) {
             <p className="eyebrow text-gold-soft">Request a call</p>
             <h3
               id={`${uid}-title`}
-              className="mt-3 font-display text-[clamp(1.9rem,2.6vw,2.4rem)] font-light leading-[1.05] tracking-[-0.01em] text-cream"
+              className="mt-3 font-display text-[clamp(1.8rem,2.35vw,2.15rem)] font-light leading-[1.05] tracking-[-0.01em] text-cream"
             >
               Talk to a <span className="text-gold-soft">specialist</span>
             </h3>

@@ -267,7 +267,7 @@ function PinnedStage() {
                 as="h2"
                 text={HOW_IT_WORKS.title}
                 accentWords={TITLE_ACCENT}
-                className="mt-5 text-balance font-display text-[clamp(2.5rem,4vw,4.25rem)] font-light leading-[0.98] tracking-[-0.02em] text-cream [@media(max-height:780px)]:text-[clamp(2.25rem,3.4vw,3.5rem)]"
+                className="mt-5 text-balance font-display text-[clamp(2.1rem,2.9vw,3.05rem)] font-light leading-[0.98] tracking-[-0.02em] text-cream [@media(max-height:780px)]:text-[clamp(1.9rem,2.45vw,2.5rem)]"
               />
             </motion.div>
             <div className="col-span-7 pb-2">
@@ -282,7 +282,7 @@ function PinnedStage() {
               style={reduce ? undefined : { y: textY }}
             >
               <div className="flex items-end gap-4">
-                <span className="relative inline-block h-[1em] overflow-hidden font-display text-[clamp(4rem,6.4vw,6.5rem)] font-light leading-none lining-nums">
+                <span className="relative inline-block h-[1em] overflow-hidden font-display text-[clamp(3.5rem,5.1vw,5.2rem)] font-light leading-none lining-nums">
                   <motion.span className="block" style={{ y: counterY }}>
                     {STEPS.map((s) => (
                       <span key={s.no} className="text-vein mb-0 block h-[1em] pb-0 pr-[0.08em] leading-none">
@@ -462,7 +462,7 @@ function StepDetail({
       className="col-start-1 row-start-1"
       style={reduce ? { opacity } : { opacity, y, filter }}
     >
-      <h3 className="font-display text-[clamp(2rem,3.1vw,3.1rem)] font-light leading-[1.04] tracking-[-0.01em] text-cream">
+      <h3 className="font-display text-[clamp(1.9rem,2.8vw,2.8rem)] font-light leading-[1.04] tracking-[-0.01em] text-cream">
         {step.title}
       </h3>
       <p className="mt-5 max-w-[29rem] text-base font-light leading-relaxed text-cream/60 xl:text-[17px]">
@@ -749,7 +749,7 @@ function MobileSequence() {
             as="h2"
             text={HOW_IT_WORKS.title}
             accentWords={TITLE_ACCENT}
-            className="mt-6 font-display text-[clamp(2.75rem,10vw,4.75rem)] font-light leading-[0.95] tracking-[-0.02em] text-cream"
+            className="mt-6 font-display text-[clamp(2.35rem,7.2vw,3.4rem)] font-light leading-[0.95] tracking-[-0.02em] text-cream"
           />
         </header>
 
@@ -837,7 +837,7 @@ function MobileStep({ step, index }: { step: Step; index: number }) {
             {TAB_LABELS[index]}
           </span>
         </div>
-        <h3 className="mt-5 font-display text-[clamp(2rem,7.5vw,2.9rem)] font-light leading-[1.04] tracking-[-0.01em] text-cream">
+        <h3 className="mt-5 font-display text-[clamp(1.9rem,6.75vw,2.6rem)] font-light leading-[1.04] tracking-[-0.01em] text-cream">
           {step.title}
         </h3>
         <p className="mt-4 text-base font-light leading-relaxed text-cream/60 sm:text-lg">{step.body}</p>

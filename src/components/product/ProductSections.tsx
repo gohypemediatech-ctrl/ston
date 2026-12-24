@@ -255,7 +255,7 @@ function CloseUpCopy({
         text={copy.title}
         accentWords={[1]}
         accentClassName={ACCENT_LIGHT}
-        className="mt-5 text-balance font-display text-[clamp(2.4rem,4.6vw,4.5rem)] font-light leading-[0.98] tracking-[-0.02em] text-ink"
+        className="mt-5 text-balance font-display text-[clamp(2.05rem,3.3vw,3.25rem)] font-light leading-[0.98] tracking-[-0.02em] text-ink"
       />
       <Reveal delay={0.1}>
         <p className="mt-5 max-w-md text-[15px] font-light leading-relaxed text-ink/70 sm:text-base">
@@ -345,7 +345,7 @@ export function SpecSheet({ listing }: { listing: MarbleListing }) {
             as="h2"
             text={copy.title}
             accentWords={[3]}
-            className="mt-5 font-display text-[clamp(2.4rem,4.6vw,4.5rem)] font-light leading-[0.98] tracking-[-0.02em] text-cream"
+            className="mt-5 font-display text-[clamp(2.05rem,3.3vw,3.25rem)] font-light leading-[0.98] tracking-[-0.02em] text-cream"
           />
 
           {/* Finish guide */}
@@ -359,7 +359,7 @@ export function SpecSheet({ listing }: { listing: MarbleListing }) {
                   </div>
                   <div>
                     <p className="eyebrow text-cream/55">About the finish</p>
-                    <p className="mt-2 font-display text-[2rem] font-light leading-none text-cream">
+                    <p className="mt-2 font-display text-[1.75rem] font-light leading-none text-cream">
                       {listing.finish}
                     </p>
                   </div>
@@ -411,7 +411,7 @@ export function WhereItWorks({ listing }: { listing: MarbleListing }) {
               text={copy.title}
               accentWords={[4, 5]}
               accentClassName={ACCENT_LIGHT}
-              className="mt-5 text-balance font-display text-[clamp(2.4rem,4.2vw,4.25rem)] font-light leading-[0.98] tracking-[-0.02em] text-ink"
+              className="mt-5 text-balance font-display text-[clamp(2.05rem,3vw,3.05rem)] font-light leading-[0.98] tracking-[-0.02em] text-ink"
             />
             <Reveal delay={0.1}>
               <p className="mt-5 max-w-sm text-[15px] font-light leading-relaxed text-ink/70">
@@ -456,7 +456,7 @@ export function WhereItWorks({ listing }: { listing: MarbleListing }) {
                     >
                       <div>
                         <p className="eyebrow text-gold-soft">{pad2(i + 1)}</p>
-                        <h3 className="mt-2 font-display text-[2rem] font-light leading-none text-cream">
+                        <h3 className="mt-2 font-display text-[1.75rem] font-light leading-none text-cream">
                           {item.label}
                         </h3>
                         <p className="mt-2 text-[13.5px] font-light text-cream/70">{item.body}</p>
@@ -522,7 +522,7 @@ export function LotJourney({
             as="h2"
             text={copy.title}
             accentWords={[3, 4]}
-            className="mt-5 font-display text-[clamp(2.4rem,4.8vw,4.75rem)] font-light leading-[0.98] tracking-[-0.02em] text-cream"
+            className="mt-5 font-display text-[clamp(2.05rem,3.45vw,3.4rem)] font-light leading-[0.98] tracking-[-0.02em] text-cream"
           />
         </div>
 
@@ -571,7 +571,7 @@ export function LotJourney({
               </span>
               <div>
                 <p className="eyebrow text-gold">{PRODUCT.vendor.eyebrow}</p>
-                <p className="mt-2 font-display text-[2rem] font-light leading-tight text-cream">
+                <p className="mt-2 font-display text-[1.75rem] font-light leading-tight text-cream">
                   Verified yard in {v.city}
                 </p>
                 <ul className="mt-4 flex flex-wrap gap-2">
@@ -631,7 +631,7 @@ export function LotFaq() {
             text={copy.title}
             accentWords={[2]}
             accentClassName={ACCENT_LIGHT}
-            className="mt-5 font-display text-[clamp(2.4rem,4.2vw,4.25rem)] font-light leading-[0.98] tracking-[-0.02em] text-ink"
+            className="mt-5 font-display text-[clamp(2.05rem,3vw,3.05rem)] font-light leading-[0.98] tracking-[-0.02em] text-ink"
           />
           <Reveal delay={0.1} className="mt-8">
             <StonButton href="#contact" variant="ghost-ink">
@@ -653,7 +653,7 @@ export function LotFaq() {
                     onClick={() => setOpen(on ? null : i)}
                     className={`flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left ${FOCUS_RING}`}
                   >
-                    <span className="font-display text-[1.6rem] font-light leading-tight text-ink sm:text-[1.9rem]">
+                    <span className="font-display text-[1.4rem] font-light leading-tight text-ink sm:text-[1.6rem]">
                       {f.q}
                     </span>
                     <span
@@ -714,7 +714,7 @@ export function RelatedLots({
           as="h2"
           text={copy.title}
           accentWords={[4]}
-          className="mt-5 max-w-3xl font-display text-[clamp(2.4rem,4.8vw,4.75rem)] font-light leading-[0.98] tracking-[-0.02em] text-cream"
+          className="mt-5 max-w-3xl font-display text-[clamp(2.05rem,3.45vw,3.4rem)] font-light leading-[0.98] tracking-[-0.02em] text-cream"
         />
         <Reveal delay={0.1}>
           <p className="mt-5 max-w-xl text-[15px] font-light leading-relaxed text-cream/60">{copy.body}</p>
@@ -760,7 +760,7 @@ export function NextLot({ listing }: { listing: MarbleListing }) {
             <p className="eyebrow text-plum">{PRODUCT.next}</p>
             <motion.p
               style={reduce ? undefined : { x: wordX }}
-              className="mt-5 font-display text-[clamp(3.2rem,8vw,8.5rem)] font-light leading-[0.92] tracking-[-0.03em] text-ink transition-colors duration-700 group-hover:text-plum"
+              className="mt-5 font-display text-[clamp(2.65rem,6vw,6.4rem)] font-light leading-[0.92] tracking-[-0.03em] text-ink transition-colors duration-700 group-hover:text-plum"
             >
               {next.name}
             </motion.p>

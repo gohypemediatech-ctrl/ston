@@ -208,7 +208,7 @@ function VendorPitch() {
             text={VENDORS.title}
             accentWords={[6]}
             accentClassName="text-plum"
-            className="mt-7 font-display text-[clamp(2.75rem,5.4vw,5.5rem)] font-light leading-[0.95] tracking-[-0.02em]"
+            className="mt-7 font-display text-[clamp(2.35rem,3.9vw,3.95rem)] font-light leading-[0.95] tracking-[-0.02em]"
           />
           <Reveal delay={0.15}>
             <p className="mt-8 max-w-md text-base font-light leading-relaxed text-ink/65 sm:text-lg">
@@ -349,7 +349,7 @@ function VendorWindow() {
           className="bottom-[10%] -left-1 sm:-left-[4%] lg:-left-[3%]"
         >
           <div className="rounded-2xl bg-ink/90 px-4 py-3 text-cream shadow-[0_34px_60px_-22px_rgba(14,13,12,0.75)] ring-1 ring-white/10 sm:px-6 sm:py-5">
-            <p className="font-display text-[2.1rem] font-light leading-none sm:text-5xl">
+            <p className="font-display text-[2rem] font-light leading-none sm:text-[2.6rem]">
               <Counter value={VENDOR_COUNT.value} />
               <span className="text-gold">{VENDOR_COUNT.suffix}</span>
             </p>
@@ -460,7 +460,7 @@ function NetworkBlock() {
           text={VENDORS.networkTitle}
           accentWords={[1]}
           accentClassName="text-plum"
-          className="mt-7 font-display text-[clamp(3rem,6vw,6rem)] font-light leading-[0.92] tracking-[-0.02em]"
+          className="mt-7 font-display text-[clamp(2.55rem,4.3vw,4.3rem)] font-light leading-[0.92] tracking-[-0.02em]"
         />
         <Reveal delay={0.15}>
           <p className="mt-7 max-w-sm text-base font-light leading-relaxed text-ink/65 sm:text-lg">
@@ -506,7 +506,7 @@ function NetworkStats() {
           }`}
         >
           <dt className="eyebrow order-2 text-ink/55 lg:pb-2 lg:text-right">{s.label}</dt>
-          <dd className="order-1 font-display text-[clamp(3rem,4.6vw,4.5rem)] font-light leading-none tracking-[-0.02em]">
+          <dd className="order-1 font-display text-[clamp(2.65rem,3.7vw,3.6rem)] font-light leading-none tracking-[-0.02em]">
             <Counter value={s.value} decimals={s.decimals ?? 0} />
             {s.suffix && (
               <span

@@ -81,7 +81,7 @@ export function TeamSection() {
             <SplitReveal
               text={TEAM.title}
               accentWords={[1]}
-              className="mt-7 font-display text-[clamp(2.75rem,6vw,6rem)] font-light leading-[0.95] tracking-[-0.02em]"
+              className="mt-7 font-display text-[clamp(2.35rem,4.3vw,4.3rem)] font-light leading-[0.95] tracking-[-0.02em]"
             />
           </div>
           <Reveal delay={0.2} className="col-span-12 lg:col-span-4 lg:pb-3 lg:text-right">
@@ -160,7 +160,7 @@ function MemberCard({
 
             <div className="relative pt-7" style={{ transform: "translateZ(36px)" }}>
               <p className="eyebrow text-gold">{member.role}</p>
-              <h3 className="mt-3 font-display text-[2rem] font-light leading-[1.05] tracking-[-0.01em]">
+              <h3 className="mt-3 font-display text-[1.75rem] font-light leading-[1.05] tracking-[-0.01em]">
                 {member.name}
               </h3>
               <div className="mt-5 h-px w-10 bg-white/20 transition-all duration-700 group-hover:w-20 group-hover:bg-gold/60" />

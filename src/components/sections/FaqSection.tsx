@@ -118,7 +118,7 @@ export function FaqSection() {
               text="Good to know."
               accentWords={[2]}
               accentClassName={CREAM_ACCENT}
-              className="mt-7 font-display text-[clamp(3.25rem,7vw,7rem)] font-light leading-[0.92] tracking-[-0.025em]"
+              className="mt-7 font-display text-[clamp(2.75rem,5.3vw,5.3rem)] font-light leading-[0.92] tracking-[-0.025em]"
             />
 
             <Reveal delay={0.15} y={24}>
@@ -284,7 +284,7 @@ function FaqRow({ index, question, answer, isOpen, onToggle, reduce }: FaqRowPro
               {pad(index + 1)}
             </span>
             <span
-              className={`block font-display text-[clamp(1.55rem,2.4vw,2.05rem)] font-light leading-[1.15] tracking-[-0.01em] transition-[transform,color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              className={`block font-display text-[clamp(1.55rem,2.15vw,1.85rem)] font-light leading-[1.15] tracking-[-0.01em] transition-[transform,color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 isOpen ? "text-ink" : "text-ink/85 group-hover:translate-x-2 group-hover:text-ink"
               }`}
             >

@@ -161,7 +161,7 @@ export function Hero3D() {
               delay={INTRO_DELAY}
               stagger={0.07}
               duration={1.4}
-              className="mt-7 font-display text-[clamp(3rem,8.2vw,8.75rem)] font-light leading-[0.92] tracking-[-0.025em] text-cream text-balance"
+              className="mt-7 font-display text-[clamp(2.6rem,6.4vw,6rem)] font-light leading-[0.92] tracking-[-0.025em] text-cream text-balance"
             />
 
             <motion.p
@@ -236,7 +236,7 @@ export function Hero3D() {
           <p className="eyebrow flex items-center gap-4 text-gold-soft">
             From the collection
           </p>
-          <p className="mt-5 font-display text-[clamp(2.2rem,4.6vw,4.5rem)] font-light leading-[0.95] tracking-[-0.02em] text-cream">
+          <p className="mt-5 font-display text-[clamp(1.85rem,3.3vw,3.25rem)] font-light leading-[0.95] tracking-[-0.02em] text-cream">
             Six stones. <span className="text-vein">Every lot inspected.</span>
           </p>
         </motion.div>

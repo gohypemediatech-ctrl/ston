@@ -287,7 +287,7 @@ function ListingDialog({ listing, isUnlocked, onUnlock, onClose }: ListingDialog
                 </p>
                 <h2
                   id="lot-modal-title"
-                  className="mt-4 font-display text-[clamp(2.25rem,4.2vw,3.6rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
+                  className="mt-4 font-display text-[clamp(2rem,3.55vw,3.05rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
                 >
                   {listing.name}
                 </h2>

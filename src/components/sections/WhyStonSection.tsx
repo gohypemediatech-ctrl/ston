@@ -557,7 +557,7 @@ function AudienceSwitcher() {
           text={WHY_STON.title}
           accentWords={[4]}
           accentClassName={ACCENT_LIGHT}
-          className="text-balance mt-7 font-display text-[clamp(2.75rem,6vw,6rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
+          className="text-balance mt-7 font-display text-[clamp(2.35rem,4.3vw,4.3rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
         />
 
         <Reveal delay={0.15} y={24}>
@@ -847,7 +847,7 @@ function StoneInSpace({ onSelectListing }: WhyStonSectionProps) {
             text="See it where it lives."
             accentWords={[4]}
             accentClassName={ACCENT_LIGHT}
-            className="mt-6 font-display text-[clamp(2.5rem,5vw,4.75rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
+            className="mt-6 font-display text-[clamp(2.1rem,3.6vw,3.4rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
           />
         </div>
         <Reveal delay={0.15} y={20}>

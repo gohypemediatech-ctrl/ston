@@ -284,7 +284,7 @@ export function VisualizeSection() {
             text={VISUALIZE.title}
             accentWords={[7]}
             accentClassName="text-plum"
-            className="mt-7 font-display text-[clamp(2.75rem,5.2vw,5.4rem)] font-light leading-[0.98] tracking-[-0.02em] text-ink"
+            className="mt-7 font-display text-[clamp(2.35rem,3.75vw,3.9rem)] font-light leading-[0.98] tracking-[-0.02em] text-ink"
           />
           <Reveal delay={0.15}>
             <p className="mt-8 max-w-lg text-base font-light leading-relaxed text-ink/65 sm:text-lg">

@@ -51,7 +51,7 @@ export function MarqueeBand() {
             as="h2"
             text={LINE}
             accentWords={[2, 3, 4]}
-            className="mt-5 font-display text-[clamp(2.25rem,4vw,3.75rem)] font-light leading-[1] tracking-[-0.02em] text-cream"
+            className="mt-5 font-display text-[clamp(2.05rem,3.3vw,3.25rem)] font-light leading-[1] tracking-[-0.02em] text-cream"
           />
         </div>
         <Reveal delay={0.15} className="flex flex-wrap items-center gap-3 sm:gap-4">
