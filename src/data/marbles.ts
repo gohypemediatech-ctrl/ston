@@ -42,6 +42,14 @@ export interface MarbleListing {
   image: string;
   description: string;
   vendor: VendorDetails;
+  /** Close-up face of the stone (product shot used on cards and rails). */
+  swatch: string;
+  /** Optional "in a space" photo shown on hover in the shop rails. */
+  room?: string;
+  /** Where the block was quarried — drives the "Imported" / "Indian" rails. */
+  source: "Imported" | "Indian";
+  /** Shown in the "New arrivals" rail. */
+  isNew?: boolean;
 }
 
 export const MARBLE_CATEGORIES: MarbleCategory[] = [
@@ -151,7 +159,8 @@ export const MARBLE_CATEGORIES: MarbleCategory[] = [
   },
 ];
 
-export const MARBLE_LISTINGS: MarbleListing[] = [
+/** The original six featured lots. */
+const FEATURED_LISTINGS: MarbleListing[] = [
   {
     id: "statuario-venato",
     name: "Italian Statuario Venato",
@@ -164,6 +173,8 @@ export const MARBLE_LISTINGS: MarbleListing[] = [
     availableSqFt: 14200,
     unlockFee: 199,
     image: "/images/marble-kitchen.jpg",
+    swatch: "/images/ston/swatches/statuario-venato.jpg",
+    source: "Imported",
     description:
       "Crisp white crystalline base with dramatic grey-gold veining. Ideal for waterfall kitchen islands and bookmatched villa flooring.",
     vendor: {
@@ -192,6 +203,8 @@ export const MARBLE_LISTINGS: MarbleListing[] = [
     availableSqFt: 22800,
     unlockFee: 149,
     image: "/images/marble-travertine.jpg",
+    swatch: "/images/ston/swatches/roman-travertine-beige.jpg",
+    source: "Imported",
     description:
       "Warm sandy travertine with natural linear texture and matte honed grip — preferred by architects for floating staircases and lobbies.",
     vendor: {
@@ -220,6 +233,9 @@ export const MARBLE_LISTINGS: MarbleListing[] = [
     availableSqFt: 48500,
     unlockFee: 99,
     image: "/images/hero-marble.jpg",
+    swatch: "/images/ston/swatches/makrana-albeta-pure.jpg",
+    source: "Indian",
+    room: "/images/arrival-makrana-albeta.jpg",
     description:
       "98% calcium carbonate heritage Indian marble that stays naturally cool and never yellows over decades. Best for home flooring and pooja rooms.",
     vendor: {
@@ -248,6 +264,8 @@ export const MARBLE_LISTINGS: MarbleListing[] = [
     availableSqFt: 9600,
     unlockFee: 149,
     image: "/images/editorial-nero.jpg",
+    swatch: "/images/ston/swatches/nero-marquina-gold.jpg",
+    source: "Imported",
     description:
       "Deep charcoal-black stone cut with sharp white lightning veins. Leather-finished for stain resistance on kitchen counters and stair treads.",
     vendor: {
@@ -276,6 +294,8 @@ export const MARBLE_LISTINGS: MarbleListing[] = [
     availableSqFt: 31000,
     unlockFee: 149,
     image: "/images/hero-marble.jpg",
+    swatch: "/images/ston/swatches/bianco-carrara-c.jpg",
+    source: "Imported",
     description:
       "Soft dove-grey feathery veining on a luminous white ground. Widely specified for seamless residential floors and kitchen backsplashes.",
     vendor: {
@@ -304,6 +324,8 @@ export const MARBLE_LISTINGS: MarbleListing[] = [
     availableSqFt: 18400,
     unlockFee: 149,
     image: "/images/banner-stairs.jpg",
+    swatch: "/images/ston/swatches/italian-botticino-classico.jpg",
+    source: "Imported",
     description:
       "Creamy almond-toned marble with subtle golden threads and high compressive strength — cut specifically for heavy-traffic staircases.",
     vendor: {
@@ -321,3 +343,279 @@ export const MARBLE_LISTINGS: MarbleListing[] = [
     },
   },
 ];
+
+const vendor = (id: string): VendorDetails => {
+  const found = FEATURED_LISTINGS.find((l) => l.vendor.id === id)?.vendor;
+  if (!found) throw new Error(`Unknown vendor ${id}`);
+  return found;
+};
+
+/**
+ * SAMPLE CATALOGUE — placeholder lots that fill the shop rails until the live
+ * inventory is connected. Stone names are real varieties; prices, stock and
+ * vendor assignments are illustrative and must be replaced with real data.
+ * Swatches are rendered from the site's procedural marble shader.
+ */
+const SAMPLE_LISTINGS: MarbleListing[] = [
+  {
+    id: "calacatta-gold",
+    name: "Calacatta Gold Bookmatched",
+    origin: "Carrara, Italy",
+    categoryId: "quarry-terrace-lots",
+    applications: ["Kitchen", "Wall"],
+    finish: "Polished",
+    thickness: "18 mm",
+    pricePerSqFt: 1150,
+    availableSqFt: 6400,
+    unlockFee: 199,
+    image: "/images/ston/swatches/calacatta-gold.jpg",
+    swatch: "/images/ston/swatches/calacatta-gold.jpg",
+    room: "/images/arrival-statuario-vanity.jpg",
+    source: "Imported",
+    isNew: true,
+    description:
+      "Bold gold-and-grey veins across a warm white ground, cut in bookmatched pairs for statement kitchen islands and feature walls.",
+    vendor: vendor("vnd-01"),
+  },
+  {
+    id: "crema-marfil-select",
+    name: "Crema Marfil Select",
+    origin: "Alicante, Spain",
+    categoryId: "flooring-marble",
+    applications: ["Floor", "Stairs", "Wall"],
+    finish: "Polished",
+    thickness: "18 mm",
+    pricePerSqFt: 420,
+    availableSqFt: 26500,
+    unlockFee: 149,
+    image: "/images/ston/swatches/crema-marfil-select.jpg",
+    swatch: "/images/ston/swatches/crema-marfil-select.jpg",
+    room: "/images/banner-stairs.jpg",
+    source: "Imported",
+    description:
+      "Even, creamy-beige marble with faint tonal veining — a calm, consistent choice for large floors and grand staircases.",
+    vendor: vendor("vnd-05"),
+  },
+  {
+    id: "emperador-dark",
+    name: "Emperador Dark",
+    origin: "Murcia, Spain",
+    categoryId: "dark-statement",
+    applications: ["Wall", "Kitchen", "Stairs"],
+    finish: "Polished",
+    thickness: "18 mm",
+    pricePerSqFt: 460,
+    availableSqFt: 11200,
+    unlockFee: 149,
+    image: "/images/ston/swatches/emperador-dark.jpg",
+    swatch: "/images/ston/swatches/emperador-dark.jpg",
+    room: "/images/editorial-nero.jpg",
+    source: "Imported",
+    isNew: true,
+    description:
+      "Rich chocolate-brown marble threaded with fine golden-white veins — warm and dramatic on feature walls, bar fronts and vanities.",
+    vendor: vendor("vnd-05"),
+  },
+  {
+    id: "rosso-levanto",
+    name: "Rosso Levanto",
+    origin: "Liguria, Italy",
+    categoryId: "dark-statement",
+    applications: ["Wall"],
+    finish: "Polished",
+    thickness: "20 mm",
+    pricePerSqFt: 780,
+    availableSqFt: 5600,
+    unlockFee: 199,
+    image: "/images/ston/swatches/rosso-levanto.jpg",
+    swatch: "/images/ston/swatches/rosso-levanto.jpg",
+    room: "/images/editorial-nero.jpg",
+    source: "Imported",
+    isNew: true,
+    description:
+      "Deep wine-red breccia veined in white and green — an exotic statement for feature walls, fireplaces and bar counters.",
+    vendor: vendor("vnd-04"),
+  },
+  {
+    id: "silver-travertine",
+    name: "Silver Travertine",
+    origin: "Denizli, Turkey",
+    categoryId: "roman-travertine",
+    applications: ["Floor", "Wall", "Stairs"],
+    finish: "Honed",
+    thickness: "20 mm",
+    pricePerSqFt: 380,
+    availableSqFt: 19800,
+    unlockFee: 149,
+    image: "/images/ston/swatches/silver-travertine.jpg",
+    swatch: "/images/ston/swatches/silver-travertine.jpg",
+    room: "/images/marble-travertine.jpg",
+    source: "Imported",
+    isNew: true,
+    description:
+      "Cool silver-grey travertine with natural linear banding, honed to a soft matte finish for floors, facades and steps.",
+    vendor: vendor("vnd-02"),
+  },
+  {
+    id: "honey-onyx",
+    name: "Honey Onyx",
+    origin: "Iran (Imported Lot)",
+    categoryId: "emerald-green-onyx",
+    applications: ["Wall"],
+    finish: "Polished",
+    thickness: "20 mm",
+    pricePerSqFt: 1350,
+    availableSqFt: 3900,
+    unlockFee: 199,
+    image: "/images/ston/swatches/honey-onyx.jpg",
+    swatch: "/images/ston/swatches/honey-onyx.jpg",
+    room: "/images/marble-travertine.jpg",
+    source: "Imported",
+    isNew: true,
+    description:
+      "Translucent amber onyx with flowing honey-gold bands — made to be backlit on bar fronts, reception desks and feature walls.",
+    vendor: vendor("vnd-04"),
+  },
+  {
+    id: "pietra-grey",
+    name: "Pietra Grey",
+    origin: "Iran (Imported Lot)",
+    categoryId: "dark-statement",
+    applications: ["Kitchen", "Wall", "Floor"],
+    finish: "Leather",
+    thickness: "20 mm",
+    pricePerSqFt: 350,
+    availableSqFt: 14600,
+    unlockFee: 149,
+    image: "/images/ston/swatches/pietra-grey.jpg",
+    swatch: "/images/ston/swatches/pietra-grey.jpg",
+    room: "/images/editorial-nero.jpg",
+    source: "Imported",
+    isNew: true,
+    description:
+      "Charcoal-grey marble with crisp white veins, leather-finished to hide fingerprints on kitchen counters and stair treads.",
+    vendor: vendor("vnd-06"),
+  },
+  {
+    id: "emerald-green-onyx",
+    name: "Emerald Green Onyx",
+    origin: "Baluchistan (Imported Lot)",
+    categoryId: "emerald-green-onyx",
+    applications: ["Wall"],
+    finish: "Polished",
+    thickness: "20 mm",
+    pricePerSqFt: 890,
+    availableSqFt: 8400,
+    unlockFee: 199,
+    image: "/images/editorial-green-onyx.jpg",
+    swatch: "/images/ston/swatches/emerald-green-onyx.jpg",
+    source: "Imported",
+    isNew: true,
+    description:
+      "Translucent emerald onyx with gold-flecked banding — for statement walls, bars and backlit features.",
+    vendor: vendor("vnd-04"),
+  },
+  {
+    id: "udaipur-green",
+    name: "Udaipur Green",
+    origin: "Udaipur, Rajasthan",
+    categoryId: "flooring-marble",
+    applications: ["Wall", "Floor", "Kitchen"],
+    finish: "Polished",
+    thickness: "18 mm",
+    pricePerSqFt: 180,
+    availableSqFt: 34000,
+    unlockFee: 99,
+    image: "/images/ston/swatches/udaipur-green.jpg",
+    swatch: "/images/ston/swatches/udaipur-green.jpg",
+    room: "/images/editorial-green-onyx.jpg",
+    source: "Indian",
+    isNew: true,
+    description:
+      "Deep forest-green Indian marble with soft white veins — a classic for temple floors, bathrooms and kitchen backsplashes.",
+    vendor: vendor("vnd-02"),
+  },
+  {
+    id: "kota-blue",
+    name: "Kota Blue Stone",
+    origin: "Kota, Rajasthan",
+    categoryId: "staircase-slabs",
+    applications: ["Floor", "Stairs"],
+    finish: "Honed",
+    thickness: "25 mm",
+    pricePerSqFt: 65,
+    availableSqFt: 120000,
+    unlockFee: 99,
+    image: "/images/ston/swatches/kota-blue.jpg",
+    swatch: "/images/ston/swatches/kota-blue.jpg",
+    room: "/images/banner-stairs.jpg",
+    source: "Indian",
+    description:
+      "Dense blue-grey limestone that stays cool underfoot and resists wear — honed for verandas, stairs and high-traffic floors.",
+    vendor: vendor("vnd-02"),
+  },
+  {
+    id: "jaisalmer-yellow",
+    name: "Jaisalmer Yellow",
+    origin: "Jaisalmer, Rajasthan",
+    categoryId: "roman-travertine",
+    applications: ["Wall", "Floor"],
+    finish: "Honed",
+    thickness: "20 mm",
+    pricePerSqFt: 95,
+    availableSqFt: 42000,
+    unlockFee: 99,
+    image: "/images/ston/swatches/jaisalmer-yellow.jpg",
+    swatch: "/images/ston/swatches/jaisalmer-yellow.jpg",
+    room: "/images/marble-travertine.jpg",
+    source: "Indian",
+    description:
+      "Golden-yellow limestone flecked with natural fossils — the warm stone of Rajasthan's havelis, for facades, courtyards and feature walls.",
+    vendor: vendor("vnd-03"),
+  },
+  {
+    id: "ambaji-white",
+    name: "Ambaji White",
+    origin: "Ambaji, Gujarat",
+    categoryId: "makrana-raw-blocks",
+    applications: ["Floor", "Wall"],
+    finish: "Polished",
+    thickness: "18 mm",
+    pricePerSqFt: 140,
+    availableSqFt: 56000,
+    unlockFee: 99,
+    image: "/images/ston/swatches/ambaji-white.jpg",
+    swatch: "/images/ston/swatches/ambaji-white.jpg",
+    room: "/images/arrival-makrana-albeta.jpg",
+    source: "Indian",
+    description:
+      "Soft white Indian marble with faint grey clouding — a bright, affordable choice for large residential floors.",
+    vendor: vendor("vnd-03"),
+  },
+  {
+    id: "babarmal-pink",
+    name: "Babarmal Pink",
+    origin: "Babarmal, Rajasthan",
+    categoryId: "makrana-raw-blocks",
+    applications: ["Floor", "Wall"],
+    finish: "Polished",
+    thickness: "18 mm",
+    pricePerSqFt: 110,
+    availableSqFt: 27500,
+    unlockFee: 99,
+    image: "/images/ston/swatches/babarmal-pink.jpg",
+    swatch: "/images/ston/swatches/babarmal-pink.jpg",
+    room: "/images/quarry-banner.jpg",
+    source: "Indian",
+    isNew: true,
+    description:
+      "Blush-pink Indian marble with gentle cream veins — long used in Rajasthan's palaces, lovely on floors and in pooja rooms.",
+    vendor: vendor("vnd-03"),
+  },
+];
+
+/** Every lot in the gallery: the six featured lots first, then the sample catalogue. */
+export const MARBLE_LISTINGS: MarbleListing[] = [...FEATURED_LISTINGS, ...SAMPLE_LISTINGS];
+
+/** Number of lots the Collection grid shows before "Show all". */
+export const FEATURED_COUNT = FEATURED_LISTINGS.length;

@@ -1,90 +1,83 @@
 interface StonLogoProps {
-  size?: "sm" | "md" | "lg";
-  showSubtitle?: boolean;
+  size?: "sm" | "md" | "lg" | "xl";
+  /** light = cream letters (for dark backgrounds), dark = ink letters. */
   tone?: "dark" | "light";
+  showSubtitle?: boolean;
+  className?: string;
 }
 
+const HEIGHTS: Record<NonNullable<StonLogoProps["size"]>, string> = {
+  sm: "h-5",
+  md: "h-6",
+  lg: "h-9",
+  xl: "h-16",
+};
+
+/**
+ * STON wordmark — geometric S·T·N with the brand's rose "O" ring
+ * (an open arc, like a slab edge catching light).
+ */
 export function StonLogo({
   size = "md",
-  showSubtitle = true,
   tone = "dark",
+  showSubtitle = false,
+  className,
 }: StonLogoProps) {
-  const isLight = tone === "light";
-
-  const iconDimensions =
-    size === "sm"
-      ? "h-7 w-7"
-      : size === "lg"
-        ? "h-10 w-10"
-        : "h-8 w-8";
-
-  const wordmarkClass =
-    size === "sm"
-      ? "text-lg tracking-[0.2em]"
-      : size === "lg"
-        ? "text-2xl tracking-[0.24em]"
-        : "text-xl tracking-[0.22em]";
+  const letter = tone === "light" ? "#F3EEE7" : "#0E0D0C";
 
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
-      {/* Bespoke Architectural Marble Slab / Monolith Mark */}
+    <span
+      className={`inline-flex select-none flex-col items-center leading-none ${className ?? ""}`}
+    >
       <svg
-        viewBox="0 0 40 40"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className={`${iconDimensions} shrink-0 transition-colors duration-300`}
-        aria-hidden="true"
+        viewBox="0 0 172 40"
+        className={`${HEIGHTS[size]} w-auto transition-colors duration-500`}
+        role="img"
+        aria-label="STON"
       >
-        {/* Outer architectural stone block frame */}
-        <rect
-          x="1.5"
-          y="1.5"
-          width="37"
-          height="37"
-          fill={isLight ? "#FAF8F5" : "#161513"}
-        />
-        {/* Inner hairline border */}
-        <rect
-          x="4.5"
-          y="4.5"
-          width="31"
-          height="31"
-          stroke={isLight ? "#161513" : "#FAF8F5"}
-          strokeOpacity="0.22"
-          strokeWidth="0.75"
-        />
-        {/* Left & Right Bookmatched Marble Slab Planes forming a geometric S-monolith */}
+        {/* S */}
         <path
-          d="M11 13.5L20 9.5L29 13.5V16.5L20 12.8L14 15.3V18.2L26 22.8V27.2L20 30.5L11 26.5V23.3L20 27.1L26 24.4V21.5L14 16.9V13.5H11Z"
-          fill={isLight ? "#161513" : "#FAF8F5"}
+          d="M27 8.5c-2.4-2.6-5.9-4-9.7-4-5.6 0-9.6 3-9.6 7.6 0 4.2 3 6.1 9.4 7.6 6.6 1.6 10.2 3.7 10.2 8.6 0 5-4.4 8.2-10.6 8.2-4.8 0-8.8-1.8-11.7-5.1"
+          fill="none"
+          stroke={letter}
+          strokeWidth="3.2"
+          strokeLinecap="round"
         />
-        {/* Subtle diagonal marble vein accent */}
+        {/* T */}
         <path
-          d="M11 20.2L29 19.8"
-          stroke="#8C6B43"
-          strokeWidth="1.25"
-          strokeLinecap="square"
+          d="M44 6h26M57 6v30"
+          fill="none"
+          stroke={letter}
+          strokeWidth="3.2"
+          strokeLinecap="round"
+        />
+        {/* O — rose ring, open at upper-right */}
+        <path
+          d="M115.5 10.2A15.5 15.5 0 1 1 103 5"
+          fill="none"
+          stroke="#D79CB1"
+          strokeWidth="3.6"
+          strokeLinecap="round"
+        />
+        {/* N */}
+        <path
+          d="M138 36V6l26 30V6"
+          fill="none"
+          stroke={letter}
+          strokeWidth="3.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </svg>
-
-      <span className="flex flex-col leading-none">
+      {showSubtitle && (
         <span
-          className={`font-serif font-semibold transition-colors duration-300 ${
-            isLight ? "text-white" : "text-black"
-          } ${wordmarkClass}`}
+          className={`mt-2 text-[8px] font-medium uppercase tracking-[0.42em] ${
+            tone === "light" ? "text-cream/60" : "text-ink/55"
+          }`}
         >
-          STON
+          Smart Stone Decisions
         </span>
-        {showSubtitle && (
-          <span
-            className={`mt-1 text-[9px] font-medium uppercase tracking-[0.26em] transition-colors duration-300 ${
-              isLight ? "text-neutral-300" : "text-neutral-500"
-            }`}
-          >
-            Marble Exchange
-          </span>
-        )}
-      </span>
+      )}
     </span>
   );
 }

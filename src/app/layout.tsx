@@ -1,12 +1,32 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, Jost } from "next/font/google";
 import { Toaster } from "sonner";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
 
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const jost = Jost({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-jost",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "STON — Luxury Architectural Marble & Natural Stone Slabs",
+  title: "STON — Smart Stone Decisions",
   description:
-    "Explore curated Indian & Italian marble for kitchens, staircases, and flooring with transparent per sq.ft pricing and live yard stock.",
+    "Verified natural stone, the way it deserves to be seen. Curate marble online across verified vendors, visualise it in your space, then finalise in person.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0e0d0c",
 };
 
 export default function RootLayout({
@@ -15,27 +35,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preload" as="image" href="/images/hero-marble.jpg" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${cormorant.variable} ${jost.variable}`}>
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-background text-foreground antialiased"
+        className="grain min-h-screen bg-background font-sans text-foreground antialiased"
       >
         <SmoothScroll />
         {children}
-        <Toaster richColors position="top-right" />
+        <Toaster position="bottom-right" theme="dark" />
       </body>
     </html>
   );

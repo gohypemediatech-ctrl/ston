@@ -1,9 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { StonLogo } from "@/components/StonLogo";
+import { EASE_EXPO } from "@/components/fx";
+import { BRAND, MARQUEE_WORDS } from "@/data/site";
 
-const BRAND_LINES = ["STON", "MARBLE"];
-const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#/_<>";
+/** Brand phase length, then the curved middle-out reveal. Total ≈ 2.3s. */
+const BRAND_MS = 1480;
+const OPEN_MS = 820;
+
+/** Stroke schedule per logo path, in DOM order: S, T, O (rose ring), N. */
+const STROKES = [
+  { delay: 60, duration: 760 },
+  { delay: 200, duration: 620 },
+  { delay: 640, duration: 760 },
+  { delay: 340, duration: 680 },
+];
 
 function buildMiddleOpenClipPath(
   progress: number,
@@ -32,19 +45,20 @@ function buildMiddleOpenClipPath(
   const rightEndX = width - innerInsetX + curveSpreadX;
   const rightCtrlX = width - innerInsetX + curveSpreadX / 2;
 
+  const f = (n: number) => n.toFixed(1);
   const cutout = [
-    `M0 ${topInnerY.toFixed(1)}`,
-    `L${leftStartX.toFixed(1)} ${topInnerY.toFixed(1)}`,
-    `C${leftCtrlX.toFixed(1)} ${topInnerY.toFixed(1)} ${leftCtrlX.toFixed(1)} ${topOuterY.toFixed(1)} ${innerInsetX.toFixed(1)} ${topOuterY.toFixed(1)}`,
-    `L${(width - innerInsetX).toFixed(1)} ${topOuterY.toFixed(1)}`,
-    `C${rightCtrlX.toFixed(1)} ${topOuterY.toFixed(1)} ${rightCtrlX.toFixed(1)} ${topInnerY.toFixed(1)} ${rightEndX.toFixed(1)} ${topInnerY.toFixed(1)}`,
-    `L${width} ${topInnerY.toFixed(1)}`,
-    `L${width} ${bottomInnerY.toFixed(1)}`,
-    `L${rightEndX.toFixed(1)} ${bottomInnerY.toFixed(1)}`,
-    `C${rightCtrlX.toFixed(1)} ${bottomInnerY.toFixed(1)} ${rightCtrlX.toFixed(1)} ${bottomOuterY.toFixed(1)} ${(width - innerInsetX).toFixed(1)} ${bottomOuterY.toFixed(1)}`,
-    `L${innerInsetX.toFixed(1)} ${bottomOuterY.toFixed(1)}`,
-    `C${leftCtrlX.toFixed(1)} ${bottomOuterY.toFixed(1)} ${leftCtrlX.toFixed(1)} ${bottomInnerY.toFixed(1)} ${leftStartX.toFixed(1)} ${bottomInnerY.toFixed(1)}`,
-    `L0 ${bottomInnerY.toFixed(1)}Z`,
+    `M0 ${f(topInnerY)}`,
+    `L${f(leftStartX)} ${f(topInnerY)}`,
+    `C${f(leftCtrlX)} ${f(topInnerY)} ${f(leftCtrlX)} ${f(topOuterY)} ${f(innerInsetX)} ${f(topOuterY)}`,
+    `L${f(width - innerInsetX)} ${f(topOuterY)}`,
+    `C${f(rightCtrlX)} ${f(topOuterY)} ${f(rightCtrlX)} ${f(topInnerY)} ${f(rightEndX)} ${f(topInnerY)}`,
+    `L${width} ${f(topInnerY)}`,
+    `L${width} ${f(bottomInnerY)}`,
+    `L${f(rightEndX)} ${f(bottomInnerY)}`,
+    `C${f(rightCtrlX)} ${f(bottomInnerY)} ${f(rightCtrlX)} ${f(bottomOuterY)} ${f(width - innerInsetX)} ${f(bottomOuterY)}`,
+    `L${f(innerInsetX)} ${f(bottomOuterY)}`,
+    `C${f(leftCtrlX)} ${f(bottomOuterY)} ${f(leftCtrlX)} ${f(bottomInnerY)} ${f(leftStartX)} ${f(bottomInnerY)}`,
+    `L0 ${f(bottomInnerY)}Z`,
   ].join(" ");
 
   return `path(evenodd, "M0 0H${width}V${height}H0Z ${cutout}")`;
@@ -52,200 +66,197 @@ function buildMiddleOpenClipPath(
 
 export function IntroLoader() {
   const [phase, setPhase] = useState<"brand" | "open" | "done">("brand");
+  const reduceMotion = useReducedMotion();
   const overlayRef = useRef<HTMLDivElement>(null);
-  const lineRefs = useRef<Array<HTMLSpanElement | null>>([]);
-  const startTimeRef = useRef(0);
+  const logoRef = useRef<HTMLDivElement>(null);
+  const countRef = useRef<HTMLSpanElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
+  const active = phase !== "done";
 
-  // Phase 1: Scramble-type brand name + architectural mark reveal
+  // Hold smooth-scroll while the curtain is down; release the moment it lifts.
+  useEffect(() => {
+    if (!active) return;
+    const lenis = window.__lenis;
+    lenis?.stop();
+    return () => lenis?.start();
+  }, [active]);
+
+  // Phase 1 — logo strokes draw in, counter + gold line run 0 → 100.
   useEffect(() => {
     if (phase !== "brand") return;
-    startTimeRef.current = performance.now();
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const animations: Animation[] = [];
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    let rafId = 0;
-    const scrambleStart = performance.now() + 280;
-    const totalChars = BRAND_LINES.join("").length;
-
-    const animateText = () => {
-      const elapsed = (performance.now() - scrambleStart) / 700;
-
-      BRAND_LINES.forEach((word, lineIdx) => {
-        const el = lineRefs.current[lineIdx];
-        if (!el) return;
-
-        if (reducedMotion || elapsed >= 1) {
-          el.textContent = word;
-          return;
-        }
-        if (elapsed < 0) {
-          el.textContent = "";
-          return;
-        }
-
-        const offset = BRAND_LINES.slice(0, lineIdx).join("").length;
-        let result = "";
-        for (let i = 0; i < word.length; i++) {
-          const threshold = (offset + i + 1) / totalChars;
-          if (elapsed >= threshold) {
-            result += word[i];
-          } else if (elapsed >= threshold - 0.35) {
-            result +=
-              SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
-          } else {
-            result += "\u00A0";
-          }
-        }
-        el.textContent = result;
+    const logo = logoRef.current;
+    if (logo) {
+      const paths = Array.from(logo.querySelectorAll<SVGPathElement>("svg path"));
+      paths.forEach((path, i) => {
+        const len = Math.ceil(path.getTotalLength()) + 1;
+        // Base style = fully drawn; the animation (fill: both) holds it hidden
+        // during its delay, so nothing flickers if it is cancelled.
+        path.style.strokeDasharray = `${len} ${len}`;
+        path.style.strokeDashoffset = "0";
+        if (reduced || typeof path.animate !== "function") return;
+        const { delay, duration } = STROKES[i] ?? STROKES[STROKES.length - 1];
+        animations.push(
+          path.animate(
+            [{ strokeDashoffset: `${len}` }, { strokeDashoffset: "0" }],
+            {
+              delay,
+              duration,
+              easing: "cubic-bezier(0.65, 0, 0.35, 1)",
+              fill: "both",
+            }
+          )
+        );
       });
+      logo.style.opacity = "1";
+    }
 
-      if (!reducedMotion && elapsed < 1) {
-        rafId = window.requestAnimationFrame(animateText);
+    const start = performance.now();
+    const total = reduced ? 380 : BRAND_MS - 140;
+    let raf = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / total);
+      const eased = 1 - Math.pow(1 - t, 3);
+      if (countRef.current) {
+        countRef.current.textContent = String(Math.round(eased * 100)).padStart(3, "0");
       }
+      if (barRef.current) barRef.current.style.transform = `scaleX(${eased})`;
+      if (t < 1) raf = window.requestAnimationFrame(tick);
     };
+    raf = window.requestAnimationFrame(tick);
 
-    rafId = window.requestAnimationFrame(animateText);
-
-    const openTimer = window.setTimeout(() => {
-      setPhase("open");
-    }, 1450);
-
+    const timer = window.setTimeout(
+      () => setPhase("open"),
+      reduced ? 520 : BRAND_MS
+    );
     return () => {
-      window.cancelAnimationFrame(rafId);
-      window.clearTimeout(openTimer);
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+      animations.forEach((a) => a.cancel());
     };
   }, [phase]);
 
-  // Phase 2: Curved middle-out clip-path split reveal
+  // Phase 2 — curved middle-out clip-path reveal (fade when reduced motion).
   useEffect(() => {
     if (phase !== "open") return;
     const el = overlayRef.current;
     if (!el) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const t = window.setTimeout(() => setPhase("done"), 250);
+      el.style.transition = "opacity 260ms ease";
+      el.style.opacity = "0";
+      const t = window.setTimeout(() => setPhase("done"), 280);
       return () => window.clearTimeout(t);
     }
 
-    let rafId = 0;
+    let raf = 0;
     const openStart = performance.now();
-
     const step = () => {
-      const progress = Math.min(1, (performance.now() - openStart) / 850);
+      const progress = Math.min(1, (performance.now() - openStart) / OPEN_MS);
       el.style.clipPath = buildMiddleOpenClipPath(
         progress,
         el.clientWidth,
         el.clientHeight
       );
-
-      if (progress < 1) {
-        rafId = window.requestAnimationFrame(step);
-      } else {
-        setPhase("done");
-      }
+      if (progress < 1) raf = window.requestAnimationFrame(step);
+      else setPhase("done");
     };
-
-    rafId = window.requestAnimationFrame(step);
-    return () => window.cancelAnimationFrame(rafId);
+    raf = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(raf);
   }, [phase]);
 
   if (phase === "done") return null;
+
+  const opening = phase === "open";
+  const letters = Array.from(BRAND.tagline);
 
   return (
     <div
       ref={overlayRef}
       role="status"
-      aria-label="Loading STON Marble Exchange"
-      className="pointer-events-none fixed inset-0 z-50 bg-[#EBEBEA]"
+      aria-label="Loading STON"
+      className={`fixed inset-0 z-[90] overflow-hidden bg-ink text-cream ${
+        opening ? "pointer-events-none" : "pointer-events-auto"
+      }`}
     >
-      {/* Architectural Corner Linework + Center Split Rules */}
+      {/* Depth: warm plum bloom + vignette + faint vein lines */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(91,31,58,0.32),transparent_70%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.55))]"
+      />
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-        viewBox="0 0 1440 800"
+        className="absolute inset-0 h-full w-full opacity-[0.22]"
+        viewBox="0 0 1440 900"
         preserveAspectRatio="none"
         fill="none"
       >
-        <path
-          d="M0 360 H56 Q96 360 96 320 V140 Q96 100 136 100 H510 Q550 100 550 60 V0"
-          stroke="#D6D3CC"
-          strokeWidth="1"
-        />
-        <path
-          d="M840 0 V120 Q840 160 880 160 H1250 Q1290 160 1290 200 V315 Q1290 355 1330 355 H1440"
-          stroke="#D6D3CC"
-          strokeWidth="1"
-        />
-        <path
-          d="M0 620 H200 Q240 620 240 660 V710 L140 800"
-          stroke="#D6D3CC"
-          strokeWidth="1"
-        />
-        <path
-          d="M990 800 V660 Q990 620 1030 620 H1340 Q1380 620 1440 670"
-          stroke="#D6D3CC"
-          strokeWidth="1"
-        />
+        <path d="M-20 640 C 260 560, 420 700, 720 610 S 1180 470, 1460 560" stroke="#c2a271" strokeWidth="0.8" />
+        <path d="M-20 700 C 300 640, 520 760, 820 680 S 1240 590, 1460 640" stroke="#c2a271" strokeWidth="0.5" />
+        <path d="M-20 230 C 240 300, 520 160, 760 240 S 1200 330, 1460 250" stroke="#e3cfa9" strokeWidth="0.5" />
       </svg>
 
-      {/* Left & Right Horizontal Accent Rules */}
-      <span className="pointer-events-none absolute left-0 top-1/2 h-[1.5px] w-[10vw] -translate-y-1/2 bg-[#B09168] sm:w-[14vw]" />
-      <span className="pointer-events-none absolute right-0 top-1/2 h-[1.5px] w-[10vw] -translate-y-1/2 bg-[#161513] sm:w-[14vw]" />
-
-      {/* Centered Brand Mark + Scramble-Typed Name */}
+      {/* Edge furniture */}
       <div
-        className={`absolute inset-0 flex items-center justify-center transition-opacity duration-150 ease-out ${
-          phase === "open" ? "opacity-0" : "opacity-100"
+        aria-hidden="true"
+        className={`absolute inset-0 transition-opacity duration-300 ${opening ? "opacity-0" : "opacity-100"}`}
+      >
+        <div className="absolute inset-x-5 top-6 flex items-center justify-between sm:inset-x-8 lg:inset-x-14 lg:top-8">
+          <span className="eyebrow flex items-center gap-3 text-cream/45">
+            {BRAND.heroEyebrow}
+          </span>
+          <span className="eyebrow hidden text-cream/45 sm:block">India</span>
+        </div>
+        <div className="absolute inset-x-5 bottom-6 flex items-center justify-between sm:inset-x-8 lg:inset-x-14 lg:bottom-8">
+          <span className="eyebrow text-cream/45">{MARQUEE_WORDS[0]}</span>
+          <span className="eyebrow text-cream/45">{MARQUEE_WORDS[1]}</span>
+        </div>
+      </div>
+
+      {/* Centre — logo draws in, tagline, progress */}
+      <div
+        className={`absolute inset-0 flex flex-col items-center justify-center px-6 transition-[opacity,transform,filter] duration-300 ease-out ${
+          opening ? "scale-[1.04] opacity-0 blur-[2px]" : "scale-100 opacity-100"
         }`}
       >
-        <div className="flex items-center gap-3.5 px-6">
-          <svg
-            viewBox="0 0 40 40"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="hero-intro-mark h-14 w-14 shrink-0 sm:h-16 sm:w-16"
-            aria-hidden="true"
-          >
-            <rect x="1.5" y="1.5" width="37" height="37" fill="#161513" />
-            <rect
-              x="4.5"
-              y="4.5"
-              width="31"
-              height="31"
-              stroke="#FAF8F5"
-              strokeOpacity="0.22"
-              strokeWidth="0.75"
-            />
-            <path
-              d="M11 13.5L20 9.5L29 13.5V16.5L20 12.8L14 15.3V18.2L26 22.8V27.2L20 30.5L11 26.5V23.3L20 27.1L26 24.4V21.5L14 16.9V13.5H11Z"
-              fill="#FAF8F5"
-            />
-            <path
-              d="M11 20.2L29 19.8"
-              stroke="#8C6B43"
-              strokeWidth="1.25"
-              strokeLinecap="square"
-            />
-          </svg>
+        <div ref={logoRef} style={{ opacity: 0 }} className="drop-shadow-[0_0_24px_rgba(215,156,177,0.18)]">
+          <StonLogo size="xl" tone="light" className="[&_svg]:h-12 sm:[&_svg]:h-16" />
+        </div>
 
-          <div
-            aria-hidden="true"
-            className="flex w-[7.2em] flex-col font-sans text-[19px] font-normal uppercase leading-[1.14] tracking-[0.14em] text-[#282623] sm:text-[22px]"
-          >
-            {BRAND_LINES.map((word, idx) => (
-              <span
-                key={word}
-                ref={(el) => {
-                  lineRefs.current[idx] = el;
-                }}
-                className="block whitespace-pre"
-              >
-                {"\u00A0"}
-              </span>
-            ))}
-          </div>
+        <p
+          aria-hidden="true"
+          className="mt-7 flex flex-wrap justify-center text-[11px] font-medium uppercase tracking-[0.5em] text-cream/60 sm:mt-8 sm:tracking-[0.62em]"
+        >
+          {letters.map((ch, i) => (
+            <motion.span
+              key={`${ch}-${i}`}
+              className="inline-block"
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, filter: "blur(4px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.6, delay: 0.42 + i * 0.022, ease: EASE_EXPO }}
+            >
+              {ch === " " ? "\u00A0" : ch}
+            </motion.span>
+          ))}
+        </p>
+
+        <div aria-hidden="true" className="mt-10 flex w-[min(15rem,60vw)] items-center gap-4">
+          <span className="relative block h-px flex-1 overflow-hidden bg-white/10">
+            <span
+              ref={barRef}
+              className="absolute inset-0 block origin-left bg-gradient-to-r from-gold/50 via-gold to-gold-soft"
+              style={{ transform: "scaleX(0)" }}
+            />
+          </span>
+          <span className="w-9 text-right font-sans text-[11px] font-medium tabular-nums tracking-[0.14em] text-gold-soft">
+            <span ref={countRef}>000</span>
+          </span>
         </div>
       </div>
     </div>
