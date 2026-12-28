@@ -309,6 +309,16 @@ body {
   animation: marquee-scroll-reverse 28s linear infinite;
 }
 
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.hero-marquee-track:hover {
+  animation-play-state: paused;
+}
+
 /* ── Misc ─────────────────────────────────────────────────── */
 @keyframes hero-mark-in {
   0% {
@@ -386,15 +396,14 @@ body {
   scrollbar-width: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .grain::after,
-  .text-vein,
-  .animate-marquee,
-  .animate-marquee-reverse,
-  .animate-pulse-ring,
-  .animate-scroll-cue,
-  .animate-ring-spin,
-  .animate-rail-arrow {
-    animation: none !important;
-  }
+.grain::after,
+.text-vein,
+.hero-intro-mark,
+.animate-marquee,
+.animate-marquee-reverse,
+.animate-pulse-ring,
+.animate-scroll-cue,
+.animate-ring-spin,
+.animate-rail-arrow {
+  animation: none !important;
 }

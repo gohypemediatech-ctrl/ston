@@ -4,10 +4,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { AuthModal } from "@/components/AuthModal";
-import { IntroLoader, useIntroDelay } from "@/components/IntroLoader";
 import { resetSmoothScroll } from "@/components/SmoothScroll";
-import { CursorFollower } from "@/components/chrome/CursorFollower";
-import { ScrollProgress } from "@/components/chrome/ScrollProgress";
 import { SkipLink } from "@/components/chrome/SkipLink";
 import { SiteNav } from "@/components/chrome/SiteNav";
 import { CollectionSection } from "@/components/sections/CollectionSection";
@@ -48,7 +45,6 @@ export default function HomePage() {
   const router = useRouter();
   const user = useUser();
   const unlockedIds = useReservedIds();
-  const navDelay = useIntroDelay(1.75);
 
   // Every "view lot" in the page opens that lot's product page.
   const openListing = (listing: MarbleListing) => {
@@ -78,17 +74,14 @@ export default function HomePage() {
 
   return (
     <div className="relative flex min-h-screen flex-col bg-ink text-foreground">
-      <IntroLoader />
       <SkipLink />
-      <ScrollProgress delay={navDelay} />
-      <CursorFollower />
 
       <SiteNav
         unlockedCount={unlockedIds.length}
         user={user}
         onOpenAuth={() => setAuthOpen(true)}
         onLogout={handleLogout}
-        entranceDelay={navDelay}
+        entranceDelay={0}
       />
 
       <main id="content" tabIndex={-1} className="relative flex-1 outline-none">
