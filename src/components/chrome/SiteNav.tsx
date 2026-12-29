@@ -39,7 +39,7 @@ export function SiteNav(_props: SiteNavProps) {
 
   const showSticky = scrolled || !onHome;
 
-  const navInner = (
+  const renderNavInner = (lightOnDark: boolean) => (
     <>
       <div className="site-container flex h-16 items-center justify-between gap-3">
         {/* Left: STON® | CONFIDENT STONE DECISIONS */}
@@ -49,16 +49,28 @@ export function SiteNav(_props: SiteNavProps) {
             setMobileOpen(false);
             navigate(e);
           }}
-          className="flex shrink-0 items-center gap-3 text-[#2D3136]"
+          className={`flex shrink-0 items-center gap-3 ${
+            lightOnDark ? "text-white drop-shadow-xs" : "text-[#2D3136]"
+          }`}
         >
-          <span className="font-sans text-xl font-bold tracking-tight text-[#2D3136] sm:text-2xl">
+          <span
+            className={`font-sans text-xl font-bold tracking-tight sm:text-2xl ${
+              lightOnDark ? "text-white" : "text-[#2D3136]"
+            }`}
+          >
             STON<sup className="ml-0.5 text-[10px] font-medium">®</sup>
           </span>
           <span
             aria-hidden="true"
-            className="hidden h-5 w-px bg-[#2D3136]/25 sm:inline-block lg:hidden xl:inline-block"
+            className={`hidden h-5 w-px sm:inline-block lg:hidden xl:inline-block ${
+              lightOnDark ? "bg-white/30" : "bg-[#2D3136]/25"
+            }`}
           />
-          <span className="hidden whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.2em] text-[#2D3136]/80 sm:inline-block lg:hidden xl:inline-block xl:text-[11px]">
+          <span
+            className={`hidden whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.2em] sm:inline-block lg:hidden xl:inline-block xl:text-[11px] ${
+              lightOnDark ? "text-white/85" : "text-[#2D3136]/80"
+            }`}
+          >
             CONFIDENT STONE DECISIONS
           </span>
         </a>
@@ -74,20 +86,33 @@ export function SiteNav(_props: SiteNavProps) {
                 key={link.label}
                 href={resolve(link.href)}
                 onClick={navigate}
-                className="whitespace-nowrap text-xs font-medium text-[#2D3136]/85 transition-colors hover:text-[#9E6F24] xl:text-[13px]"
+                className={`whitespace-nowrap text-xs font-medium transition-colors xl:text-[13px] ${
+                  lightOnDark
+                    ? "text-white/90 drop-shadow-xs hover:text-[#E7B96B]"
+                    : "text-[#2D3136]/85 hover:text-[#9E6F24]"
+                }`}
               >
                 {link.label}
               </a>
             ))}
 
-            <span aria-hidden="true" className="h-4 w-px bg-[#2D3136]/20" />
+            <span
+              aria-hidden="true"
+              className={`h-4 w-px ${
+                lightOnDark ? "bg-white/30" : "bg-[#2D3136]/20"
+              }`}
+            />
 
             {SECONDARY_LINKS.map((link) => (
               <a
                 key={link.label}
                 href={resolve(link.href)}
                 onClick={navigate}
-                className="whitespace-nowrap text-xs font-medium text-[#2D3136]/85 transition-colors hover:text-[#9E6F24] xl:text-[13px]"
+                className={`whitespace-nowrap text-xs font-medium transition-colors xl:text-[13px] ${
+                  lightOnDark
+                    ? "text-white/90 drop-shadow-xs hover:text-[#E7B96B]"
+                    : "text-[#2D3136]/85 hover:text-[#9E6F24]"
+                }`}
               >
                 {link.label}
               </a>
@@ -100,7 +125,11 @@ export function SiteNav(_props: SiteNavProps) {
               setMobileOpen(false);
               navigate(e);
             }}
-            className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[#2D3136] px-4 py-2 text-xs font-medium text-white shadow-xs transition-colors hover:bg-[#16181B] sm:inline-flex xl:px-5 xl:py-2.5 xl:text-[13px]"
+            className={`hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium text-white shadow-xs transition-colors sm:inline-flex xl:px-5 xl:py-2.5 xl:text-[13px] ${
+              lightOnDark
+                ? "border border-white/25 bg-[#2D3136]/85 backdrop-blur-xs hover:bg-[#16181B]"
+                : "bg-[#2D3136] hover:bg-[#16181B]"
+            }`}
           >
             <MessageCircle className="h-3.5 w-3.5 xl:h-4 xl:w-4" aria-hidden="true" />
             Get in Touch
@@ -112,7 +141,11 @@ export function SiteNav(_props: SiteNavProps) {
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#2D3136]/25 text-[#2D3136] sm:h-10 sm:w-10 lg:hidden"
+            className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border sm:h-10 sm:w-10 lg:hidden ${
+              lightOnDark
+                ? "border-white/35 text-white"
+                : "border-[#2D3136]/25 text-[#2D3136]"
+            }`}
           >
             {mobileOpen ? (
               <X className="h-5 w-5" />
@@ -162,16 +195,16 @@ export function SiteNav(_props: SiteNavProps) {
 
   return (
     <>
-      {/* Transparent Top Navbar (at top of homepage) */}
+      {/* Transparent Top Navbar (at top of homepage, white text over video) */}
       {onHome && !scrolled && (
         <header
           className={`inset-x-0 top-0 z-40 w-full ${
             mobileOpen
               ? "fixed border-b border-[#E5DDD0] bg-[#FAF8F5]/95 text-[#2D3136] backdrop-blur-md"
-              : "absolute bg-transparent text-[#2D3136]"
+              : "absolute bg-transparent text-white"
           }`}
         >
-          {navInner}
+          {renderNavInner(!mobileOpen)}
         </header>
       )}
 
@@ -186,7 +219,7 @@ export function SiteNav(_props: SiteNavProps) {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-x-0 top-0 z-40 w-full border-b border-[#E5DDD0] bg-[#FAF8F5]/95 text-[#2D3136] shadow-xs backdrop-blur-md"
           >
-            {navInner}
+            {renderNavInner(false)}
           </motion.header>
         )}
       </AnimatePresence>

@@ -46,14 +46,8 @@ export function Hero3D() {
       <section
         id="top"
         aria-label="STON — Confident Stone Decisions"
-        className="relative flex w-full flex-col overflow-x-hidden bg-[#1E2226] pb-6 text-[#1E2226] sm:pb-8 xl:min-h-[100svh] xl:justify-end xl:pt-24 xl:pb-10"
+        className="relative flex w-full flex-col overflow-x-hidden bg-[#1E2226] pt-16 pb-6 text-[#1E2226] sm:pb-8 xl:min-h-[100svh] xl:justify-end xl:pt-24 xl:pb-10"
       >
-        {/* Top Alabaster Spacer behind transparent navbar on < 1280px so navbar text stays crisp */}
-        <div
-          aria-hidden="true"
-          className="h-16 w-full shrink-0 bg-[#FAF8F5] xl:hidden"
-        />
-
         {/* Video: Uncropped 16:9 on < 1280px, Full-Bleed Background on 1280px+ */}
         <div className="relative z-0 aspect-video w-full bg-black xl:absolute xl:inset-0 xl:aspect-auto">
           <video
@@ -68,7 +62,11 @@ export function Hero3D() {
             <source src="/videos/customer-journey.mp4" type="video/mp4" />
           </video>
 
-          {/* Soft bottom readability scrim on 1280px+ */}
+          {/* Soft top & bottom readability scrims on 1280px+ */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none hidden xl:block xl:absolute xl:inset-x-0 xl:top-0 xl:h-28 xl:bg-gradient-to-b xl:from-black/45 xl:to-transparent"
+          />
           <div
             aria-hidden="true"
             className="pointer-events-none hidden xl:block xl:absolute xl:inset-x-0 xl:bottom-0 xl:h-1/2 xl:bg-gradient-to-t xl:from-black/55 xl:via-black/20 xl:to-transparent"
