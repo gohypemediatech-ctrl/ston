@@ -1,9 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, RotateCcw } from "lucide-react";
+import { motion } from "framer-motion";
 
 const EDITORIAL_EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -43,139 +41,42 @@ const heroMarqueeItems = [
 ];
 
 export function Hero3D() {
-  const [videoEnded, setVideoEnded] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  const handleReplay = () => {
-    setVideoEnded(false);
-    window.requestAnimationFrame(() => {
-      const v = videoRef.current;
-      if (v) {
-        v.currentTime = 0;
-        v.play().catch(() => { });
-      }
-    });
-  };
-
   return (
     <>
       <section
         id="top"
         aria-label="STON — Confident Stone Decisions"
-        className={`relative flex min-h-[100svh] w-full flex-col overflow-x-hidden bg-[#0D2B22] pt-20 pb-14 text-[#0D2B22] sm:pt-24 sm:pb-16 lg:pt-20 lg:pb-16 xl:pt-24 xl:pb-20 ${videoEnded ? "justify-between" : "justify-end"
-          }`}
+        className="relative flex w-full flex-col overflow-x-hidden bg-[#1E2226] pb-6 text-[#1E2226] sm:pb-8 xl:min-h-[100svh] xl:justify-end xl:pt-24 xl:pb-10"
       >
-        {/* Full-Bleed Background: Luxury Room Image (shown after video ends) */}
-        <Image
-          src="/images/hero-marble.jpg"
-          alt="Luxury marble interior"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
+        {/* Top Alabaster Spacer behind transparent navbar on < 1280px so navbar text stays crisp */}
+        <div
+          aria-hidden="true"
+          className="h-16 w-full shrink-0 bg-[#FAF8F5] xl:hidden"
         />
 
-        {/* Soft Left-to-Right Alabaster Mist Fade (No Box, High-Contrast Text) */}
-        {videoEnded && (
+        {/* Video: Uncropped 16:9 on < 1280px, Full-Bleed Background on 1280px+ */}
+        <div className="relative z-0 aspect-video w-full bg-black xl:absolute xl:inset-0 xl:aspect-auto">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster="/images/hero-marble.jpg"
+            className="h-full w-full object-contain xl:object-cover xl:object-center"
+          >
+            <source src="/videos/customer-journey.mp4" type="video/mp4" />
+          </video>
+
+          {/* Soft bottom readability scrim on 1280px+ */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F4F3F0]/95 via-[#F4F3F0]/75 via-40% to-transparent"
+            className="pointer-events-none hidden xl:block xl:absolute xl:inset-x-0 xl:bottom-0 xl:h-1/2 xl:bg-gradient-to-t xl:from-black/55 xl:via-black/20 xl:to-transparent"
           />
-        )}
+        </div>
 
-        <AnimatePresence>
-          {!videoEnded && (
-            <motion.div
-              key="hero-bg-video"
-              initial={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
-              className="absolute inset-0 z-0 bg-black"
-            >
-              <video
-                ref={videoRef}
-                autoPlay
-                muted
-                playsInline
-                preload="auto"
-                poster="/images/hero-marble.jpg"
-                onEnded={() => setVideoEnded(true)}
-                className="h-full w-full object-cover object-center"
-              >
-                <source src="/videos/customer-journey.mp4" type="video/mp4" />
-              </video>
-
-              {/* Soft bottom readability scrim for the 3 cards */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 via-black/20 to-transparent"
-              />
-
-              <button
-                type="button"
-                onClick={() => setVideoEnded(true)}
-                className="absolute bottom-4 right-4 z-20 inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#FAF8F5]/90 px-3.5 py-1.5 text-[11px] font-medium text-[#2D3136] shadow-md backdrop-blur-xs transition-colors hover:bg-white sm:bottom-6 sm:right-6 sm:px-4 sm:py-2 sm:text-xs lg:bottom-8 lg:right-8"
-              >
-                Skip Video
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* After Video Ends: Upper-Left Hero Copy, CTA & Replay Button */}
-        {videoEnded && (
-          <>
-            {/* Upper-Left Hero Copy & CTA (Reference Architectural Mist Format) */}
-            <div className="site-container relative z-10 mt-5 py-1 sm:mt-7 sm:py-2 lg:mt-8">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
-                className="relative max-w-md sm:max-w-lg"
-              >
-                <h1 className="font-sans text-3xl font-normal leading-[1.05] tracking-[-0.02em] text-[#1E2226] sm:text-4xl lg:text-[42px] xl:text-[48px]">
-                  Buying Marble?
-                  <span className="mt-1 block text-[#788088]">
-                    Not Sure You&rsquo;re Making
-                  </span>
-                  <span className="block text-[#1E2226]">
-                    the Right Choice?
-                  </span>
-                </h1>
-
-                <p className="mt-3.5 max-w-md text-xs font-normal leading-relaxed text-[#4A5056] sm:text-sm">
-                  Explore available lots, find the marble you want, or check
-                  whether your quoted price makes sense.
-                </p>
-
-                <div className="mt-5">
-                  <a
-                    href="#how"
-                    className="inline-flex items-center gap-2.5 rounded-sm bg-[#2D3136] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#16181B] sm:px-6 sm:py-3"
-                  >
-                    How Can STON Help You?
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                </div>
-              </motion.div>
-            </div>
-
-            {/* Bottom-Right Corner Replay Video Button */}
-            <button
-              type="button"
-              onClick={handleReplay}
-              aria-label="Replay customer journey video"
-              className="absolute bottom-4 right-4 z-20 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#1E2226]/20 bg-[#FAF8F5]/90 px-3.5 py-1.5 text-[11px] font-medium text-[#1E2226] shadow-sm backdrop-blur-xs transition-colors hover:bg-white sm:bottom-6 sm:right-6 lg:bottom-8 lg:right-8"
-            >
-              <RotateCcw className="h-3 w-3" aria-hidden="true" />
-              Replay Video
-            </button>
-          </>
-        )}
-
-        {/* Always-Visible Overlaid Headline + 3 Responsive Floating Cards */}
-        <div className="site-container relative z-10 mt-4 sm:mt-5 lg:mt-4 xl:mt-6">
+        {/* Always-Visible Headline + 3 Responsive Floating Cards */}
+        <div className="site-container relative z-10 mt-5 sm:mt-6 xl:mt-6">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -188,28 +89,23 @@ export function Hero3D() {
           >
             <span
               aria-hidden="true"
-              className={`hidden h-px w-16 transition-colors duration-500 sm:block md:w-24 ${videoEnded ? "bg-[#1E2226]/35" : "bg-white/45"
-                }`}
+              className="hidden h-px w-16 bg-white/45 sm:block md:w-24"
             />
-            <p
-              className={`font-display text-base font-semibold leading-snug tracking-[-0.01em] transition-colors duration-500 sm:text-lg lg:text-xl xl:text-2xl ${videoEnded ? "text-[#1E2226]" : "text-white drop-shadow-sm"
-                }`}
-            >
+            <p className="font-display text-base font-semibold leading-snug tracking-[-0.01em] text-white drop-shadow-sm sm:text-lg lg:text-xl xl:text-2xl">
               Three Ways STON Makes Your Stone Journey Easier.
             </p>
             <span
               aria-hidden="true"
-              className={`hidden h-px w-16 transition-colors duration-500 sm:block md:w-24 ${videoEnded ? "bg-[#1E2226]/35" : "bg-white/45"
-                }`}
+              className="hidden h-px w-16 bg-white/45 sm:block md:w-24"
             />
           </motion.div>
 
-          <div className="no-scrollbar mx-auto mt-3 flex max-w-[820px] snap-x snap-mandatory items-stretch gap-3 overflow-x-auto pb-2 sm:mt-4 sm:grid sm:grid-cols-3 sm:gap-3.5 sm:overflow-visible sm:pb-0 lg:gap-4 xl:max-w-[960px] xl:gap-5 2xl:max-w-[1060px]">
+          <div className="no-scrollbar mx-auto mt-3.5 flex max-w-[920px] snap-x snap-mandatory items-stretch gap-3 overflow-x-auto pb-2 sm:mt-4 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:pb-0 lg:gap-4 xl:max-w-[1040px] xl:gap-5 2xl:max-w-[1120px]">
             {journeyCards.map((card, idx) => (
               <motion.article
                 key={card.accent}
                 initial={{ opacity: 0, y: 28 }}
-                animate={{ opacity: 1, y: [0, -7, 0] }}
+                animate={{ opacity: 1, y: [0, -6, 0] }}
                 transition={{
                   opacity: {
                     duration: 0.65,
@@ -223,37 +119,34 @@ export function Hero3D() {
                     ease: "easeInOut",
                   },
                 }}
-                whileHover={{ y: -10, transition: { duration: 0.25 } }}
-                className="flex h-full w-[74vw] max-w-[265px] shrink-0 snap-center flex-col overflow-hidden rounded-2xl border border-white/80 bg-[#FAF8F5] text-[#0D2B22] shadow-md will-change-transform sm:w-auto sm:max-w-none sm:min-w-0"
+                whileHover={{ y: -9, transition: { duration: 0.25 } }}
+                className="flex h-full w-[78vw] max-w-[290px] shrink-0 snap-center items-center gap-3 rounded-xl border border-white/25 bg-[#16181B]/48 px-3.5 py-3 text-white shadow-[0_14px_36px_rgba(0,0,0,0.32)] backdrop-blur-md transition-colors hover:border-white/40 hover:bg-[#16181B]/60 will-change-transform sm:w-auto sm:max-w-none sm:min-w-0 sm:gap-2.5 sm:px-3 sm:py-3 lg:gap-3.5 lg:px-3.5 lg:py-3.5 xl:gap-4 xl:px-5 xl:py-4.5"
               >
-                <div className="relative h-28 w-full shrink-0 bg-[#E8E2D6] sm:h-24 lg:h-24 xl:h-30 2xl:h-34">
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-white/30 bg-[#2D3136] shadow-xs sm:h-11 sm:w-11 lg:h-14 lg:w-14 xl:h-[70px] xl:w-[70px]">
                   <Image
                     src={card.image}
                     alt={`${card.brand} ${card.accent}`}
                     fill
-                    sizes="(max-width: 640px) 265px, 340px"
+                    sizes="(max-width: 640px) 64px, 80px"
                     className="object-cover"
                   />
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between px-4 pb-4 pt-3 text-left sm:px-4 sm:pb-3.5 sm:pt-3 xl:px-5 xl:pb-4 xl:pt-3.5">
+                <div className="flex min-w-0 flex-1 flex-col justify-between text-left">
                   <div>
-                    <h3 className="font-display text-[22px] font-bold leading-tight tracking-tight text-[#0D2B22] sm:text-[20px] lg:text-[23px] xl:text-[26px]">
+                    <h3 className="font-display text-[19px] font-bold leading-tight tracking-tight text-white drop-shadow-xs sm:text-[16px] lg:text-[19px] xl:text-[23px]">
                       {card.brand}{" "}
-                      <span className="text-[#9E6F24]">{card.accent}</span>
+                      <span className="text-[#E7B96B]">{card.accent}</span>
                     </h3>
-                    <p className="mt-1 text-xs font-semibold leading-snug text-[#0D2B22] sm:text-xs xl:text-[13px]">
+                    <p className="mt-1 text-[11px] font-medium leading-snug text-white/85 sm:text-[11px] lg:text-[11.5px] xl:text-[13px]">
                       {card.subtitle}
-                    </p>
-                    <p className="mt-1 text-[11px] font-normal leading-snug text-[#465952] sm:mt-0.5 xl:text-xs">
-                      {card.description}
                     </p>
                   </div>
 
-                  <div className="mt-3.5 flex justify-start sm:mt-3 xl:mt-3.5">
+                  <div className="mt-2.5 flex justify-start sm:mt-2 lg:mt-2.5 xl:mt-3">
                     <a
                       href={card.href}
-                      className="inline-flex items-center justify-center rounded-sm bg-[#2D3136] px-5 py-2 text-xs font-medium leading-tight text-white transition-colors hover:bg-[#16181B] sm:px-4 sm:py-1.5 xl:px-5 xl:py-2 xl:text-[13px]"
+                      className="inline-flex items-center justify-center rounded-sm border border-white/25 bg-[#2D3136]/90 px-3.5 py-1.5 text-[11px] font-medium leading-tight text-white transition-colors hover:bg-[#16181B] sm:px-3 sm:py-1.5 sm:text-[10.5px] lg:px-3.5 lg:py-1.5 lg:text-[11px] xl:px-4 xl:py-2 xl:text-xs"
                     >
                       {card.cta}
                     </a>
