@@ -1,9 +1,28 @@
-<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="40" height="40" fill="#161513" />
-  <rect x="4" y="4" width="32" height="32" stroke="#FAF8F5" stroke-opacity="0.22" stroke-width="0.75" />
-  <path
-    d="M11 13.5L20 9.5L29 13.5V16.5L20 12.8L14 15.3V18.2L26 22.8V27.2L20 30.5L11 26.5V23.3L20 27.1L26 24.4V21.5L14 16.9V13.5H11Z"
-    fill="#FAF8F5"
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="#141619" />
+  <rect
+    x="2.5"
+    y="2.5"
+    width="59"
+    height="59"
+    rx="11.5"
+    stroke="#C2A271"
+    stroke-opacity="0.4"
+    stroke-width="1.5"
   />
-  <path d="M11 20.2L29 19.8" stroke="#8C6B43" stroke-width="1.25" stroke-linecap="square" />
+  <!-- Crisp centered STON wordmark -->
+  <text
+    x="32"
+    y="35"
+    text-anchor="middle"
+    fill="#FAF8F5"
+    font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"
+    font-size="17"
+    font-weight="700"
+    letter-spacing="1.2"
+  >
+    STON
+  </text>
+  <!-- Subtle gold slab accent line -->
+  <rect x="18" y="42" width="28" height="2.4" rx="1.2" fill="#E7B96B" />
 </svg>
