@@ -4,30 +4,20 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { AuthModal } from "@/components/AuthModal";
+import { FloatingChatbot } from "@/components/FloatingChatbot";
 import { resetSmoothScroll } from "@/components/SmoothScroll";
 import { SkipLink } from "@/components/chrome/SkipLink";
 import { SiteNav } from "@/components/chrome/SiteNav";
 import { CollectionSection } from "@/components/sections/CollectionSection";
-import { ContactSection } from "@/components/sections/ContactSection";
-import { FaqSection } from "@/components/sections/FaqSection";
-import { GalleryCorridor } from "@/components/sections/GalleryCorridor";
-import { Hero3D } from "@/components/sections/Hero3D";
-import { HowItWorks } from "@/components/sections/HowItWorks";
-import { JournalSection } from "@/components/sections/JournalSection";
-import { MarqueeBand } from "@/components/sections/MarqueeBand";
-import { ServicesSection } from "@/components/sections/ServicesSection";
 import {
-  ShopArrivals,
-  ShopByOrigin,
-  ShopBySpace,
-} from "@/components/sections/ShopRails";
+  BrandPositioningSection,
+  CoreAdvisorySection,
+} from "@/components/sections/ConsultancySection";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { Hero3D } from "@/components/sections/Hero3D";
 import { SiteFooter } from "@/components/sections/SiteFooter";
-import { StorySection } from "@/components/sections/StorySection";
 import { TeamSection } from "@/components/sections/TeamSection";
-import { VendorsSection } from "@/components/sections/VendorsSection";
 import { VisualizeSection } from "@/components/sections/VisualizeSection";
-import { WhyStonSection } from "@/components/sections/WhyStonSection";
-import { FEATURES } from "@/data/site";
 import {
   MARBLE_LISTINGS,
   lotHref,
@@ -86,10 +76,6 @@ export default function HomePage() {
 
       <main id="content" tabIndex={-1} className="relative flex-1 outline-none">
         <Hero3D />
-        <StorySection />
-        <ShopArrivals unlockedIds={unlockedIds} />
-        <MarqueeBand />
-        <HowItWorks />
         <CollectionSection
           listings={filteredListings}
           activeApplication={activeApplication}
@@ -99,21 +85,15 @@ export default function HomePage() {
           unlockedIds={unlockedIds}
           onSelectListing={openListing}
         />
-        <GalleryCorridor onSelectListing={openListing} />
         <VisualizeSection />
-        {/* Hidden feature — see FEATURES.services in src/data/site.ts */}
-        {FEATURES.services && <ServicesSection />}
-        <ShopBySpace unlockedIds={unlockedIds} />
-        <WhyStonSection onSelectListing={openListing} />
-        <ShopByOrigin unlockedIds={unlockedIds} />
-        <VendorsSection />
+        <CoreAdvisorySection />
+        <BrandPositioningSection />
         <TeamSection />
-        <JournalSection />
-        <FaqSection />
         <ContactSection />
       </main>
 
       <SiteFooter />
+      <FloatingChatbot />
 
       <AuthModal
         open={authOpen}

@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -37,11 +38,9 @@ import {
   Reveal,
   SPRING_SCROLL,
   SPRING_TILT,
-  SplitReveal,
   StonButton,
   TiltCard,
 } from "@/components/fx";
-import { DESIGNERS_CHOICE, LOT_DEFINITION } from "@/data/site";
 import {
   FEATURED_COUNT,
   MARBLE_CATEGORIES,
@@ -67,11 +66,9 @@ export interface CollectionSectionProps {
    ───────────────────────────────────────────────────────────── */
 
 type Space = MarbleApplication | "All";
-type Finish = MarbleListing["finish"];
 type Columns = 1 | 2 | 3;
 
 const SPACES: Space[] = ["All", "Kitchen", "Stairs", "Floor", "Wall"];
-const FINISHES: Finish[] = ["Polished", "Honed", "Leather", "Brushed"];
 
 /** Per-column parallax travel [start, end] in px — middle column sits deeper. */
 const COLUMN_DRIFT: Record<Columns, Array<[number, number]>> = {
@@ -89,9 +86,6 @@ const COLUMN_DRIFT: Record<Columns, Array<[number, number]>> = {
 
 const FOCUS_RING =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold";
-
-const ACCENT_ON_PAPER =
-  "pb-[0.24em] -mb-[0.24em] pr-[0.04em] bg-[linear-gradient(100deg,#8c6b43_0%,#c2a271_45%,#8c6b43_100%)] bg-clip-text text-transparent";
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
@@ -192,70 +186,12 @@ function SpaceIcon({ space }: { space: Space }) {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Header: isometric "lot" stack (slabs from one block spreading apart)
-   ───────────────────────────────────────────────────────────── */
-
-function LotStack({
-  progress,
-  reduce,
-}: {
-  progress: MotionValue<number>;
-  reduce: boolean;
-}) {
-  const spread = useTransform(progress, [0.15, 0.65], reduce ? [7, 7] : [2, 12]);
-  return (
-    <div
-      aria-hidden="true"
-      className="relative h-20 w-24 shrink-0"
-      style={{ perspective: 600 }}
-    >
-      <div
-        className="absolute inset-0"
-        style={{
-          transformStyle: "preserve-3d",
-          transform: "rotateX(58deg) rotateZ(-40deg)",
-        }}
-      >
-        {[0, 1, 2, 3].map((level) => (
-          <StackSlab key={level} level={level} spread={spread} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function StackSlab({
-  level,
-  spread,
-}: {
-  level: number;
-  spread: MotionValue<number>;
-}) {
-  const z = useTransform(spread, (s) => s * level);
-  return (
-    <motion.div
-      className="absolute inset-[16%] overflow-hidden rounded-[2px] shadow-[0_8px_14px_-6px_rgba(14,13,12,0.55)] ring-1 ring-cream/25"
-      style={{ z }}
-    >
-      <Image
-        src="/images/editorial-nero.jpg"
-        alt=""
-        fill
-        sizes="96px"
-        className="scale-[3.4] object-cover"
-      />
-    </motion.div>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────
    3D material rail — slabs leaning in a yard
    ───────────────────────────────────────────────────────────── */
 
 function RailSlab({
   cat,
   index,
-  total,
   active,
   shown,
   reduce,
@@ -263,7 +199,6 @@ function RailSlab({
 }: {
   cat: MarbleCategory;
   index: number;
-  total: number;
   active: boolean;
   shown: boolean;
   reduce: boolean;
@@ -355,10 +290,6 @@ function RailSlab({
             ) : (
               <span />
             )}
-            <span className="font-display text-lg text-cream/80">
-              {pad2(index + 1)}
-              <span className="text-cream/40"> / {pad2(total)}</span>
-            </span>
           </span>
 
           {/* Floating info */}
@@ -412,6 +343,7 @@ function MaterialRail({
   const wrapRef = useRef<HTMLDivElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const drag = useRef({ active: false, startX: 0, startLeft: 0, moved: false });
+  const pausedRef = useRef(false);
   const shown = useInView(wrapRef, { once: true, amount: 0.25 });
 
   // Page-scroll drift of the whole rail.
@@ -427,9 +359,33 @@ function MaterialRail({
   const driftRaw = useTransform(scrollYProgress, [0, 1], driftRange);
   const drift = useSpring(driftRaw, SPRING_SCROLL);
 
-  // Rail's own horizontal progress.
-  const { scrollXProgress } = useScroll({ container: scrollerRef });
-  const barScale = useSpring(scrollXProgress, SPRING_SCROLL);
+  // Seamless infinite auto-scroll; pauses only during active drag or touch.
+  useEffect(() => {
+    let rafId = 0;
+    let carry = 0;
+
+    const tick = () => {
+      const el = scrollerRef.current;
+      if (el && !pausedRef.current && !drag.current.active) {
+        const half = el.scrollWidth / 2;
+        if (half > 0) {
+          carry += 1.2;
+          if (carry >= 1) {
+            const px = Math.floor(carry);
+            carry -= px;
+            el.scrollLeft += px;
+            if (el.scrollLeft >= half) {
+              el.scrollLeft -= half;
+            }
+          }
+        }
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, []);
 
   const step = (dir: 1 | -1) => {
     const el = scrollerRef.current;
@@ -470,75 +426,69 @@ function MaterialRail({
   };
 
   return (
-    <div ref={wrapRef} className="relative mt-20 sm:mt-24 lg:mt-32">
+    <div ref={wrapRef} className="relative">
       <div className="site-container flex items-end justify-between gap-6">
-        <div>
-          <p className="flex items-center gap-4 text-ink/60">
-            <span className="eyebrow">Shop by material</span>
-          </p>
-          <p className="mt-4 font-display text-[1.6rem] font-light leading-none text-ink sm:text-[1.9rem]">
-            {pad2(MARBLE_CATEGORIES.length)} materials
-            <span className="ml-3 text-[13px] font-sans tracking-[0.04em] text-ink/45 max-sm:hidden">
-              drag or scroll to explore
-            </span>
-          </p>
-        </div>
-        <div className="flex items-center gap-5">
-          <div
-            aria-hidden="true"
-            className="relative hidden h-px w-40 overflow-hidden bg-ink/15 md:block"
+        <h2 className="font-sans text-3xl font-bold leading-none tracking-tight text-ink sm:text-4xl lg:text-[42px]">
+          New Arrivals
+        </h2>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => step(-1)}
+            aria-label="Previous materials"
+            className={`flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-ink/20 text-ink transition-colors duration-500 hover:border-ink hover:bg-ink hover:text-cream ${FOCUS_RING}`}
           >
-            <motion.span
-              className="absolute inset-0 origin-left bg-ink"
-              style={{ scaleX: barScale }}
-            />
-          </div>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => step(-1)}
-              aria-label="Previous materials"
-              className={`flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-ink/20 text-ink transition-colors duration-500 hover:border-ink hover:bg-ink hover:text-cream ${FOCUS_RING}`}
-            >
-              <ArrowLeft aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
-            </button>
-            <button
-              type="button"
-              onClick={() => step(1)}
-              aria-label="Next materials"
-              className={`flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-ink/20 text-ink transition-colors duration-500 hover:border-ink hover:bg-ink hover:text-cream ${FOCUS_RING}`}
-            >
-              <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
-            </button>
-          </div>
+            <ArrowLeft aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
+          </button>
+          <button
+            type="button"
+            onClick={() => step(1)}
+            aria-label="Next materials"
+            className={`flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-ink/20 text-ink transition-colors duration-500 hover:border-ink hover:bg-ink hover:text-cream ${FOCUS_RING}`}
+          >
+            <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
+          </button>
         </div>
       </div>
 
       <div
         ref={scrollerRef}
+        onMouseEnter={() => {
+          pausedRef.current = true;
+        }}
+        onMouseLeave={() => {
+          pausedRef.current = false;
+        }}
+        onTouchStart={() => {
+          pausedRef.current = true;
+        }}
+        onTouchEnd={() => {
+          pausedRef.current = false;
+        }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerLeave={endDrag}
         onClickCapture={onClickCapture}
-        className="no-scrollbar relative mt-4 snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain select-none rail-pad scroll-pl-(--rail-pad) md:cursor-grab md:snap-none md:active:cursor-grabbing"
+        className="no-scrollbar relative mt-2 overflow-x-auto overflow-y-hidden overscroll-x-contain select-none rail-pad scroll-pl-(--rail-pad) md:cursor-grab md:active:cursor-grabbing"
       >
         <motion.ul
-          className="flex w-max gap-5 pb-32 pl-(--rail-pad) pr-[max(var(--rail-pad),12vw)] pt-16 sm:gap-7"
+          className="flex w-max gap-5 pb-16 pl-(--rail-pad) pr-[max(var(--rail-pad),12vw)] pt-8 sm:gap-7 sm:pt-10"
           style={{ x: drift }}
         >
-          {MARBLE_CATEGORIES.map((cat, i) => (
-            <RailSlab
-              key={cat.id}
-              cat={cat}
-              index={i}
-              total={MARBLE_CATEGORIES.length}
-              active={activeApplication === cat.application}
-              shown={shown}
-              reduce={reduce}
-              onPick={onPick}
-            />
-          ))}
+          {[0, 1].map((dup) =>
+            MARBLE_CATEGORIES.map((cat, i) => (
+              <RailSlab
+                key={`${cat.id}-${dup}`}
+                cat={cat}
+                index={i}
+                active={activeApplication === cat.application}
+                shown={shown}
+                reduce={reduce}
+                onPick={onPick}
+              />
+            ))
+          )}
         </motion.ul>
       </div>
     </div>
@@ -612,7 +562,6 @@ function LotCard({
   };
 
   const rate = item.pricePerSqFt.toLocaleString("en-IN");
-  const stock = item.availableSqFt.toLocaleString("en-IN");
 
   return (
     <motion.div style={{ y }}>
@@ -626,11 +575,11 @@ function LotCard({
           <article
             onPointerMove={onMove}
             onPointerLeave={onLeave}
-            className="relative rounded-2xl bg-white p-3 shadow-[0_1px_0_rgba(255,255,255,0.7)_inset,0_34px_60px_-38px_rgba(14,13,12,0.5)] ring-1 ring-ink/[0.07] transition-shadow duration-700 group-hover/lot:shadow-[0_1px_0_rgba(255,255,255,0.7)_inset,0_60px_90px_-42px_rgba(14,13,12,0.6)]"
+            className="relative overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-[0_24px_48px_-32px_rgba(14,13,12,0.35)] transition-shadow duration-700 group-hover/lot:shadow-[0_40px_70px_-36px_rgba(14,13,12,0.45)]"
             style={{ transformStyle: "preserve-3d" }}
           >
             {/* Image window */}
-            <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-bone">
+            <div className="relative aspect-[4/3] overflow-hidden bg-bone">
               <motion.div
                 className="absolute -inset-[6%]"
                 style={reduce ? undefined : { x: imgX, y: imgY }}
@@ -645,21 +594,20 @@ function LotCard({
               </motion.div>
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-b from-ink/35 via-transparent to-ink/30"
+                className="absolute inset-0 bg-gradient-to-b from-ink/30 via-transparent to-ink/20"
               />
             </div>
 
             {/* Depth layer over the image */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-3 top-3 aspect-[4/5]"
+              className="pointer-events-none absolute inset-x-0 top-0 aspect-[4/3]"
               style={{ transformStyle: "preserve-3d" }}
             >
               <div
-                className="absolute inset-x-3.5 top-3.5 flex items-start justify-between gap-2"
+                className="absolute right-3.5 top-3.5 flex items-start justify-end"
                 style={{ transform: "translateZ(50px)" }}
               >
-                <Chip>{item.applications.join(" · ")}</Chip>
                 {unlocked ? (
                   <Chip tone="gold">
                     <LockOpen className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -672,59 +620,36 @@ function LotCard({
                   </Chip>
                 )}
               </div>
-              <div
-                className="absolute bottom-4 left-5 font-display text-[1.35rem] leading-none text-cream/90"
-                style={{ transform: "translateZ(34px)" }}
-              >
-                Lot {pad2(index + 1)}
-              </div>
             </div>
 
-            {/* Info */}
+            {/* Compact Info */}
             <div
-              className="relative px-2.5 pb-2 pt-6 sm:px-3"
+              className="relative px-4 pb-4 pt-4 sm:px-5"
               style={{ transform: "translateZ(22px)" }}
             >
-              <p className="flex items-center gap-3 text-ink/50">
-                <span className="eyebrow truncate">{item.origin}</span>
-              </p>
-              <h3 className="mt-3 font-display text-[1.75rem] font-light leading-[1.02] tracking-[-0.01em] text-ink">
-                {item.name}
-              </h3>
-              <p className="mt-2 text-[13px] tracking-[0.02em] text-ink/55">
-                {item.finish} · {item.thickness}
-              </p>
+              <div className="flex items-baseline justify-between gap-3">
+                <h3 className="truncate font-sans text-lg font-semibold tracking-tight text-ink sm:text-xl">
+                  {item.name}
+                </h3>
+                <span className="shrink-0 font-sans text-sm font-semibold text-ink">
+                  ₹{rate}
+                  <span className="ml-0.5 text-xs font-normal text-ink/55">/sq.ft</span>
+                </span>
+              </div>
 
-              <dl className="mt-5 grid grid-cols-2 border-y border-ink/10">
-                <div className="py-4 pr-4">
-                  <dt className="eyebrow text-ink/45">Rate</dt>
-                  <dd className="mt-2 font-display text-[1.65rem] leading-none text-ink">
-                    ₹{rate}
-                    <span className="ml-1 font-sans text-[12px] text-ink/50">/sq.ft</span>
-                  </dd>
-                </div>
-                <div className="border-l border-ink/10 py-4 pl-5">
-                  <dt className="eyebrow text-ink/45">Stock</dt>
-                  <dd className="mt-2 font-display text-[1.65rem] leading-none tabular-nums text-ink">
-                    {stock}
-                    <span className="ml-1 font-sans text-[12px] text-ink/50">sq.ft</span>
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="mt-4 flex items-center justify-between gap-3">
-                <span className="flex min-w-0 items-center gap-2 text-[13px] text-ink/60">
-                  <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 text-gold" strokeWidth={1.5} />
+              <div className="mt-3 flex items-center justify-between gap-3 border-t border-ink/10 pt-3">
+                <span className="flex min-w-0 items-center gap-1.5 text-xs text-ink/60">
+                  <MapPin aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-gold" strokeWidth={1.5} />
                   <span className="truncate">{item.vendor.city}</span>
                 </span>
                 <Link
                   href={lotHref(item.id)}
                   onClick={(e) => e.stopPropagation()}
                   aria-label={`View this lot — ${item.name}`}
-                  className={`inline-flex h-11 shrink-0 cursor-pointer items-center gap-3 rounded-full pl-4 pr-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-colors duration-500 hover:bg-ink hover:text-cream ${FOCUS_RING}`}
+                  className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full pl-3 pr-1 text-[11px] font-medium uppercase tracking-[0.16em] text-ink transition-colors duration-500 hover:bg-ink hover:text-cream ${FOCUS_RING}`}
                 >
-                  View this lot
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-cream transition-transform duration-500 ease-expo group-hover/lot:rotate-45">
+                  View lot
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-cream transition-transform duration-500 ease-expo group-hover/lot:rotate-45">
                     <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.6} />
                   </span>
                 </Link>
@@ -778,48 +703,26 @@ export function CollectionSection({
 }: CollectionSectionProps) {
   const reduce = useReducedMotionSafe();
   const columns = useGridColumns();
-  const [finishes, setFinishes] = useState<Finish[]>([]);
   const [showAll, setShowAll] = useState(false);
 
-  const headerRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress: headerProgress } = useScroll({
-    target: headerRef,
-    offset: ["start end", "end start"],
-  });
-  const wordXRaw = useTransform(
-    headerProgress,
-    [0, 1],
-    reduce ? ["0%", "0%"] : ["10%", "-26%"]
-  );
-  const wordX = useSpring(wordXRaw, SPRING_SCROLL);
-  const lineScale = useTransform(headerProgress, [0.2, 0.5], [0, 1]);
 
   const { scrollYProgress: gridProgress } = useScroll({
     target: gridRef,
     offset: ["start end", "end start"],
   });
 
-  /* Local finish filter on top of the received listings */
-  const visible = useMemo(
-    () =>
-      finishes.length === 0
-        ? listings
-        : listings.filter((l) => finishes.includes(l.finish)),
-    [listings, finishes]
-  );
+  const visible = listings;
 
-  /* Counts per space (honouring the search + finish filters) */
+  /* Counts per space (honouring the search filter) */
   const spaceCounts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const pool = MARBLE_LISTINGS.filter(
       (item) =>
-        (!q ||
-          item.name.toLowerCase().includes(q) ||
-          item.origin.toLowerCase().includes(q) ||
-          item.vendor.city.toLowerCase().includes(q)) &&
-        (finishes.length === 0 || finishes.includes(item.finish))
+        !q ||
+        item.name.toLowerCase().includes(q) ||
+        item.origin.toLowerCase().includes(q) ||
+        item.vendor.city.toLowerCase().includes(q)
     );
     const counts: Record<Space, number> = {
       All: pool.length,
@@ -834,36 +737,15 @@ export function CollectionSection({
       })
     );
     return counts;
-  }, [searchQuery, finishes]);
-
-  const finishCounts = useMemo(() => {
-    const counts: Record<Finish, number> = {
-      Polished: 0,
-      Honed: 0,
-      Leather: 0,
-      Brushed: 0,
-    };
-    listings.forEach((l) => {
-      counts[l.finish] += 1;
-    });
-    return counts;
-  }, [listings]);
+  }, [searchQuery]);
 
   const filtersActive =
-    activeApplication !== "All" ||
-    searchQuery.trim().length > 0 ||
-    finishes.length > 0;
+    activeApplication !== "All" || searchQuery.trim().length > 0;
 
   const clearAll = () => {
     onChangeApplication("All");
     onChangeSearch("");
-    setFinishes([]);
   };
-
-  const toggleFinish = (f: Finish) =>
-    setFinishes((prev) =>
-      prev.includes(f) ? prev.filter((x) => x !== f) : [...prev, f]
-    );
 
   const scrollToGrid = () => {
     const el = document.getElementById("collection-grid");
@@ -888,7 +770,7 @@ export function CollectionSection({
   return (
     <section
       id="collection"
-      className="relative isolate overflow-x-clip bg-paper py-24 sm:py-32 lg:py-36 text-ink"
+      className="relative isolate overflow-x-clip bg-paper pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28 text-ink"
     >
       {/* Ambient light pools */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -897,58 +779,7 @@ export function CollectionSection({
         <div className="absolute -right-[10%] bottom-[6%] h-[30rem] w-[30rem] rounded-full bg-bone/70 blur-[120px]" />
       </div>
 
-      {/* ── Header ─────────────────────────────────────────── */}
-      <div ref={headerRef} className="relative">
-        <motion.p
-          aria-hidden="true"
-          style={{ x: wordX }}
-          className="pointer-events-none absolute -top-10 left-0 -z-10 select-none whitespace-nowrap font-display text-[clamp(8rem,23vw,24rem)] font-light leading-none text-outline-ink opacity-50 sm:-top-16"
-        >
-          Collection
-        </motion.p>
-
-        <div className="site-container relative grid grid-cols-12 items-end gap-x-6 gap-y-14">
-          <div className="col-span-12 lg:col-span-8">
-            <Reveal y={20}>
-              <p className="flex items-center gap-4 text-ink/60">
-                <span className="eyebrow">{DESIGNERS_CHOICE.eyebrow}</span>
-              </p>
-            </Reveal>
-            <SplitReveal
-              text={DESIGNERS_CHOICE.title}
-              accentWords={[6, 7]}
-              accentClassName={ACCENT_ON_PAPER}
-              className="mt-8 max-w-[15ch] font-display text-[clamp(2.35rem,4.3vw,4.3rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
-            />
-            <Reveal delay={0.2} y={24}>
-              <p className="mt-8 max-w-md text-base font-light leading-relaxed text-ink/65 sm:text-lg">
-                {DESIGNERS_CHOICE.body}
-              </p>
-            </Reveal>
-          </div>
-
-          <div className="col-span-12 sm:col-span-8 lg:col-span-4 lg:pb-4">
-            <Reveal delay={0.25} y={30}>
-              <aside className="relative pl-7" aria-label="What is a lot?">
-                <motion.span
-                  aria-hidden="true"
-                  className="absolute bottom-0 left-0 top-0 w-px origin-top bg-gradient-to-b from-gold via-gold/70 to-gold/0"
-                  style={reduce ? undefined : { scaleY: lineScale }}
-                />
-                <div className="flex items-center gap-5">
-                  <LotStack progress={headerProgress} reduce={reduce} />
-                  <p className="eyebrow text-ink/55">What is a lot?</p>
-                </div>
-                <p className="mt-5 font-display text-[1.55rem] font-light leading-[1.28] text-ink/85 sm:text-[1.7rem]">
-                  {LOT_DEFINITION}
-                </p>
-              </aside>
-            </Reveal>
-          </div>
-        </div>
-      </div>
-
-      {/* ── 3D material rail ───────────────────────────────── */}
+      {/* ── 3D material rail (New Arrivals) ────────────────── */}
       <MaterialRail
         activeApplication={activeApplication}
         onPick={pickCategory}
@@ -1014,7 +845,7 @@ export function CollectionSection({
                 </div>
               </div>
 
-              <div className="flex items-center gap-8">
+              <div className="flex items-center gap-6">
                 <div className="relative w-full lg:w-80">
                   <label htmlFor="collection-search" className="sr-only">
                     Search the collection
@@ -1052,53 +883,24 @@ export function CollectionSection({
                 </div>
 
                 <LotCount count={count} className="hidden lg:flex" />
-              </div>
-            </div>
 
-            {/* Finish chips */}
-            <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-3 border-t border-ink/[0.07] pt-6">
-              <span className="eyebrow mr-2 text-ink/45">Finish</span>
-              {FINISHES.map((f) => {
-                const on = finishes.includes(f);
-                return (
-                  <button
-                    key={f}
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => toggleFinish(f)}
-                    className={`inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-[13px] transition-colors duration-300 ${
-                      on
-                        ? "border-ink bg-ink text-cream"
-                        : "border-ink/15 text-ink/70 hover:border-ink/40 hover:text-ink"
-                    } ${FOCUS_RING}`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`h-1.5 w-1.5 rounded-full ${on ? "bg-gold" : "bg-ink/25"}`}
-                    />
-                    {f}
-                    <span className={`text-[11px] tabular-nums ${on ? "text-cream/55" : "text-ink/40"}`}>
-                      {finishCounts[f]}
-                    </span>
-                  </button>
-                );
-              })}
-              <AnimatePresence>
-                {filtersActive && (
-                  <motion.button
-                    type="button"
-                    onClick={clearAll}
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -8 }}
-                    transition={{ duration: 0.4, ease: EASE_EXPO }}
-                    className={`ml-auto inline-flex h-11 cursor-pointer items-center gap-2 px-1 text-[12px] font-medium uppercase tracking-[0.2em] text-plum underline decoration-plum/30 underline-offset-[6px] transition-colors hover:decoration-plum ${FOCUS_RING}`}
-                  >
-                    <X aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
-                    Clear all
-                  </motion.button>
-                )}
-              </AnimatePresence>
+                <AnimatePresence>
+                  {filtersActive && (
+                    <motion.button
+                      type="button"
+                      onClick={clearAll}
+                      initial={{ opacity: 0, x: -8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -8 }}
+                      transition={{ duration: 0.4, ease: EASE_EXPO }}
+                      className={`hidden shrink-0 cursor-pointer items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-plum underline decoration-plum/30 underline-offset-[6px] transition-colors hover:decoration-plum lg:inline-flex ${FOCUS_RING}`}
+                    >
+                      <X aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
+                      Clear
+                    </motion.button>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
           </div>
         </Reveal>
@@ -1178,17 +980,6 @@ export function CollectionSection({
             )}
           </AnimatePresence>
         </div>
-
-        {/* Section CTA */}
-        <Reveal y={30}>
-          <div className="mt-28 flex items-center gap-6 sm:mt-36 lg:mt-44">
-            <span aria-hidden="true" className="hidden h-px flex-1 bg-ink/10 sm:block" />
-            <StonButton variant="ink" href="#gallery" size="lg">
-              {DESIGNERS_CHOICE.cta}
-            </StonButton>
-            <span aria-hidden="true" className="hidden h-px flex-1 bg-ink/10 sm:block" />
-          </div>
-        </Reveal>
       </div>
     </section>
   );

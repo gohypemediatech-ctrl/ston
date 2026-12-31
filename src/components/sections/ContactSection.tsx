@@ -88,7 +88,7 @@ export function ContactSection() {
     <section
       ref={sectionRef}
       id="contact"
-      className="relative overflow-hidden bg-ink py-6 text-cream sm:py-10 lg:py-14"
+      className="relative overflow-hidden bg-[#F5EFE6] py-12 text-ink sm:py-16 lg:py-20"
     >
       <div className="site-container">
         <div style={{ perspective: 1800 }}>
@@ -106,89 +106,88 @@ export function ContactSection() {
                     transformOrigin: "50% 0%",
                   }
             }
-            className="relative isolate overflow-hidden rounded-[36px] ring-1 ring-cream/[0.06] sm:rounded-[48px]"
+            className="relative isolate overflow-hidden rounded-[28px] border border-[#E2D8C8] bg-white shadow-[0_32px_90px_-42px_rgba(14,13,12,0.22)] sm:rounded-[40px]"
           >
-            {/* ── Panel surface & depth layers ──────────────────── */}
+            {/* ── Warm marble panel surface & animated glows ───── */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10"
-              style={{
-                background:
-                  "linear-gradient(160deg, #3a1326 0%, #2a0f1d 38%, #171012 70%, #0e0d0c 100%)",
-              }}
+              className="pointer-events-none absolute inset-0 -z-10 bg-white"
             >
-              {/* trailing gold glow */}
+              <Image
+                src="/images/arrival-makrana-albeta.jpg"
+                alt=""
+                fill
+                sizes="100vw"
+                className="object-cover opacity-[0.07]"
+              />
+              {/* trailing warm gold glow */}
               <motion.div
                 className="absolute left-[68%] top-[38%] h-[64rem] w-[64rem] -translate-x-1/2 -translate-y-1/2 rounded-full"
                 style={{
                   x: trailX,
                   y: trailY,
                   background:
-                    "radial-gradient(closest-side, rgba(194,162,113,0.20), rgba(194,162,113,0.06) 45%, transparent 70%)",
+                    "radial-gradient(closest-side, rgba(194,162,113,0.18), rgba(194,162,113,0.05) 45%, transparent 70%)",
                 }}
               />
-              {/* rose glow following the cursor */}
+              {/* soft champagne highlight following the cursor */}
               <motion.div
                 className="absolute left-[68%] top-[38%] h-[46rem] w-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full"
                 style={{
                   x: glowX,
                   y: glowY,
                   background:
-                    "radial-gradient(closest-side, rgba(215,156,177,0.30), rgba(215,156,177,0.10) 45%, transparent 72%)",
+                    "radial-gradient(closest-side, rgba(231,185,107,0.18), rgba(194,162,113,0.06) 45%, transparent 72%)",
                 }}
               />
 
-              {/* brand rings — the open "O" of the logo, drifting in 3D */}
+              {/* brand rings — drifting in 3D */}
               <Parallax
                 speed={0.22}
                 rotate={18}
                 rotateX={18}
                 className="absolute -right-[16rem] -top-[10rem] w-[44rem] sm:-right-[12rem] lg:-right-[8rem] lg:w-[58rem]"
               >
-                <OpenRing className="w-full text-rose/25" />
+                <OpenRing className="w-full text-[#C2A271]/25" />
               </Parallax>
               <Parallax
                 speed={-0.14}
                 rotate={-24}
                 className="absolute -bottom-[12rem] -left-[10rem] w-[30rem] lg:w-[36rem]"
               >
-                <OpenRing className="w-full rotate-180 text-gold/20" />
+                <OpenRing className="w-full rotate-180 text-[#5B1F3A]/10" />
               </Parallax>
-
-              {/* fine top sheen */}
-              <div className="hairline-gold absolute inset-x-[8%] top-0 opacity-60" />
-              {/* bottom fade into ink */}
-              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/70 to-transparent" />
             </div>
 
             {/* ── Content ─────────────────────────────────────── */}
-            <div className="grid grid-cols-1 gap-16 px-6 py-20 sm:px-12 sm:py-24 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-16 lg:py-28 xl:px-20">
+            <div className="grid grid-cols-1 gap-12 px-6 py-14 sm:px-12 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-16 lg:py-24 xl:px-20">
               {/* Left — headline, live status, stats, CTAs */}
               <div className="lg:col-span-6">
                 <Reveal className="flex items-center gap-4" y={20}>
-                  <span className="eyebrow text-gold-soft">{SUPPORT.eyebrow}</span>
+                  <span className="eyebrow text-[#8C6B43]">{SUPPORT.eyebrow}</span>
                 </Reveal>
 
                 <SplitReveal
                   as="h2"
                   text={SUPPORT.title}
                   accentWords={[4]}
-                  className="mt-8 font-display text-[clamp(2.75rem,5vw,5.15rem)] font-light leading-[0.94] tracking-[-0.025em] text-cream"
+                  accentClassName="text-plum"
+                  className="mt-6 font-sans text-[clamp(2.25rem,4vw,3.75rem)] font-medium leading-[1.06] tracking-tight text-ink"
                 />
 
                 <Reveal delay={0.2} y={20}>
-                  <p className="mt-8 inline-flex items-center gap-3 rounded-full border border-cream/10 bg-white/[0.04] py-2 pl-3 pr-5">
+                  <p className="mt-6 inline-flex items-center gap-3 rounded-full border border-ink/10 bg-[#FAF8F5] py-2 pl-3 pr-5">
                     <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-                      <span className="animate-pulse-ring absolute inset-0 rounded-full bg-[#8fd3ae]" />
-                      <span className="relative h-2.5 w-2.5 rounded-full bg-[#8fd3ae] shadow-[0_0_12px_rgba(143,211,174,0.9)]" />
+                      <span className="animate-pulse-ring absolute inset-0 rounded-full bg-[#3d9968]" />
+                      <span className="relative h-2.5 w-2.5 rounded-full bg-[#3d9968]" />
                     </span>
-                    <span className="text-[13px] font-light tracking-wide text-cream/75">
+                    <span className="font-sans text-[13px] font-medium tracking-wide text-ink/80">
                       {SUPPORT.live}
                     </span>
                   </p>
                 </Reveal>
 
-                <dl className="mt-14 grid grid-cols-3 border-t border-cream/10">
+                <dl className="mt-10 grid grid-cols-3 border-t border-ink/10">
                   {SUPPORT.stats.map((s, i) => {
                     const [num, unit] = splitStat(s.value);
                     return (
@@ -197,21 +196,21 @@ export function ContactSection() {
                         tilt
                         delay={0.1 + i * 0.1}
                         y={36}
-                        className={`pt-7 ${i > 0 ? "border-l border-cream/10 pl-4 sm:pl-7" : "pr-4"}`}
+                        className={`pt-6 ${i > 0 ? "border-l border-ink/10 pl-4 sm:pl-7" : "pr-4"}`}
                       >
                         <dt className="sr-only">{s.label}</dt>
                         <dd className="m-0">
-                          <span className="block font-display text-[clamp(2.05rem,3.15vw,3.05rem)] font-light leading-none tracking-[-0.02em] text-cream lining-nums tabular-nums">
+                          <span className="block font-sans text-[clamp(1.75rem,2.7vw,2.5rem)] font-semibold leading-none tracking-tight text-ink lining-nums tabular-nums">
                             {num}
                             {unit && (
-                              <span className="ml-1 text-[0.5em] text-gold-soft">
+                              <span className="ml-1 text-[0.55em] font-medium text-[#8C6B43]">
                                 {unit}
                               </span>
                             )}
                           </span>
                           <span
                             aria-hidden="true"
-                            className="eyebrow mt-3 block text-cream/50"
+                            className="eyebrow mt-2.5 block text-ink/55"
                           >
                             {s.label}
                           </span>
@@ -222,10 +221,10 @@ export function ContactSection() {
                 </dl>
 
                 <Reveal delay={0.3} y={24}>
-                  <div className="mt-12 flex flex-wrap items-center gap-4">
+                  <div className="mt-10 flex flex-wrap items-center gap-4">
                     <StonButton
                       href="#contact"
-                      variant="cream"
+                      variant="ink"
                       size="lg"
                       onClick={() =>
                         toast.info(
@@ -240,11 +239,11 @@ export function ContactSection() {
                         href={BRAND.whatsapp}
                         target="_blank"
                         rel="noreferrer"
-                        className="group relative inline-flex h-14 items-center justify-center gap-3 overflow-hidden rounded-full border border-cream/30 px-8 text-[12px] font-medium uppercase tracking-[0.22em] text-cream transition-colors duration-500 hover:border-cream hover:bg-white hover:text-ink focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                        className="group relative inline-flex h-14 items-center justify-center gap-3 overflow-hidden rounded-full border border-ink/25 px-8 font-sans text-[12px] font-medium uppercase tracking-[0.22em] text-ink transition-colors duration-500 hover:border-ink hover:bg-ink hover:text-cream focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold"
                       >
                         <span
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-full"
+                          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-ink/10 to-transparent transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-full"
                         />
                         <span className="relative">{SUPPORT.ctas[1]}</span>
                         <ArrowUpRight
@@ -409,7 +408,7 @@ function SpecialistForm({ reduce }: { reduce: boolean }) {
             <p className="eyebrow text-gold-soft">Request a call</p>
             <h3
               id={`${uid}-title`}
-              className="mt-3 font-display text-[clamp(1.8rem,2.35vw,2.15rem)] font-light leading-[1.05] tracking-[-0.01em] text-cream"
+              className="mt-3 font-sans text-[clamp(1.65rem,2.2vw,2rem)] font-medium leading-[1.1] tracking-tight text-cream"
             >
               Talk to a <span className="text-gold-soft">specialist</span>
             </h3>

@@ -46,10 +46,10 @@ export function Hero3D() {
       <section
         id="top"
         aria-label="STON — Confident Stone Decisions"
-        className="relative flex w-full flex-col overflow-x-hidden bg-[#1E2226] pt-16 pb-6 text-[#1E2226] sm:pb-8 xl:min-h-[100svh] xl:justify-end xl:pt-24 xl:pb-10"
+        className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-black pt-20 pb-5 text-[#1E2226] sm:pt-24 sm:pb-8 xl:pb-10"
       >
-        {/* Video: Uncropped 16:9 on < 1280px, Full-Bleed Background on 1280px+ */}
-        <div className="relative z-0 aspect-video w-full bg-black xl:absolute xl:inset-0 xl:aspect-auto">
+        {/* Full-bleed 100svh video: 9:16 portrait conversion on mobile/tablet, 16:9 original on laptop/desktop */}
+        <div className="absolute inset-0 z-0 bg-black">
           <video
             autoPlay
             muted
@@ -57,24 +57,36 @@ export function Hero3D() {
             playsInline
             preload="auto"
             poster="/images/hero-marble.jpg"
-            className="h-full w-full object-contain xl:object-cover xl:object-center"
+            className="h-full w-full object-cover object-center lg:hidden"
+          >
+            <source src="/videos/customer-journey-mobile.mp4" type="video/mp4" />
+          </video>
+
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster="/images/hero-marble.jpg"
+            className="hidden h-full w-full object-cover object-center lg:block"
           >
             <source src="/videos/customer-journey.mp4" type="video/mp4" />
           </video>
 
-          {/* Soft top & bottom readability scrims on 1280px+ */}
+          {/* Soft top & bottom readability scrims */}
           <div
             aria-hidden="true"
-            className="pointer-events-none hidden xl:block xl:absolute xl:inset-x-0 xl:top-0 xl:h-28 xl:bg-gradient-to-b xl:from-black/45 xl:to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/50 to-transparent"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none hidden xl:block xl:absolute xl:inset-x-0 xl:bottom-0 xl:h-1/2 xl:bg-gradient-to-t xl:from-black/55 xl:via-black/20 xl:to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/65 via-black/25 to-transparent lg:from-black/55 lg:via-black/20"
           />
         </div>
 
-        {/* Always-Visible Headline + 3 Responsive Floating Cards */}
-        <div className="site-container relative z-10 mt-5 sm:mt-6 xl:mt-6">
+        {/* Always-Visible Headline + 3 Responsive Cards */}
+        <div className="site-container relative z-10 mt-3 sm:mt-5 lg:mt-6">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -98,7 +110,7 @@ export function Hero3D() {
             />
           </motion.div>
 
-          <div className="no-scrollbar mx-auto mt-3.5 flex max-w-[920px] snap-x snap-mandatory items-stretch gap-3 overflow-x-auto pb-2 sm:mt-4 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:pb-0 lg:gap-4 xl:max-w-[1040px] xl:gap-5 2xl:max-w-[1120px]">
+          <div className="mx-auto mt-3 grid max-w-[920px] grid-cols-1 gap-2.5 sm:mt-4 sm:grid-cols-3 sm:gap-3 lg:gap-4 xl:max-w-[1040px] xl:gap-5 2xl:max-w-[1120px]">
             {journeyCards.map((card, idx) => (
               <motion.article
                 key={card.accent}
@@ -118,33 +130,33 @@ export function Hero3D() {
                   },
                 }}
                 whileHover={{ y: -9, transition: { duration: 0.25 } }}
-                className="flex h-full w-[78vw] max-w-[290px] shrink-0 snap-center items-center gap-3 rounded-xl border border-white/25 bg-[#16181B]/48 px-3.5 py-3 text-white shadow-[0_14px_36px_rgba(0,0,0,0.32)] backdrop-blur-md transition-colors hover:border-white/40 hover:bg-[#16181B]/60 will-change-transform sm:w-auto sm:max-w-none sm:min-w-0 sm:gap-2.5 sm:px-3 sm:py-3 lg:gap-3.5 lg:px-3.5 lg:py-3.5 xl:gap-4 xl:px-5 xl:py-4.5"
+                className="flex h-full w-full items-center gap-3 rounded-xl border border-white/25 bg-[#16181B]/55 px-3 py-2.5 text-white shadow-[0_14px_36px_rgba(0,0,0,0.32)] backdrop-blur-md transition-colors hover:border-white/40 hover:bg-[#16181B]/65 will-change-transform sm:min-w-0 sm:gap-2.5 sm:bg-[#16181B]/48 sm:px-3 sm:py-3 lg:gap-3.5 lg:px-3.5 lg:py-3.5 xl:gap-4 xl:px-5 xl:py-4.5"
               >
-                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-white/30 bg-[#2D3136] shadow-xs sm:h-11 sm:w-11 lg:h-14 lg:w-14 xl:h-[70px] xl:w-[70px]">
+                <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-white/30 bg-[#2D3136] shadow-xs sm:h-11 sm:w-11 lg:h-14 lg:w-14 xl:h-[70px] xl:w-[70px]">
                   <Image
                     src={card.image}
                     alt={`${card.brand} ${card.accent}`}
                     fill
-                    sizes="(max-width: 640px) 64px, 80px"
+                    sizes="(max-width: 640px) 48px, 80px"
                     className="object-cover"
                   />
                 </div>
 
-                <div className="flex min-w-0 flex-1 flex-col justify-between text-left">
-                  <div>
-                    <h3 className="font-display text-[19px] font-bold leading-tight tracking-tight text-white drop-shadow-xs sm:text-[16px] lg:text-[19px] xl:text-[23px]">
+                <div className="flex min-w-0 flex-1 flex-row items-center justify-between gap-2.5 text-left sm:flex-col sm:items-stretch sm:justify-between sm:gap-0">
+                  <div className="min-w-0">
+                    <h3 className="font-display text-[17px] font-bold leading-tight tracking-tight text-white drop-shadow-xs sm:text-[16px] lg:text-[19px] xl:text-[23px]">
                       {card.brand}{" "}
                       <span className="text-[#E7B96B]">{card.accent}</span>
                     </h3>
-                    <p className="mt-1 text-[11px] font-medium leading-snug text-white/85 sm:text-[11px] lg:text-[11.5px] xl:text-[13px]">
+                    <p className="mt-0.5 text-[11px] font-medium leading-snug text-white/85 sm:mt-1 sm:text-[11px] lg:text-[11.5px] xl:text-[13px]">
                       {card.subtitle}
                     </p>
                   </div>
 
-                  <div className="mt-2.5 flex justify-start sm:mt-2 lg:mt-2.5 xl:mt-3">
+                  <div className="shrink-0 sm:mt-2 sm:flex sm:justify-start lg:mt-2.5 xl:mt-3">
                     <a
                       href={card.href}
-                      className="inline-flex items-center justify-center rounded-sm border border-white/25 bg-[#2D3136]/90 px-3.5 py-1.5 text-[11px] font-medium leading-tight text-white transition-colors hover:bg-[#16181B] sm:px-3 sm:py-1.5 sm:text-[10.5px] lg:px-3.5 lg:py-1.5 lg:text-[11px] xl:px-4 xl:py-2 xl:text-xs"
+                      className="inline-flex items-center justify-center whitespace-nowrap rounded-sm border border-white/25 bg-[#2D3136]/90 px-3 py-1.5 text-[11px] font-medium leading-tight text-white transition-colors hover:bg-[#16181B] sm:px-3 sm:py-1.5 sm:text-[10.5px] lg:px-3.5 lg:py-1.5 lg:text-[11px] xl:px-4 xl:py-2 xl:text-xs"
                     >
                       {card.cta}
                     </a>

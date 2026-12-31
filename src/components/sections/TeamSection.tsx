@@ -40,17 +40,20 @@ export function TeamSection() {
     <section
       id="team"
       ref={ref}
-      className="relative overflow-hidden bg-ink py-24 sm:py-32 lg:py-36 text-cream"
+      className="relative overflow-hidden bg-[#2D3136] py-20 text-cream sm:py-28 lg:py-32"
     >
-      {/* Ambient light */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <Parallax speed={0.3} className="absolute -left-56 top-[18%]">
-          <div className="h-[46rem] w-[46rem] rounded-full bg-[radial-gradient(circle,rgba(91,31,58,0.38),transparent_62%)]" />
-        </Parallax>
-        <Parallax speed={-0.2} className="absolute -right-48 bottom-[4%]">
-          <div className="h-[40rem] w-[40rem] rounded-full bg-[radial-gradient(circle,rgba(194,162,113,0.13),transparent_62%)]" />
-        </Parallax>
-      </div>
+      {/* Emerald marble marquee backdrop */}
+      <Image
+        src="/images/editorial-green-onyx.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        className="pointer-events-none object-cover opacity-20 grayscale"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#222529]/85 via-[#2D3136]/90 to-[#222529]/85"
+      />
 
       {/* Giant outlined line, drifting with scroll behind everything */}
       <div
@@ -75,21 +78,15 @@ export function TeamSection() {
         {/* Header */}
         <div className="grid grid-cols-12 items-end gap-x-6 gap-y-8 lg:gap-x-12">
           <div className="col-span-12 lg:col-span-8">
-            <Reveal className="flex items-center gap-4">
-              <span className="eyebrow text-gold">The team</span>
-            </Reveal>
             <SplitReveal
               text={TEAM.title}
               accentWords={[1]}
-              className="mt-7 font-display text-[clamp(2.35rem,4.3vw,4.3rem)] font-light leading-[0.95] tracking-[-0.02em]"
+              className="font-sans text-3xl font-medium leading-[1.05] tracking-tight sm:text-4xl lg:text-[44px]"
             />
           </div>
-          <Reveal delay={0.2} className="col-span-12 lg:col-span-4 lg:pb-3 lg:text-right">
-            <p className="font-display text-2xl font-light text-cream/70 sm:text-3xl">
+          <Reveal delay={0.2} className="col-span-12 lg:col-span-4 lg:pb-1 lg:text-right">
+            <p className="font-sans text-xl font-normal text-cream/75 sm:text-2xl">
               {BRAND.tagline}
-            </p>
-            <p className="eyebrow mt-3 text-cream/40">
-              {String(TEAM.members.length).padStart(2, "0")} — {BRAND.name}
             </p>
           </Reveal>
         </div>
@@ -150,17 +147,9 @@ function MemberCard({
               />
             </div>
 
-            <span
-              aria-hidden="true"
-              className="eyebrow absolute left-5 top-5 text-cream/80"
-              style={{ transform: "translateZ(50px)" }}
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
-
-            <div className="relative pt-7" style={{ transform: "translateZ(36px)" }}>
+            <div className="relative pt-6" style={{ transform: "translateZ(36px)" }}>
               <p className="eyebrow text-gold">{member.role}</p>
-              <h3 className="mt-3 font-display text-[1.75rem] font-light leading-[1.05] tracking-[-0.01em]">
+              <h3 className="mt-2.5 font-sans text-xl font-semibold leading-tight tracking-tight sm:text-2xl">
                 {member.name}
               </h3>
               <div className="mt-5 h-px w-10 bg-white/20 transition-all duration-700 group-hover:w-20 group-hover:bg-gold/60" />

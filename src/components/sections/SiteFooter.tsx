@@ -7,7 +7,6 @@ import {
   useScroll,
   useSpring,
   useTransform,
-  type MotionValue,
 } from "framer-motion";
 import { useReducedMotionSafe } from "@/components/fx";
 import { SPRING_SCROLL, StonButton } from "@/components/fx";
@@ -70,10 +69,39 @@ export function SiteFooter() {
   const midY = useTransform(p, [0, 1], [60, 0]);
   const bgScale = useTransform(p, [0, 1], [1.22, 1]);
   const bgY = useTransform(p, [0, 1], ["-8%", "0%"]);
-  const markY = useTransform(p, [0, 1], ["32%", "0%"]);
-  const markRotateX = useTransform(p, [0, 1], [32, 0]);
-  const markOpacity = useTransform(p, [0, 0.5, 1], [0.15, 0.7, 1]);
-  const draw = useTransform(p, [0.1, 0.92], [0.04, 1]);
+  const markY = useTransform(p, [0, 1], ["16%", "0%"]);
+  const [fillPct, setFillPct] = useState(0);
+
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const footerEl = footerRef.current;
+      if (!footerEl) return;
+      const rect = footerEl.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      // 0 when footer hasn't reached bottom of viewport; 1 when footer is fully scrolled to bottom
+      const total = Math.max(rect.height, 1);
+      const visible = Math.min(Math.max(vh - rect.top, 0), total);
+      // Start filling after top 30% of footer is revealed, reach 100% at the very bottom
+      const raw = (visible / total - 0.3) / 0.7;
+      const clamped = Math.min(Math.max(raw, 0), 1);
+      setFillPct(Math.round(clamped * 1000) / 10);
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   return (
     <footer
@@ -161,26 +189,16 @@ export function SiteFooter() {
             <div className="min-h-6 flex-1 lg:min-h-10" />
           </div>
 
-          {/* ── Giant wordmark rising from the floor ──────────── */}
+          {/* ── Giant wordmark rising & filling with white on scroll ── */}
           <div
             aria-hidden="true"
             className="relative w-full overflow-hidden px-[3vw]"
-            style={{ perspective: 1200, perspectiveOrigin: "50% 0%" }}
           >
             <motion.div
-              style={
-                reduce
-                  ? undefined
-                  : {
-                      y: markY,
-                      rotateX: markRotateX,
-                      opacity: markOpacity,
-                      transformOrigin: "50% 100%",
-                    }
-              }
-              className="relative pb-[1.4vw] pt-[2vw]"
+              style={reduce ? undefined : { y: markY }}
+              className="relative pb-[1.2vw] pt-[1.5vw]"
             >
-              <GiantWordmark draw={reduce ? null : draw} />
+              <GiantWordmark fillPct={fillPct} />
             </motion.div>
           </div>
 
@@ -257,83 +275,32 @@ function FooterLink({ href, children }: { href: string; children: string }) {
   );
 }
 
-/**
- * The STON wordmark at billboard scale (same geometry as <StonLogo/>), with
- * a gold "extrusion" echo behind it and strokes that draw on as you reach
- * the end of the page.
- */
-const STROKE = 2.4;
-const RING_STROKE = 2.8;
-
-function GiantWordmark({ draw }: { draw: MotionValue<number> | null }) {
-  const letters = [
-    "M27 8.5c-2.4-2.6-5.9-4-9.7-4-5.6 0-9.6 3-9.6 7.6 0 4.2 3 6.1 9.4 7.6 6.6 1.6 10.2 3.7 10.2 8.6 0 5-4.4 8.2-10.6 8.2-4.8 0-8.8-1.8-11.7-5.1",
-    "M44 6h26M57 6v30",
-    "M138 36V6l26 30V6",
-  ];
-  const ring = "M115.5 10.2A15.5 15.5 0 1 1 103 5";
-  const drawStyle = draw ? { pathLength: draw } : undefined;
-
+function GiantWordmark({ fillPct }: { fillPct: number }) {
+  const topClip = `${Math.max(0, 100 - fillPct)}%`;
   return (
-    <div className="relative">
-      {/* extrusion echo — sits slightly lower, like the slab's edge */}
-      <svg
-        viewBox="3.5 2.4 164 36.4"
-        className="absolute inset-x-0 top-0 h-auto w-full translate-y-[1.6%]"
-        fill="none"
-      >
-        {letters.map((d) => (
-          <path
-            key={d}
-            d={d}
-            stroke="#c2a271"
-            strokeOpacity={0.22}
-            strokeWidth={STROKE}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        ))}
-        <path d={ring} stroke="#c2a271" strokeOpacity={0.22} strokeWidth={RING_STROKE} strokeLinecap="round" />
-      </svg>
+    <div className="relative flex w-full select-none items-center justify-center">
+      <div className="relative inline-block font-sans text-[23vw] font-bold leading-[0.84] tracking-[-0.04em] sm:text-[22vw] lg:text-[20vw]">
+        {/* Empty outlined base — visible before white fills in */}
+        <span
+          className="block text-transparent"
+          style={{
+            WebkitTextStroke: "1.5px rgba(243, 238, 231, 0.35)",
+          }}
+        >
+          STON
+        </span>
 
-      <svg viewBox="3.5 2.4 164 36.4" className="relative h-auto w-full" fill="none">
-        <defs>
-          <linearGradient id="ston-footer-letter" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#fbf8f3" />
-            <stop offset="100%" stopColor="#e6ddd0" stopOpacity={0.85} />
-          </linearGradient>
-        </defs>
-        {/* faint full-path guide so the shape reads before it is drawn */}
-        {letters.map((d) => (
-          <path
-            key={`g-${d}`}
-            d={d}
-            stroke="#f3eee7"
-            strokeOpacity={0.06}
-            strokeWidth={STROKE}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        ))}
-        {letters.map((d) => (
-          <motion.path
-            key={d}
-            d={d}
-            stroke="url(#ston-footer-letter)"
-            strokeWidth={STROKE}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={drawStyle}
-          />
-        ))}
-        <motion.path
-          d={ring}
-          stroke="#d79cb1"
-          strokeWidth={RING_STROKE}
-          strokeLinecap="round"
-          style={drawStyle}
-        />
-      </svg>
+        {/* Solid white fill rising from bottom to top as you scroll down */}
+        <span
+          className="pointer-events-none absolute inset-0 block text-white"
+          style={{
+            clipPath: `inset(${topClip} 0% 0% 0%)`,
+            WebkitClipPath: `inset(${topClip} 0% 0% 0%)`,
+          }}
+        >
+          STON
+        </span>
+      </div>
     </div>
   );
 }

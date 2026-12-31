@@ -23,7 +23,6 @@ import { Layers, X } from "lucide-react";
 import { toast } from "sonner";
 import {
   EASE_EXPO,
-  Parallax,
   Reveal,
   SPRING_SOFT,
   SplitReveal,
@@ -106,7 +105,49 @@ const STONES: Stone[] = [
   },
 ];
 
-const DEFAULT_STONE = STONES.length - 1;
+const DEFAULT_STONE = 3;
+
+const ROOM_PREVIEWS: Record<
+  string,
+  { image: string; alt: string; stoneIndex: number; pos?: string }
+> = {
+  Living: {
+    image: "/images/arrival-makrana-albeta.jpg",
+    alt: "A bright modern living room with white Makrana marble flooring",
+    stoneIndex: 3,
+    pos: "50% 62%",
+  },
+  Kitchen: {
+    image: "/images/hero-marble.jpg",
+    alt: "A modern kitchen with a Statuario marble island and floor",
+    stoneIndex: 4,
+    pos: "50% 50%",
+  },
+  Bathroom: {
+    image: "/images/viz-bathroom.jpg",
+    alt: "A luxury bathroom with white Statuario marble walls and flooring",
+    stoneIndex: 4,
+    pos: "50% 50%",
+  },
+  Bedroom: {
+    image: "/images/viz-bedroom.jpg",
+    alt: "A master bedroom with Roman beige travertine flooring and marble wall",
+    stoneIndex: 2,
+    pos: "50% 50%",
+  },
+  Worship: {
+    image: "/images/viz-worship.jpg",
+    alt: "A serene pooja and worship room crafted in pure white Makrana marble",
+    stoneIndex: 3,
+    pos: "50% 50%",
+  },
+  Dining: {
+    image: "/images/viz-dining.jpg",
+    alt: "A luxury dining room with a Nero Marquina black marble feature wall",
+    stoneIndex: 0,
+    pos: "50% 50%",
+  },
+};
 
 /* lg breakpoint (stronger tilt + depth on desktop) */
 const LG = "(min-width: 1024px)";
@@ -145,9 +186,15 @@ export function VisualizeSection() {
 
   const [stoneIndex, setStoneIndex] = useState(DEFAULT_STONE);
   const [wipe, setWipe] = useState({ x: 50, y: 100, seq: 1 });
-  const [room, setRoom] = useState<string>(VISUALIZE.rooms[1]);
+  const [room, setRoom] = useState<string>(VISUALIZE.rooms[0]);
+  const [previewMode, setPreviewMode] = useState<"room" | "stone">("room");
   const [upload, setUpload] = useState<string | null>(null);
   const stone = STONES[stoneIndex];
+  const activeRoom = ROOM_PREVIEWS[room] ?? ROOM_PREVIEWS.Kitchen;
+  const activeSrc = previewMode === "room" ? activeRoom.image : stone.room;
+  const activeAlt = previewMode === "room" ? activeRoom.alt : stone.roomAlt;
+  const activePos = previewMode === "room" ? (activeRoom.pos ?? "50% 50%") : stone.roomPos;
+  const activeKey = previewMode === "room" ? `room-${room}` : `stone-${stone.id}`;
 
   // Revoke the previous object URL whenever it changes / on unmount.
   useEffect(() => {
@@ -187,7 +234,7 @@ export function VisualizeSection() {
   };
 
   const chooseStone = (i: number, e: ReactMouseEvent<HTMLButtonElement>) => {
-    if (i === stoneIndex) return;
+    if (i === stoneIndex && previewMode === "stone") return;
     const face = faceRef.current?.getBoundingClientRect();
     const btn = e.currentTarget.getBoundingClientRect();
     let x = 50;
@@ -198,6 +245,16 @@ export function VisualizeSection() {
     }
     setWipe((w) => ({ x, y, seq: w.seq + 1 }));
     setStoneIndex(i);
+    setPreviewMode("stone");
+  };
+
+  const chooseRoom = (nextRoom: string) => {
+    setRoom(nextRoom);
+    setUpload(null);
+    setPreviewMode("room");
+    const matched = ROOM_PREVIEWS[nextRoom];
+    if (matched) setStoneIndex(matched.stoneIndex);
+    setWipe((w) => ({ x: 50, y: 50, seq: w.seq + 1 }));
   };
 
   const handleFile = (e: ChangeEvent<HTMLInputElement>) => {
@@ -224,20 +281,9 @@ export function VisualizeSection() {
     <section
       ref={sectionRef}
       id="visualize"
-      className="relative overflow-hidden bg-white py-24 sm:py-32 lg:py-36 text-ink"
+      className="relative overflow-hidden bg-white py-16 sm:py-24 lg:py-24 text-ink"
     >
       {/* ── Background depth layers ───────────────────────── */}
-      <Parallax
-        speed={0.32}
-        className="pointer-events-none absolute -left-[3vw] top-[4%] select-none"
-      >
-        <span
-          aria-hidden="true"
-          className="text-outline-ink block whitespace-nowrap font-display text-[clamp(7rem,21vw,21rem)] font-light leading-none tracking-[-0.03em]"
-        >
-          Visualize
-        </span>
-      </Parallax>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -246,30 +292,6 @@ export function VisualizeSection() {
             "radial-gradient(ellipse 45% 55% at 72% 55%, rgba(194,162,113,0.16), transparent 70%), radial-gradient(ellipse 35% 40% at 15% 85%, rgba(91,31,58,0.06), transparent 70%)",
         }}
       />
-      <Parallax
-        speed={-0.22}
-        rotate={8}
-        className="pointer-events-none absolute right-[4%] top-[12%] hidden lg:block"
-      >
-        <div
-          aria-hidden="true"
-          className="relative h-28 w-28 overflow-hidden rounded-[6px] shadow-[0_30px_60px_-20px_rgba(14,13,12,0.45)] ring-1 ring-ink/10"
-        >
-          <SwatchTexture stone={STONES[1]} sizes="200px" />
-        </div>
-      </Parallax>
-      <Parallax
-        speed={0.4}
-        rotate={-10}
-        className="pointer-events-none absolute bottom-[8%] left-[38%] hidden lg:block"
-      >
-        <div
-          aria-hidden="true"
-          className="relative h-20 w-20 overflow-hidden rounded-full shadow-[0_24px_50px_-18px_rgba(14,13,12,0.5)] ring-1 ring-ink/10"
-        >
-          <SwatchTexture stone={STONES[2]} sizes="160px" />
-        </div>
-      </Parallax>
 
       <div className="site-container relative grid items-center gap-20 lg:grid-cols-12 lg:gap-10">
         {/* ── Copy ───────────────────────────────────────── */}
@@ -284,10 +306,10 @@ export function VisualizeSection() {
             text={VISUALIZE.title}
             accentWords={[7]}
             accentClassName="text-plum"
-            className="mt-7 font-display text-[clamp(2.35rem,3.75vw,3.9rem)] font-light leading-[0.98] tracking-[-0.02em] text-ink"
+            className="mt-5 font-sans text-3xl font-medium leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-[42px]"
           />
           <Reveal delay={0.15}>
-            <p className="mt-8 max-w-lg text-base font-light leading-relaxed text-ink/65 sm:text-lg">
+            <p className="mt-5 max-w-lg font-sans text-sm leading-relaxed text-ink/70 sm:text-base">
               {VISUALIZE.body}
             </p>
           </Reveal>
@@ -305,7 +327,7 @@ export function VisualizeSection() {
                       key={r}
                       type="button"
                       aria-pressed={on}
-                      onClick={() => setRoom(r)}
+                      onClick={() => chooseRoom(r)}
                       className={`h-11 rounded-full border px-5 text-[11px] font-medium uppercase tracking-[0.2em] transition-[background-color,color,border-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
                         on
                           ? "-translate-y-0.5 border-ink bg-ink text-cream shadow-[0_10px_24px_-12px_rgba(14,13,12,0.6)]"
@@ -434,7 +456,7 @@ export function VisualizeSection() {
                 ) : (
                   <AnimatePresence initial={false}>
                     <motion.div
-                      key={stone.id}
+                      key={activeKey}
                       className="absolute inset-0"
                       style={{ zIndex: wipe.seq }}
                       initial={wipeInitial}
@@ -443,12 +465,12 @@ export function VisualizeSection() {
                       transition={wipeTransition}
                     >
                       <Image
-                        src={stone.room}
-                        alt={stone.roomAlt}
+                        src={activeSrc}
+                        alt={activeAlt}
                         fill
                         sizes="(min-width: 1024px) 50vw, 92vw"
                         className="object-cover"
-                        style={{ objectPosition: stone.roomPos }}
+                        style={{ objectPosition: activePos }}
                       />
                     </motion.div>
                   </AnimatePresence>
@@ -538,7 +560,7 @@ export function VisualizeSection() {
                       <AnimatePresence mode="wait" initial={false}>
                         <motion.span
                           key={stone.id}
-                          className="block font-display text-lg font-light"
+                          className="block font-sans text-base font-medium"
                           initial={{ opacity: 0, y: 8 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -8 }}
