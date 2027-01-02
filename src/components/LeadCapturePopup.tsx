@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
-import { CheckCircle2, PhoneCall, X } from "lucide-react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { CheckCircle2, ImagePlus, PhoneCall, X } from "lucide-react";
 import { toast } from "sonner";
 
 const SERVICES = [
@@ -20,6 +20,28 @@ export function LeadCapturePopup() {
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
   const [requirement, setRequirement] = useState("");
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [fileName, setFileName] = useState("");
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/") && file.type !== "application/pdf") {
+      toast.error("Please upload an image or PDF quote sheet.");
+      return;
+    }
+    if (imagePreview) URL.revokeObjectURL(imagePreview);
+    setFileName(file.name);
+    setImagePreview(file.type.startsWith("image/") ? URL.createObjectURL(file) : null);
+  };
+
+  const clearFile = () => {
+    if (imagePreview) URL.revokeObjectURL(imagePreview);
+    setImagePreview(null);
+    setFileName("");
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
 
   useEffect(() => {
     if (open || submitted) return;
@@ -158,6 +180,53 @@ export function LeadCapturePopup() {
               aria-label="Requirement"
               className="w-full resize-none rounded-lg border border-[#D8CFC2] bg-white px-3.5 py-2.5 font-sans text-sm text-[#141619] placeholder:text-[#141619]/45 focus:border-[#8C6B43] focus:outline-none"
             />
+
+            {/* Stone Photo or Quote Sheet Upload */}
+            <div>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*,.pdf"
+                onChange={handleFileChange}
+                className="hidden"
+                id="ston-popup-upload"
+              />
+              {fileName ? (
+                <div className="flex items-center justify-between rounded-lg border border-[#D8CFC2] bg-white p-2.5">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    {imagePreview ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={imagePreview}
+                        alt="Uploaded stone preview"
+                        className="h-10 w-10 shrink-0 rounded object-cover"
+                      />
+                    ) : (
+                      <ImagePlus className="h-5 w-5 shrink-0 text-[#8C6B43]" aria-hidden="true" />
+                    )}
+                    <span className="truncate font-sans text-xs font-medium text-[#141619]">
+                      {fileName}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={clearFile}
+                    aria-label="Remove uploaded file"
+                    className="ml-2 cursor-pointer text-[#141619]/60 hover:text-[#141619]"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              ) : (
+                <label
+                  htmlFor="ston-popup-upload"
+                  className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-[#C2A271] bg-white/75 px-3 py-2.5 font-sans text-xs font-medium text-[#7A561A] transition-colors hover:bg-white"
+                >
+                  <ImagePlus className="h-4 w-4" aria-hidden="true" />
+                  Upload Stone Photo or Quote Sheet
+                </label>
+              )}
+            </div>
 
             <button
               type="submit"
