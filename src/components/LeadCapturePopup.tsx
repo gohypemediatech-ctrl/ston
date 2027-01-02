@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
 import { CheckCircle2, ImagePlus, PhoneCall, X } from "lucide-react";
 import { toast } from "sonner";
 
@@ -13,7 +14,9 @@ const SERVICES = [
 type ServiceOption = (typeof SERVICES)[number];
 
 export function LeadCapturePopup() {
-  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const [open, setOpen] = useState(true);
+  const [dismissed, setDismissed] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [service, setService] = useState<ServiceOption>("Find My Stone");
   const [name, setName] = useState("");
@@ -44,12 +47,17 @@ export function LeadCapturePopup() {
   };
 
   useEffect(() => {
-    if (open || submitted) return;
+    if (pathname !== "/" || dismissed || submitted) return;
     const timer = window.setTimeout(() => {
       setOpen(true);
-    }, 10000);
+    }, 600);
     return () => window.clearTimeout(timer);
-  }, [open, submitted]);
+  }, [pathname, dismissed, submitted]);
+
+  const handleClose = () => {
+    setOpen(false);
+    setDismissed(true);
+  };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -100,7 +108,7 @@ export function LeadCapturePopup() {
           </div>
           <button
             type="button"
-            onClick={() => setOpen(false)}
+            onClick={handleClose}
             aria-label="Close popup"
             className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
           >
@@ -132,11 +140,10 @@ export function LeadCapturePopup() {
                     key={item}
                     type="button"
                     onClick={() => setService(item)}
-                    className={`cursor-pointer rounded-full px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
-                      service === item
-                        ? "bg-[#141619] text-white"
-                        : "border border-[#D8CFC2] bg-white text-[#141619]/80 hover:border-[#8C6B43]"
-                    }`}
+                    className={`cursor-pointer rounded-full px-3 py-1.5 font-sans text-xs font-medium transition-colors ${service === item
+                      ? "bg-[#141619] text-white"
+                      : "border border-[#D8CFC2] bg-white text-[#141619]/80 hover:border-[#8C6B43]"
+                      }`}
                   >
                     {item}
                   </button>
