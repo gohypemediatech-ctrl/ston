@@ -246,16 +246,13 @@ function CloseUpCopy({
   const boxOpacity = useTransform(progress ?? still, [0.26, 0.34], [0, 1]);
   return (
     <div className={className}>
-      <Reveal>
-        <p className="eyebrow text-plum">{copy.eyebrow}</p>
-      </Reveal>
       <SplitReveal
         as="h2"
         id={titleId}
         text={copy.title}
         accentWords={[1]}
         accentClassName={ACCENT_LIGHT}
-        className="mt-5 text-balance font-display text-[clamp(2.05rem,3.3vw,3.25rem)] font-light leading-[0.98] tracking-[-0.02em] text-ink"
+        className="text-balance font-display text-[clamp(2.05rem,3.3vw,3.25rem)] font-light leading-[0.98] tracking-[-0.02em] text-ink"
       />
       <Reveal delay={0.1}>
         <p className="mt-5 max-w-md text-[15px] font-light leading-relaxed text-ink/70 sm:text-base">

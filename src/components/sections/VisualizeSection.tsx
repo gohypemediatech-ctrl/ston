@@ -296,17 +296,12 @@ export function VisualizeSection() {
       <div className="site-container relative grid items-center gap-20 lg:grid-cols-12 lg:gap-10">
         {/* ── Copy ───────────────────────────────────────── */}
         <div className="lg:col-span-5">
-          <Reveal>
-            <p className="eyebrow flex items-center gap-4 text-plum">
-              {VISUALIZE.eyebrow}
-            </p>
-          </Reveal>
           <SplitReveal
             as="h2"
             text={VISUALIZE.title}
             accentWords={[7]}
             accentClassName="text-plum"
-            className="mt-5 font-sans text-3xl font-medium leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-[42px]"
+            className="font-sans text-3xl font-medium leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-[42px]"
           />
           <Reveal delay={0.15}>
             <p className="mt-5 max-w-lg font-sans text-sm leading-relaxed text-ink/70 sm:text-base">

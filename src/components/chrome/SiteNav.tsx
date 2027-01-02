@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, MessageCircle, X } from "lucide-react";
 import type { DemoUser } from "@/components/AuthModal";
@@ -43,11 +44,14 @@ export function SiteNav(_props: SiteNavProps) {
     <>
       <div className="site-container flex h-16 items-center justify-between gap-3">
         {/* Left: STON® | CONFIDENT STONE DECISIONS */}
-        <a
-          href={resolve("#top")}
+        <Link
+          href="/"
           onClick={(e) => {
             setMobileOpen(false);
-            navigate(e);
+            if (onHome) {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
           }}
           className={`flex shrink-0 items-center gap-3 ${
             lightOnDark ? "text-white drop-shadow-xs" : "text-[#2D3136]"
@@ -73,7 +77,7 @@ export function SiteNav(_props: SiteNavProps) {
           >
             CONFIDENT STONE DECISIONS
           </span>
-        </a>
+        </Link>
 
         {/* Right: Nav Links + Get in Touch Pill */}
         <div className="flex items-center gap-3 lg:gap-4 xl:gap-6">

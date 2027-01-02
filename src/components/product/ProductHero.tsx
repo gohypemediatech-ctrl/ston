@@ -12,17 +12,14 @@ import {
 } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import Link from "next/link";
 import {
   AnimatePresence,
   animate,
   motion,
 } from "framer-motion";
 import {
-  ArrowRight,
   Calculator,
   Check,
-  ChevronRight,
   Clock3,
   MapPin,
   Minus,
@@ -33,9 +30,6 @@ import {
 } from "lucide-react";
 import { EASE_EXPO, Reveal, SplitReveal, StonButton, useReducedMotionSafe } from "@/components/fx";
 import {
-  MARBLE_LISTINGS,
-  lotHref,
-  nextListing,
   type MarbleListing,
 } from "@/data/marbles";
 import { PRODUCT } from "@/data/site";
@@ -52,7 +46,6 @@ export const ACCENT_LIGHT =
   "pr-[0.06em] pb-[0.24em] -mb-[0.24em] bg-[linear-gradient(100deg,#7a5c38_0%,#9a7748_30%,#8c6b43_50%,#6e2a49_72%,#7a5c38_100%)] bg-[length:220%_100%] bg-clip-text text-transparent animate-[vein-sheen_9s_cubic-bezier(0.22,1,0.36,1)_infinite] motion-reduce:animate-none";
 
 export const inr = (n: number) => Math.round(n).toLocaleString("en-IN");
-const pad2 = (n: number) => String(n).padStart(2, "0");
 
 /** One merchandising badge per lot (same rules as the shop rails). */
 export function lotBadge(item: MarbleListing): string | null {
@@ -77,9 +70,6 @@ export function ProductHero({
   onReserve: () => void;
   ctaRef: RefObject<HTMLDivElement | null>;
 }) {
-  const index = MARBLE_LISTINGS.findIndex((l) => l.id === listing.id);
-  const next = nextListing(listing);
-
   return (
     <section
       id="top"
@@ -92,56 +82,7 @@ export function ProductHero({
       </div>
 
       <div className="site-container relative">
-        {/* Breadcrumb + lot position */}
-        <motion.div
-          // lg:pr — the fixed side rail's badge sits over the right edge here
-          className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 lg:pr-10"
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2, ease: EASE_EXPO }}
-        >
-          <nav aria-label="Breadcrumb">
-            <ol className="flex min-w-0 items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-ink/60">
-              <li>
-                <Link href="/" className={`rounded transition-colors hover:text-ink ${FOCUS_RING}`}>
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">
-                <ChevronRight className="h-3 w-3" strokeWidth={1.6} />
-              </li>
-              <li>
-                <Link href="/#shop" className={`rounded transition-colors hover:text-ink ${FOCUS_RING}`}>
-                  Shop
-                </Link>
-              </li>
-              <li aria-hidden="true">
-                <ChevronRight className="h-3 w-3" strokeWidth={1.6} />
-              </li>
-              <li aria-current="page" className="truncate text-ink/80">
-                {listing.name}
-              </li>
-            </ol>
-          </nav>
-          <div className="flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.22em] text-ink/60">
-            <span className="tabular-nums">
-              Lot {pad2(index + 1)} / {pad2(MARBLE_LISTINGS.length)}
-            </span>
-            <Link
-              href={lotHref(next.id)}
-              className={`group inline-flex items-center gap-2 rounded text-ink/70 transition-colors hover:text-ink ${FOCUS_RING}`}
-            >
-              {PRODUCT.next}
-              <ArrowRight
-                aria-hidden="true"
-                className="h-3.5 w-3.5 transition-transform duration-500 ease-expo group-hover:translate-x-1"
-                strokeWidth={1.6}
-              />
-            </Link>
-          </div>
-        </motion.div>
-
-        <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-20">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-20">
           <div className="lg:col-span-7">
             <div className="lg:sticky lg:top-28">
               <MediaStage listing={listing} reserved={reserved} />
@@ -453,14 +394,6 @@ function BuyPanel({
 
   return (
     <div className="lg:pt-2">
-      <Reveal delay={0.25} y={20}>
-        <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-[#8c6b43]">
-          <span>{listing.source}</span>
-          <span aria-hidden="true" className="text-ink/25">/</span>
-          <span className="text-ink/65">{listing.origin}</span>
-        </p>
-      </Reveal>
-
       <SplitReveal
         as="h1"
         immediate

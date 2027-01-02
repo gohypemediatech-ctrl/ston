@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
 import { Toaster } from "sonner";
+import { LeadCapturePopup } from "@/components/LeadCapturePopup";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -40,6 +41,7 @@ export default function RootLayout({
         className="grain min-h-screen bg-background font-sans text-foreground antialiased"
       >
         {children}
+        <LeadCapturePopup />
         <Toaster position="bottom-right" theme="dark" />
       </body>
     </html>

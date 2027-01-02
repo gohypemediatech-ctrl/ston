@@ -163,16 +163,12 @@ export function ContactSection() {
             <div className="grid grid-cols-1 gap-12 px-6 py-14 sm:px-12 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-16 lg:py-24 xl:px-20">
               {/* Left — headline, live status, stats, CTAs */}
               <div className="lg:col-span-6">
-                <Reveal className="flex items-center gap-4" y={20}>
-                  <span className="eyebrow text-[#8C6B43]">{SUPPORT.eyebrow}</span>
-                </Reveal>
-
                 <SplitReveal
                   as="h2"
                   text={SUPPORT.title}
                   accentWords={[4]}
                   accentClassName="text-plum"
-                  className="mt-6 font-sans text-[clamp(2.25rem,4vw,3.75rem)] font-medium leading-[1.06] tracking-tight text-ink"
+                  className="font-sans text-[clamp(2.25rem,4vw,3.75rem)] font-medium leading-[1.06] tracking-tight text-ink"
                 />
 
                 <Reveal delay={0.2} y={20}>
@@ -405,10 +401,9 @@ function SpecialistForm({ reduce }: { reduce: boolean }) {
 
         <div className="flex items-start justify-between gap-6">
           <div>
-            <p className="eyebrow text-gold-soft">Request a call</p>
             <h3
               id={`${uid}-title`}
-              className="mt-3 font-sans text-[clamp(1.65rem,2.2vw,2rem)] font-medium leading-[1.1] tracking-tight text-cream"
+              className="font-sans text-[clamp(1.65rem,2.2vw,2rem)] font-medium leading-[1.1] tracking-tight text-cream"
             >
               Talk to a <span className="text-gold-soft">specialist</span>
             </h3>

@@ -5,7 +5,6 @@ import { toast } from "sonner";
 import { AuthModal } from "@/components/AuthModal";
 import { VendorUnlockModal } from "@/components/VendorUnlockModal";
 import { CursorFollower } from "@/components/chrome/CursorFollower";
-import { ScrollProgress } from "@/components/chrome/ScrollProgress";
 import { SkipLink } from "@/components/chrome/SkipLink";
 import { SiteNav } from "@/components/chrome/SiteNav";
 import { SiteFooter } from "@/components/sections/SiteFooter";
@@ -39,7 +38,6 @@ export function ProductPage({ id }: { id: string }) {
   return (
     <div className="relative flex min-h-screen flex-col bg-ink text-foreground">
       <SkipLink />
-      <ScrollProgress delay={0.2} />
       <CursorFollower />
 
       <SiteNav

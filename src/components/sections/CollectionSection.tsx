@@ -233,7 +233,7 @@ function RailSlab({
 
         {/* The slab face */}
         <span
-          className="relative block aspect-[5/7] w-full transition-transform duration-[1000ms] ease-expo [transform-style:preserve-3d] [transform:rotateY(-18deg)] group-hover/slab:[transform:rotateY(0deg)_translateZ(56px)_translateY(-14px)] group-focus-visible/slab:[transform:rotateY(0deg)_translateZ(56px)_translateY(-14px)] motion-reduce:[transform:none]"
+          className="relative block aspect-[5/7] w-full transition-transform duration-[1000ms] ease-expo [transform-style:preserve-3d] [transform:rotateY(-14deg)] group-hover/slab:[transform:rotateY(0deg)_translateZ(56px)_translateY(-14px)] group-focus-visible/slab:[transform:rotateY(0deg)_translateZ(56px)_translateY(-14px)] motion-reduce:[transform:none]"
         >
           {/* Slab thickness (right edge) */}
           <span
@@ -562,6 +562,7 @@ function LotCard({
   };
 
   const rate = item.pricePerSqFt.toLocaleString("en-IN");
+  const stock = item.availableSqFt.toLocaleString("en-IN");
 
   return (
     <motion.div style={{ y }}>
@@ -631,17 +632,22 @@ function LotCard({
                 <h3 className="truncate font-sans text-lg font-semibold tracking-tight text-ink sm:text-xl">
                   {item.name}
                 </h3>
-                <span className="shrink-0 font-sans text-sm font-semibold text-ink">
-                  ₹{rate}
-                  <span className="ml-0.5 text-xs font-normal text-ink/55">/sq.ft</span>
+                <span className="flex shrink-0 items-center gap-1 text-xs text-ink/55">
+                  <MapPin aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-gold" strokeWidth={1.5} />
+                  {item.vendor.city}
                 </span>
               </div>
 
               <div className="mt-3 flex items-center justify-between gap-3 border-t border-ink/10 pt-3">
-                <span className="flex min-w-0 items-center gap-1.5 text-xs text-ink/60">
-                  <MapPin aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-gold" strokeWidth={1.5} />
-                  <span className="truncate">{item.vendor.city}</span>
-                </span>
+                <div className="min-w-0">
+                  <p className="font-sans text-base font-semibold leading-none text-ink">
+                    From ₹{rate}
+                    <span className="ml-1 text-xs font-normal text-ink/55">/ sq.ft</span>
+                  </p>
+                  <p className="mt-1.5 font-sans text-[11px] tracking-[0.02em] text-ink/55">
+                    {stock} sq.ft available
+                  </p>
+                </div>
                 <Link
                   href={lotHref(item.id)}
                   onClick={(e) => e.stopPropagation()}
